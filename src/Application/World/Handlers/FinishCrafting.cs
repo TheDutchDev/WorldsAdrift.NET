@@ -3,30 +3,39 @@ using WorldsAdrift.Application.Events;
 using WorldsAdrift.Application.World.Crafting;
 using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Application.World.Inventories;
-using WorldsAdrift.Domain.World;
+using WorldsAdrift.Domain.Crafting;
+using WorldsAdrift.Domain.Items;
 
 namespace WorldsAdrift.Application.World.Handlers;
 
 public sealed class FinishCrafting(
-    WorldSessions sessions, InventoryKeeper keeper, ICraftingProtocol crafting, WorldStage stage, ILogger<FinishCrafting> logger)
+    WorldSessions sessions,
+    InventoryKeeper keeper,
+    ICraftingProtocol crafting,
+    WorldStage stage,
+    IEventBus events,
+    ILogger<FinishCrafting> logger)
     : IEventHandler<CraftingDue>
 {
     public void Handle(CraftingDue @event)
     {
-        if (sessions.FindPlayer(@event.Client) is not { } session
-            || session.Player.Id != @event.Player
-            || session.Player.Workbench is not { IsCrafting: true, Schematic: { } schematic } workbench)
+        Workbench workbench = @event.Workbench;
+        if (sessions.Find(@event.Client) is not { } session || workbench is not { IsCrafting: true, Schematic: { } schematic })
         {
             return;
         }
 
-        PlayerEntity player = session.Player;
-        if (!workbench.Finish())
+        IReadOnlyList<ItemStack>? used = workbench.Finish();
+        if (used is null)
         {
-            logger.LogWarning("{Name} has no space left for {Schematic}.", player.Character.Name, schematic.Title);
+            logger.LogWarning("{Name} has no space left for {Schematic}.", session.Player.Character.Name, schematic.Title);
         }
 
-        stage.Update(player, crafting.Describe(workbench), crafting.Finished(schematic));
+        stage.Update(@event.Place, crafting.Describe(workbench), crafting.Finished(schematic));
         keeper.Commit(session);
+        if (used is not null && schematic.Product is BulkyProduct product)
+        {
+            events.Publish(new ProductBuilt(@event.Place, product, schematic.Design, used));
+        }
     }
 }

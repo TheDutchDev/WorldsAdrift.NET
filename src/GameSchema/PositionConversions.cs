@@ -1,3 +1,4 @@
+using System.Numerics;
 using Improbable.Collections;
 using Improbable.Corelibrary.Math;
 using Improbable.Math;
@@ -18,6 +19,10 @@ internal static class PositionConversions
     public static WorldPosition ToPosition(this Coordinates position) => new(position.X, position.Y, position.Z);
 
     public static Vector3f ToVector3f(this WorldPosition position) => new((float)position.X, (float)position.Y, (float)position.Z);
+
+    public static Vector3f ToGame(this Vector3 distance) => new(distance.X, distance.Y, distance.Z);
+
+    public static Vector3 ToVector3(this Vector3f distance) => new(distance.X, distance.Y, distance.Z);
 
     private static long ToFixedPoint(double value) => (long)(value * FixedPointScale);
 }

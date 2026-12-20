@@ -1,0 +1,1915 @@
+[
+  {
+    "id": "basicHelm",
+    "name": "Helm",
+    "kind": "Helm",
+    "prefab": "Helm01",
+    "icon": "ship parts/HelmMetal",
+    "resilience": 15,
+    "description": "Helm component for attaching to ships: this is needed to pilot a ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.65,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.2,
+        "y": 1.3,
+        "z": 1.2
+      }
+    }
+  },
+  {
+    "id": "helmFounder01",
+    "name": "Helm of the Claw",
+    "kind": "Helm",
+    "prefab": "HelmFounder01",
+    "icon": "ship parts/HelmFounder01",
+    "resilience": 15,
+    "description": "Helm your vessel as the first peoples of the new world did.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.97,
+        "z": -1.24
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2.17,
+        "y": 2.06,
+        "z": 4.59
+      }
+    }
+  },
+  {
+    "id": "altimeter",
+    "name": "Altimeter",
+    "kind": "Instrument",
+    "prefab": "Altimeter",
+    "icon": "ship parts/gaugeAltitude",
+    "resilience": 12,
+    "description": "Altimeter for the helm of a ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": 0.11
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.52,
+        "y": 0.62,
+        "z": 0.24
+      }
+    }
+  },
+  {
+    "id": "fuelGauge",
+    "name": "Fuel Gauge",
+    "kind": "Instrument",
+    "prefab": "FuelGauge",
+    "icon": "ship parts/gaugeFuel",
+    "resilience": 12,
+    "description": "Fuel Gauge for the helm of a ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.11
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.44,
+        "y": 0.52,
+        "z": 0.26
+      }
+    }
+  },
+  {
+    "id": "headingIndicator",
+    "name": "Compass",
+    "kind": "Instrument",
+    "prefab": "HeadingIndicator",
+    "icon": "ship parts/gaugeHeading",
+    "resilience": 12,
+    "description": "Compass for the helm of a ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.08
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.36,
+        "y": 0.36,
+        "z": 0.17
+      }
+    }
+  },
+  {
+    "id": "artificialHorizon",
+    "name": "Artificial Horizon",
+    "kind": "Instrument",
+    "prefab": "ArtificialHorizon",
+    "icon": "ship parts/gaugeHorizon",
+    "resilience": 12,
+    "description": "Artificial Horizon for the helm of a ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.17
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.42,
+        "y": 0.42,
+        "z": 0.34
+      }
+    }
+  },
+  {
+    "id": "airspeedIndicator",
+    "name": "Airspeed Indicator",
+    "kind": "Instrument",
+    "prefab": "AirspeedIndicator",
+    "icon": "ship parts/gaugeAirspeed",
+    "resilience": 12,
+    "description": "Airspeed Indicator for the helm of a ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.46,
+        "y": 0.46,
+        "z": 0.2
+      }
+    }
+  },
+  {
+    "id": "sail01",
+    "name": "Basic Sail",
+    "kind": "Sail",
+    "prefab": "Sail01",
+    "icon": "ship parts/sail",
+    "resilience": 15,
+    "description": "Lets you sail the winds.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.07,
+        "y": 7.93,
+        "z": -3.2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2.73,
+        "y": 15.86,
+        "z": 7.32
+      }
+    }
+  },
+  {
+    "id": "sailFounder01",
+    "name": "Kusiman's Sail",
+    "kind": "Sail",
+    "prefab": "SailFounder01",
+    "icon": "ship parts/sailFounder01",
+    "resilience": 15,
+    "description": "A sail to be stretched across the skyships of future survivors.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.07,
+        "y": 8.36,
+        "z": -3.03
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2.73,
+        "y": 16.71,
+        "z": 7.64
+      }
+    }
+  },
+  {
+    "id": "panel01",
+    "name": "Small Panel",
+    "kind": "Panel",
+    "prefab": "Panel01",
+    "icon": "ship parts/panelSmallMetal",
+    "resilience": 60,
+    "description": "A hull panel that can be attached to a ship frame.",
+    "woodenPrefab": "WoodPanel01",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2,
+        "y": 1.7,
+        "z": 0.2
+      }
+    }
+  },
+  {
+    "id": "panel02",
+    "name": "Medium Panel",
+    "kind": "Panel",
+    "prefab": "Panel02",
+    "icon": "ship parts/panelMediumMetal",
+    "resilience": 60,
+    "description": "A medium-sized rectangular panel.",
+    "woodenPrefab": "WoodPanel02",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2,
+        "y": 1.7,
+        "z": 0.2
+      }
+    }
+  },
+  {
+    "id": "panel03",
+    "name": "Large Panel",
+    "kind": "Panel",
+    "prefab": "Panel03",
+    "icon": "ship parts/panelLargeMetal",
+    "resilience": 60,
+    "description": "A larger panel that is more useful for bigger ship hulls.",
+    "woodenPrefab": "WoodPanel03",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2,
+        "y": 1.7,
+        "z": 0.2
+      }
+    }
+  },
+  {
+    "id": "window01",
+    "name": "Window",
+    "kind": "Panel",
+    "prefab": "Window01",
+    "icon": "ship parts/panelWindow",
+    "resilience": 60,
+    "description": "A window set into a small panel that can be attached to a ship's hull.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2,
+        "y": 1.7,
+        "z": 0.2
+      }
+    }
+  },
+  {
+    "id": "powerGenerator01",
+    "name": "Power Generator",
+    "kind": "Generator",
+    "prefab": "PowerGenerator01",
+    "icon": "ship parts/generatorMetal",
+    "resilience": 40,
+    "description": "Generators refine fuel to power engines. Interact with them once they are attached to a ship to place fuel inside.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.8,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.4,
+        "y": 1.6,
+        "z": 1.4
+      }
+    }
+  },
+  {
+    "id": "respawner",
+    "name": "Personal Reviver",
+    "kind": "Reviver",
+    "prefab": "Respawner01",
+    "icon": "ship parts/personalReviver",
+    "resilience": 34,
+    "description": "Ancient technology that will revive you. Place it on a ship and interact with it to register with the device.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.15,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.53,
+        "y": 0.36,
+        "z": 1.53
+      }
+    }
+  },
+  {
+    "id": "chest",
+    "name": "Barrel",
+    "kind": "Storage",
+    "prefab": "Barrel01",
+    "icon": "ship parts/barrelMetal",
+    "resilience": 25,
+    "description": "A barrel for storing items on ships.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.55,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.9,
+        "y": 1.1,
+        "z": 0.9
+      }
+    },
+    "storage": {
+      "width": 8,
+      "height": 5
+    }
+  },
+  {
+    "id": "containerSmall",
+    "name": "Trunk",
+    "kind": "Storage",
+    "prefab": "ContainerSmall",
+    "icon": "ship parts/containerSmallMetal",
+    "resilience": 25,
+    "description": "A small trunk for storing items on ships.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.4,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.4,
+        "y": 0.8,
+        "z": 0.9
+      }
+    },
+    "storage": {
+      "width": 7,
+      "height": 6
+    }
+  },
+  {
+    "id": "containerMount",
+    "name": "Mounted Box",
+    "kind": "Storage",
+    "prefab": "ContainerMount",
+    "icon": "ship parts/containerMountMetal",
+    "resilience": 25,
+    "description": "A small box for storing items on ships.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.35,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.2,
+        "y": 0.7,
+        "z": 0.8
+      }
+    },
+    "storage": {
+      "width": 8,
+      "height": 4
+    }
+  },
+  {
+    "id": "cupboard",
+    "name": "Cupboard",
+    "kind": "Storage",
+    "prefab": "Cupboard",
+    "icon": "ship parts/cupboardMetal",
+    "resilience": 20,
+    "description": "A cupboard for storing items on ships.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 1.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.8,
+        "y": 2,
+        "z": 0.9
+      }
+    },
+    "storage": {
+      "width": 8,
+      "height": 9
+    }
+  },
+  {
+    "id": "containerMedium",
+    "name": "Storage Container",
+    "kind": "Storage",
+    "prefab": "ContainerMedium",
+    "icon": "ship parts/containerMediumMetal",
+    "resilience": 37,
+    "description": "A large container for storing items on ships.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.8,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2.4,
+        "y": 1.6,
+        "z": 1.8
+      }
+    },
+    "storage": {
+      "width": 10,
+      "height": 10
+    }
+  },
+  {
+    "id": "containerLarge",
+    "name": "Shipping Container",
+    "kind": "Storage",
+    "prefab": "ContainerLarge",
+    "icon": "ship parts/containerLargeMetal",
+    "resilience": 50,
+    "description": "An enormous container for storing items on ships.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2.8,
+        "y": 2.6,
+        "z": 4.8
+      }
+    },
+    "storage": {
+      "width": 18,
+      "height": 18
+    }
+  },
+  {
+    "id": "horn01",
+    "name": "Horn",
+    "kind": "Horn",
+    "prefab": "Horn01",
+    "icon": "ship parts/horn",
+    "resilience": 12,
+    "description": "A loud horn.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.51,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.92,
+        "y": 1.02,
+        "z": 1.27
+      }
+    }
+  },
+  {
+    "id": "pirateFlag",
+    "name": "Pirate Flag",
+    "kind": "Decoration",
+    "prefab": "PirateFlag",
+    "icon": "ship parts/flagPirate",
+    "resilience": 15,
+    "description": "A flag to fly from your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": -0.56,
+        "y": 2.98,
+        "z": 0.33
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.74,
+        "y": 5.97,
+        "z": 1.53
+      }
+    }
+  },
+  {
+    "id": "bossaFlag",
+    "name": "Bossa Flag",
+    "kind": "Decoration",
+    "prefab": "BossaFlag",
+    "icon": "ship parts/flagBossa",
+    "resilience": 15,
+    "description": "A flag to fly from your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": -0.56,
+        "y": 2.98,
+        "z": 0.33
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.74,
+        "y": 5.97,
+        "z": 1.53
+      }
+    }
+  },
+  {
+    "id": "improbableFlag",
+    "name": "Improbable Flag",
+    "kind": "Decoration",
+    "prefab": "ImprobableFlag",
+    "icon": "ship parts/flagImprobable",
+    "resilience": 15,
+    "description": "A flag to fly from your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": -0.56,
+        "y": 2.98,
+        "z": 0.33
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.74,
+        "y": 5.97,
+        "z": 1.53
+      }
+    }
+  },
+  {
+    "id": "flagFounder01",
+    "name": "Flag of the New Empress",
+    "kind": "Decoration",
+    "prefab": "FlagFounder01",
+    "icon": "ship parts/flagFounder01",
+    "resilience": 15,
+    "description": "A flag to fly from your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": -0.52,
+        "y": 3.14,
+        "z": 0.35
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.82,
+        "y": 6.27,
+        "z": 1.49
+      }
+    }
+  },
+  {
+    "id": "flagFounder02",
+    "name": "Flag of the 151st Contub of Essedari",
+    "kind": "Decoration",
+    "prefab": "FlagFounder02",
+    "icon": "ship parts/flagFounder02",
+    "resilience": 15,
+    "description": "A flag to fly from your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": -0.52,
+        "y": 3.14,
+        "z": 0.35
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.82,
+        "y": 6.27,
+        "z": 1.49
+      }
+    }
+  },
+  {
+    "id": "figureheadSaborian01",
+    "name": "Figurehead of the Godhand",
+    "kind": "Decoration",
+    "prefab": "FigureheadSaborian01",
+    "icon": "ship parts/figureheadSaborian01",
+    "resilience": 15,
+    "description": "A figurehead for the bow of your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 1.4,
+        "z": -0.19
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2.81,
+        "y": 2.85,
+        "z": 4.91
+      }
+    }
+  },
+  {
+    "id": "figureheadSaborian02",
+    "name": "Figurehead of Telemon",
+    "kind": "Decoration",
+    "prefab": "FigureheadSaborian02",
+    "icon": "ship parts/figureheadSaborian02",
+    "resilience": 15,
+    "description": "A figurehead for the bow of your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 1.13,
+        "z": 1.16
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 3.69,
+        "y": 4.94,
+        "z": 2.64
+      }
+    }
+  },
+  {
+    "id": "figureheadKioki01",
+    "name": "Figurehead of the Hawk",
+    "kind": "Decoration",
+    "prefab": "FigureheadKioki01",
+    "icon": "ship parts/figureheadKioki01",
+    "resilience": 15,
+    "description": "A figurehead for the bow of your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.04,
+        "y": 0.65,
+        "z": 3.43
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 4.88,
+        "y": 3.63,
+        "z": 7.01
+      }
+    }
+  },
+  {
+    "id": "figureheadKioki02",
+    "name": "The Raptor",
+    "kind": "Decoration",
+    "prefab": "FigureheadKioki02",
+    "icon": "ship parts/figureheadKioki02",
+    "resilience": 15,
+    "description": "A figurehead for the bow of your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.71,
+        "z": 2.12
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2.54,
+        "y": 3.17,
+        "z": 4.27
+      }
+    }
+  },
+  {
+    "id": "figureheadFounder01",
+    "name": "Clawspirit of Kusiman",
+    "kind": "Decoration",
+    "prefab": "FigureheadFounder01",
+    "icon": "ship parts/figureheadFounder01",
+    "resilience": 15,
+    "description": "A figurehead for the bow of your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.38,
+        "z": 2.4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2.3,
+        "y": 4.07,
+        "z": 4.81
+      }
+    }
+  },
+  {
+    "id": "figureheadPioneer01",
+    "name": "Figurehead of Alkabar",
+    "kind": "Decoration",
+    "prefab": "FigureheadPioneer01",
+    "icon": "ship parts/figureheadPioneer01",
+    "resilience": 15,
+    "description": "A figurehead for the bow of your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": -0.01,
+        "y": -0.17,
+        "z": 1.63
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 3.43,
+        "y": 3.36,
+        "z": 3.57
+      }
+    }
+  },
+  {
+    "id": "figureheadPekoe01",
+    "name": "Figurehead of the Snake",
+    "kind": "Decoration",
+    "prefab": "FigureheadPekoe01",
+    "icon": "ship parts/figureheadPekoe01",
+    "resilience": 15,
+    "description": "A figurehead for the bow of your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.03,
+        "y": 0.75,
+        "z": 3.19
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2.95,
+        "y": 4.78,
+        "z": 6.57
+      }
+    }
+  },
+  {
+    "id": "lamp01",
+    "name": "Lamp",
+    "kind": "Lamp",
+    "prefab": "Lamp01",
+    "icon": "ship parts/lamp",
+    "resilience": 12,
+    "description": "A lamp for the ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 1.34,
+        "z": -0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.7,
+        "y": 2.67,
+        "z": 0.7
+      }
+    }
+  },
+  {
+    "id": "lampSaborian01",
+    "name": "Saborian Lamp",
+    "kind": "Lamp",
+    "prefab": "LampSaborian01",
+    "icon": "ship parts/lampSaborian_01",
+    "resilience": 12,
+    "description": "A lamp for the ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 1.31,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.79,
+        "y": 2.68,
+        "z": 0.79
+      }
+    }
+  },
+  {
+    "id": "lampKioki01",
+    "name": "Kioki Lamp",
+    "kind": "Lamp",
+    "prefab": "LampKioki01",
+    "icon": "ship parts/lampKioki_01",
+    "resilience": 12,
+    "description": "A lamp for the ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": -0.0,
+        "y": 1.33,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.73,
+        "y": 2.69,
+        "z": 0.73
+      }
+    }
+  },
+  {
+    "id": "lanternPioneer01",
+    "name": "Lightning Bug Lamp",
+    "kind": "Lamp",
+    "prefab": "LanternPioneer01",
+    "icon": "ship parts/lanternPioneer01",
+    "resilience": 12,
+    "description": "A lamp for the ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.76,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.03,
+        "y": 1.53,
+        "z": 1.03
+      }
+    }
+  },
+  {
+    "id": "deck01",
+    "name": "Deck",
+    "kind": "Deck",
+    "prefab": "Deck01",
+    "icon": "ship parts/deckMetal",
+    "resilience": 75,
+    "description": "A deck that can be built onto a ship frame.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.0,
+        "y": 0.02,
+        "z": 1.0
+      }
+    }
+  },
+  {
+    "id": "barPipe",
+    "name": "Bar Pipe",
+    "kind": "Decoration",
+    "prefab": "BarPipe",
+    "icon": "ship parts/barPipe",
+    "resilience": 30,
+    "description": "A bar made of piping.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 1.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.48,
+        "y": 1.99,
+        "z": 0.11
+      }
+    }
+  },
+  {
+    "id": "barPipeBent",
+    "name": "Bent Bar Pipe",
+    "kind": "Decoration",
+    "prefab": "BarPipeBent",
+    "icon": "ship parts/barPipeBent",
+    "resilience": 30,
+    "description": "A bent bar made of piping.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.98,
+        "z": 0.21
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.48,
+        "y": 1.96,
+        "z": 0.52
+      }
+    }
+  },
+  {
+    "id": "railingStraight",
+    "name": "Ship Railing",
+    "kind": "Decoration",
+    "prefab": "RailingStraight",
+    "icon": "ship parts/railStraightMetal",
+    "resilience": 25,
+    "description": "A straight section of a ship's railing.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.5,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2,
+        "y": 1,
+        "z": 0.1
+      }
+    }
+  },
+  {
+    "id": "railingCorner",
+    "name": "Railing Corner",
+    "kind": "Decoration",
+    "prefab": "RailingCorner",
+    "icon": "ship parts/railCornerMetal",
+    "resilience": 25,
+    "description": "A corner section of a ship's railing.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.5,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.0,
+        "y": 1,
+        "z": 1.0
+      }
+    }
+  },
+  {
+    "id": "crowsNest",
+    "name": "Crows Nest",
+    "kind": "Decoration",
+    "prefab": "CrowsNest",
+    "icon": "ship parts/crowsNest",
+    "resilience": 15,
+    "description": "A room with a view atop your ship, perfect for scouting.",
+    "woodenPrefab": "CrowsNest_Wood",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 6.92,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 4.24,
+        "y": 13.83,
+        "z": 4.37
+      }
+    }
+  },
+  {
+    "id": "plaqueFounder01",
+    "name": "Claw of Kusiman",
+    "kind": "Decoration",
+    "prefab": "PlaqueFounder01",
+    "icon": "ship parts/plaqueFounder01",
+    "resilience": 15,
+    "description": "The symbol of hope for the refugees who huddled around the fires at Capulca.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.69,
+        "z": 0.16
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 3.21,
+        "y": 3.46,
+        "z": 0.32
+      }
+    }
+  },
+  {
+    "id": "stairs1",
+    "name": "Stairs",
+    "kind": "Decoration",
+    "prefab": "Stairs1",
+    "icon": "ship parts/stairsMetal",
+    "resilience": 25,
+    "description": "A staircase to connect different decks of a ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 1.7,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.4,
+        "y": 3.4,
+        "z": 3.2
+      }
+    }
+  },
+  {
+    "id": "stove01",
+    "name": "Stove",
+    "kind": "Stove",
+    "prefab": "Stove01",
+    "icon": "ship parts/stove",
+    "resilience": 15,
+    "description": "A stove for preparing food and drink on a ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.03,
+        "y": 1.51,
+        "z": 0.01
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.97,
+        "y": 3.02,
+        "z": 1.73
+      }
+    }
+  },
+  {
+    "id": "loom01",
+    "name": "Loom",
+    "kind": "Loom",
+    "prefab": "Loom01",
+    "icon": "ship parts/loom",
+    "resilience": 15,
+    "description": "Apparatus used to automate the weaving and stitching of clothing.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": -0.07,
+        "y": 1.21,
+        "z": -0.17
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2.61,
+        "y": 2.44,
+        "z": 1.61
+      }
+    }
+  },
+  {
+    "id": "stoolWood01",
+    "name": "Barrel Stool",
+    "kind": "Decoration",
+    "prefab": "StoolWood01",
+    "icon": "ship parts/furniture/stool_wood_001",
+    "resilience": 5,
+    "description": "Furniture for your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.28,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.59,
+        "y": 0.57,
+        "z": 0.61
+      }
+    }
+  },
+  {
+    "id": "stoolMetal01",
+    "name": "Metal Stool",
+    "kind": "Decoration",
+    "prefab": "StoolMetal01",
+    "icon": "ship parts/furniture/stool_metal_001",
+    "resilience": 5,
+    "description": "Furniture for your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": -0.02,
+        "y": 0.29,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.64,
+        "y": 0.59,
+        "z": 0.65
+      }
+    }
+  },
+  {
+    "id": "stoolWood02",
+    "name": "Simple Stool",
+    "kind": "Decoration",
+    "prefab": "StoolWood02",
+    "icon": "ship parts/furniture/stool_wood_002",
+    "resilience": 5,
+    "description": "Furniture for your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.26,
+        "z": 0.01
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.53,
+        "y": 0.53,
+        "z": 0.53
+      }
+    }
+  },
+  {
+    "id": "chairMetal01",
+    "name": "Metal Chair",
+    "kind": "Decoration",
+    "prefab": "ChairMetal01",
+    "icon": "ship parts/furniture/chair_metal_001",
+    "resilience": 5,
+    "description": "Furniture for your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": -0.02,
+        "y": 0.6,
+        "z": -0.03
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.63,
+        "y": 1.21,
+        "z": 0.7
+      }
+    }
+  },
+  {
+    "id": "tableWood01",
+    "name": "Long Wooden Table",
+    "kind": "Decoration",
+    "prefab": "TableWood01",
+    "icon": "ship parts/furniture/table_wood_001",
+    "resilience": 5,
+    "description": "Furniture for your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.49,
+        "z": -0.01
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.35,
+        "y": 0.97,
+        "z": 1.24
+      }
+    }
+  },
+  {
+    "id": "tableMetal01",
+    "name": "Long Metal Table",
+    "kind": "Decoration",
+    "prefab": "TableMetal01",
+    "icon": "ship parts/furniture/table_metal_001",
+    "resilience": 5,
+    "description": "Furniture for your ship.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.49,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.34,
+        "y": 0.98,
+        "z": 1.22
+      }
+    }
+  },
+  {
+    "id": "coreMain",
+    "name": "Atlas Sky Core",
+    "kind": "Core",
+    "prefab": "CoreMain",
+    "icon": "ship parts/coreMain",
+    "resilience": 40,
+    "description": "An anti-gravity core that allows a ship to float. Can lift 1000kg of weight.",
+    "lift": 1000,
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.43,
+        "y": 1.03,
+        "z": 0.04
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 4.66,
+        "y": 2.18,
+        "z": 4.52
+      }
+    }
+  },
+  {
+    "id": "coreAtlasEnhancer",
+    "name": "Sky Core Atlas Enhancer",
+    "kind": "CoreUpgrade",
+    "prefab": "CoreAtlasEnhancer",
+    "icon": "ship parts/coreAtlasEnhancer",
+    "resilience": 20,
+    "description": "A sky core upgrade that increases lift by at least 400kg.",
+    "lift": 400,
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 1.12,
+        "z": -0.53
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.6,
+        "y": 2.28,
+        "z": 1.75
+      }
+    }
+  },
+  {
+    "id": "coreGenerator",
+    "name": "Sky Core Generator",
+    "kind": "CoreUpgrade",
+    "prefab": "CoreGenerator",
+    "icon": "ship parts/coreGenerator",
+    "resilience": 20,
+    "description": "A sky core upgrade that increases lift by at least 400kg.",
+    "lift": 400,
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": -0.0,
+        "y": 1.33,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.99,
+        "y": 2.67,
+        "z": 3.96
+      }
+    }
+  },
+  {
+    "id": "coreAirFilter",
+    "name": "Sky Core Air Filter",
+    "kind": "CoreUpgrade",
+    "prefab": "CoreAirFilter",
+    "icon": "ship parts/coreAirFilter",
+    "resilience": 20,
+    "description": "A sky core upgrade that increases lift by at least 600kg.",
+    "lift": 600,
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": -0.01,
+        "y": 0.57,
+        "z": -0.02
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.65,
+        "y": 1.69,
+        "z": 1.66
+      }
+    }
+  },
+  {
+    "id": "coreCoolantSystem",
+    "name": "Sky Core Coolant System",
+    "kind": "CoreUpgrade",
+    "prefab": "CoreCoolantSystem",
+    "icon": "ship parts/coreCoolantSystem",
+    "resilience": 20,
+    "description": "A sky core upgrade that increases lift by at least 600kg.",
+    "lift": 600,
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": -0.67,
+        "y": 1.43,
+        "z": -0.54
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2.77,
+        "y": 2.86,
+        "z": 2.45
+      }
+    }
+  },
+  {
+    "id": "coreStabiliser",
+    "name": "Sky Core Stabiliser",
+    "kind": "CoreUpgrade",
+    "prefab": "CoreStabiliser",
+    "icon": "ship parts/coreStabiliser",
+    "resilience": 20,
+    "description": "A sky core upgrade that increases lift by at least 600kg.",
+    "lift": 600,
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.57,
+        "y": 0.71,
+        "z": -0.32
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 2.13,
+        "y": 1.44,
+        "z": 1.7
+      }
+    }
+  },
+  {
+    "id": "coreComputer",
+    "name": "Sky Core Computer",
+    "kind": "CoreUpgrade",
+    "prefab": "CoreComputer",
+    "icon": "ship parts/coreComputer",
+    "resilience": 20,
+    "description": "A sky core upgrade that increases lift by at least 800kg.",
+    "lift": 800,
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.82,
+        "z": 0.44
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.18,
+        "y": 1.64,
+        "z": 2.2
+      }
+    }
+  },
+  {
+    "id": "coreCircuitryNetwork",
+    "name": "Sky Core Circuitry Network",
+    "kind": "CoreUpgrade",
+    "prefab": "CoreCircuitryNetwork",
+    "icon": "ship parts/coreCircuitryNetwork",
+    "resilience": 20,
+    "description": "A sky core upgrade that increases lift by at least 800kg.",
+    "lift": 800,
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": -0.39,
+        "y": 1.51,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.67,
+        "y": 3.01,
+        "z": 0.77
+      }
+    }
+  },
+  {
+    "id": "coreEfficiencyModule",
+    "name": "Sky Core Efficiency Module",
+    "kind": "CoreUpgrade",
+    "prefab": "CoreEfficiencyModule",
+    "icon": "ship parts/coreEfficiencyModule",
+    "resilience": 20,
+    "description": "A sky core upgrade that increases lift by at least 800kg.",
+    "lift": 800,
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": -0.03,
+        "y": 1.28,
+        "z": 0.29
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.96,
+        "y": 2.57,
+        "z": 2.35
+      }
+    }
+  },
+  {
+    "id": "modularEngine",
+    "name": "Engine",
+    "kind": "Engine",
+    "prefab": "ModularEngine",
+    "icon": "schematic_icon_engine",
+    "resilience": 15,
+    "description": "Gives a ship thrust. It needs a power generator with fuel.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.6,
+        "y": 1.6,
+        "z": 3.2
+      }
+    }
+  },
+  {
+    "id": "modularWing",
+    "name": "Wing",
+    "kind": "Wing",
+    "prefab": "ModularWing",
+    "icon": "schematic_icon_wing",
+    "resilience": 15,
+    "description": "Helps a ship to turn.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 1.6,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 3.2,
+        "y": 0.4,
+        "z": 1.8
+      }
+    }
+  },
+  {
+    "id": "modularCannon",
+    "name": "Cannon",
+    "kind": "Cannon",
+    "prefab": "ModularCannon",
+    "icon": "schematic_icon_cannon",
+    "resilience": 15,
+    "description": "Fires cannon shells at other ships.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.65,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 1.0,
+        "y": 1.3,
+        "z": 2.8
+      }
+    }
+  },
+  {
+    "id": "modularSwivelGun",
+    "name": "Swivel Gun",
+    "kind": "SwivelGun",
+    "prefab": "ModularSwivelGun",
+    "icon": "schematic_icon_swivelgun",
+    "resilience": 15,
+    "description": "A light gun that turns in every direction.",
+    "block": {
+      "shape": "Box",
+      "position": {
+        "x": 0.0,
+        "y": 0.65,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "size": {
+        "x": 0.8,
+        "y": 1.3,
+        "z": 1.8
+      }
+    }
+  }
+]

@@ -1,15 +1,17 @@
+using WorldsAdrift.Application.Events;
+using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Domain.World;
 
 namespace WorldsAdrift.Application.World;
 
 /// <summary>Adds, changes and removes entities, and keeps every client informed.</summary>
-public sealed class WorldStage(GameWorld world, WorldSessions sessions, IComponentStore components, IClientGateway gateway)
+public sealed class WorldStage(GameWorld world, WorldSessions sessions, IComponentStore components, IClientGateway gateway, IEventBus events)
 {
-    /// <summary>Shows everything that exists, beginning with the ground and, when someone is going to play, that player.</summary>
-    public void Open(WorldSession session)
+    /// <summary>Shows everything that exists, beginning with the ground and the player.</summary>
+    public void Open(PlayerSession session)
     {
         sessions.Open(session);
-        IEnumerable<WorldEntity> first = session is PlayerSession { Player: var player } ? [world.Island, player] : [world.Island];
+        IEnumerable<WorldEntity> first = [world.Island, session.Player];
         foreach (WorldEntity entity in first.Union(world.Entities))
         {
             Show(session, entity);
@@ -19,7 +21,7 @@ public sealed class WorldStage(GameWorld world, WorldSessions sessions, ICompone
     public TEntity Add<TEntity>(Func<EntityId, TEntity> create) where TEntity : WorldEntity
     {
         TEntity entity = world.Add(create);
-        foreach (WorldSession session in sessions.All)
+        foreach (PlayerSession session in sessions.All)
         {
             Show(session, entity);
         }
@@ -34,13 +36,15 @@ public sealed class WorldStage(GameWorld world, WorldSessions sessions, ICompone
     {
         world.Remove(entity);
         components.Forget(entity.Id);
-        foreach (WorldSession session in sessions.All.Where(session => session.Forget(entity)))
+        foreach (PlayerSession session in sessions.All.Where(session => session.Forget(entity)))
         {
             gateway.RemoveEntity(session.Client, entity.Id);
         }
+
+        events.Publish(new EntityRemoved(entity.Id));
     }
 
-    public void CompleteLoading(WorldSession session, Prefab prefab)
+    public void CompleteLoading(PlayerSession session, Prefab prefab)
     {
         session.CompleteLoading(prefab);
         ShowReady(session);
@@ -56,19 +60,19 @@ public sealed class WorldStage(GameWorld world, WorldSessions sessions, ICompone
     }
 
     /// <summary>Passes on a change one client made. That client already knows.</summary>
-    public void Relay(WorldSession sender, WorldEntity entity, ComponentPayload update) =>
+    public void Relay(PlayerSession sender, WorldEntity entity, ComponentPayload update) =>
         Update(entity, update, sessions.All.Where(session => session != sender));
 
-    private void Update(WorldEntity entity, ComponentPayload update, IEnumerable<WorldSession> audience)
+    private void Update(WorldEntity entity, ComponentPayload update, IEnumerable<PlayerSession> audience)
     {
         components.Apply(entity, update);
-        foreach (WorldSession session in audience.Where(session => session.Sees(entity)))
+        foreach (PlayerSession session in audience.Where(session => session.Sees(entity)))
         {
             gateway.UpdateComponent(session.Client, entity.Id, update);
         }
     }
 
-    private void Show(WorldSession session, WorldEntity entity)
+    private void Show(PlayerSession session, WorldEntity entity)
     {
         if (session.Await(entity) is { } prefab)
         {
@@ -78,11 +82,11 @@ public sealed class WorldStage(GameWorld world, WorldSessions sessions, ICompone
         ShowReady(session);
     }
 
-    private void ShowReady(WorldSession session)
+    private void ShowReady(PlayerSession session)
     {
         foreach (WorldEntity entity in session.TakeReady())
         {
-            IReadOnlyList<ComponentId> authority = session.RoleFor(entity) is { } role ? components.OwnedBy(role, entity) : [];
+            IReadOnlyList<ComponentId> authority = entity.IsControlledBy(session.Player) ? components.OwnedByClient(entity) : [];
             gateway.AddEntity(
                 session.Client,
                 new EntitySnapshot(entity.Id, session.PrefabOf(entity), components.Snapshot(entity), authority));

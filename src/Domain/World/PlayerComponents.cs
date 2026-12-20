@@ -27,6 +27,30 @@ public static class PlayerComponents
     /// <summary>TreeCutterState: which part of a tree the salvage tool points at.</summary>
     public static ComponentId TreeAim { get; } = new(1037);
 
+    /// <summary>ScannerToolPlayerState: what the player scans.</summary>
+    public static ComponentId Scanner { get; } = new(2107);
+
+    /// <summary>ItemPlacingState: where the player puts an item down.</summary>
+    public static ComponentId Placing { get; } = new(1017);
+
+    /// <summary>KnowledgeClientState: what the player buys in the knowledge tree.</summary>
+    public static ComponentId Spending { get; } = new(1334);
+
+    /// <summary>SchematicsUnlearnerState: which schematics the player forgets.</summary>
+    public static ComponentId Forgetting { get; } = new(1260);
+
+    /// <summary>ShipHullAgentClientState: which hulls the player loads, draws and saves.</summary>
+    public static ComponentId HullRequest { get; } = new(1208);
+
+    /// <summary>PlacementToolPlayerState: which ship part the player begins to move.</summary>
+    public static ComponentId Lifting { get; } = new(1239);
+
+    /// <summary>BuilderState: where the player puts a ship part.</summary>
+    public static ComponentId Building { get; } = new(1070);
+
+    /// <summary>ShipControlInput: how the player moves the levers of the helm.</summary>
+    public static ComponentId Steering { get; } = new(1111);
+
     /// <summary>LogoutState: the client asks to leave the world through it.</summary>
     public static ComponentId LogoutRequest { get; } = new(1145);
 

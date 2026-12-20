@@ -22,7 +22,7 @@ internal sealed class InventoryTemplates : IComponentTemplates
             height: player.Inventory.Grid.Height,
             allowedItems: [],
             hasBelt: true,
-            beltRow: player.Inventory.Grid.SeparatorRow));
+            beltRow: player.Inventory.Grid.SeparatorRow ?? 0));
         catalog.AddForClient((PlayerEntity _) => new InventoryModificationState.Data());
         catalog.Add((PlayerEntity player) =>
         {

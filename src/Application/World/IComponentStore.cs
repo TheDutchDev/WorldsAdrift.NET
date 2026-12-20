@@ -7,7 +7,7 @@ public interface IComponentStore
 {
     IReadOnlyList<ComponentPayload> Snapshot(WorldEntity entity);
 
-    IReadOnlyList<ComponentId> OwnedBy(ComponentOwner owner, WorldEntity entity);
+    IReadOnlyList<ComponentId> OwnedByClient(WorldEntity entity);
 
     bool Supports(WorldEntity entity, ComponentId component);
 

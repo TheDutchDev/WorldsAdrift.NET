@@ -18,27 +18,15 @@ internal sealed class ComponentTemplateCatalog
 
     public IReadOnlyList<ComponentTemplate> Templates => _templates;
 
-    /// <summary>Adds a component that the server decides about.</summary>
-    public void Add<TComponent, TEntity>(Func<TEntity, IComponentData<TComponent>> create)
+    /// <summary>Adds a component that the server decides about. An entity for which the function returns null does not get it.</summary>
+    public void Add<TComponent, TEntity>(Func<TEntity, IComponentData<TComponent>?> create)
         where TComponent : IComponentMetaclass
         where TEntity : WorldEntity =>
-        Add(create, _ => ComponentOwner.Server);
+        _templates.Add(new TypedComponentTemplate<TComponent, TEntity>(create, belongsToClient: false));
 
     /// <summary>Adds a component that the controlling player's client decides about.</summary>
     public void AddForClient<TComponent, TEntity>(Func<TEntity, IComponentData<TComponent>> create)
         where TComponent : IComponentMetaclass
         where TEntity : WorldEntity =>
-        Add(create, _ => ComponentOwner.Client);
-
-    /// <summary>Adds a component that the physics program decides about.</summary>
-    public void AddForPhysics<TComponent, TEntity>(Func<TEntity, IComponentData<TComponent>> create)
-        where TComponent : IComponentMetaclass
-        where TEntity : WorldEntity =>
-        Add(create, _ => ComponentOwner.Physics);
-
-    /// <summary>Adds a component whose owner differs between entities.</summary>
-    public void Add<TComponent, TEntity>(Func<TEntity, IComponentData<TComponent>> create, Func<TEntity, ComponentOwner> ownerFor)
-        where TComponent : IComponentMetaclass
-        where TEntity : WorldEntity =>
-        _templates.Add(new TypedComponentTemplate<TComponent, TEntity>(create, ownerFor));
+        _templates.Add(new TypedComponentTemplate<TComponent, TEntity>(create, belongsToClient: true));
 }

@@ -6,4 +6,6 @@ public sealed class StandingTreeEntity(EntityId id, TreeSpecies species, Materia
     : TreeEntity(id, species, wood, spot.Position, spot.Rotation, species.AllSections)
 {
     public bool IsDamaged => SectionCount < Species.Sections;
+
+    public void Regrow() => Sections = Species.AllSections;
 }

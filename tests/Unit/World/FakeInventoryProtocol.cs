@@ -10,7 +10,9 @@ internal sealed class FakeInventoryProtocol : IInventoryProtocol
     /// <summary>What the next request asks for.</summary>
     public InventoryChange Request { get; set; } = _ => false;
 
-    public IReadOnlyList<InventoryChange> Read(EntityId player, ComponentPayload request) => [Request];
+    public IReadOnlyList<InventoryChange> Read(ComponentPayload request) => [Request];
 
-    public IReadOnlyList<ComponentPayload> Describe(Inventory inventory) => [new(new ComponentId(1081), [])];
+    public IReadOnlyList<ComponentPayload> Describe(Inventory inventory) => [DescribeContents(inventory)];
+
+    public ComponentPayload DescribeContents(Inventory contents) => new(new ComponentId(1081), []);
 }

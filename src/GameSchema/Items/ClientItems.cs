@@ -13,6 +13,9 @@ internal static class ClientItems
     public static Improbable.Collections.List<ScalaSlottedInventoryItem> Of(Inventory inventory) =>
         [.. Gauntlet.Modes.Select(GauntletItem), .. inventory.Items.Select(Of)];
 
+    /// <summary>A container has no gauntlet in it.</summary>
+    public static Improbable.Collections.List<ScalaSlottedInventoryItem> In(Inventory container) => [.. container.Items.Select(Of)];
+
     /// <summary>The client reserves the first 100 item ids for items that are always worn.</summary>
     private static ScalaSlottedInventoryItem GauntletItem(ItemDescription item, int hotBarSlot) => new(
         itemId: hotBarSlot + 1,

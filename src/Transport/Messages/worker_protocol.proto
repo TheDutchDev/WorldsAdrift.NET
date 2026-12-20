@@ -30,7 +30,14 @@ message WorkerReady {
 
 message UpdateWorkerConfiguration {
   optional bool is_complete_list = 1;
+  repeated WorkerFlag worker_flag = 2;
   optional string worker_id = 3;
+}
+
+message WorkerFlag {
+  string name = 1;
+  string value = 2;
+  bool is_deleted = 3;
 }
 
 message CriticalSectionBoundary {

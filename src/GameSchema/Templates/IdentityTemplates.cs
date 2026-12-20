@@ -10,7 +10,7 @@ using WorldsAdrift.Domain.World;
 
 namespace WorldsAdrift.GameSchema.Templates;
 
-internal sealed class IdentityTemplates : IComponentTemplates
+internal sealed class IdentityTemplates(ScannedDatabanks databanks) : IComponentTemplates
 {
     /// <summary>The key under which the client looks for the character's appearance.</summary>
     private const string AppearanceKey = "bossaNetCharacterData";
@@ -25,7 +25,7 @@ internal sealed class IdentityTemplates : IComponentTemplates
             bossaNetGameClientToken: string.Empty,
             bossaId: player.Character.Uid.Value));
         catalog.Add((PlayerEntity player) => new PlayerPropertiesState.Data(
-            properties: [],
+            databanks.PropertiesOf(player),
             customisation: new Map<string, string> { [AppearanceKey] = JsonSerializer.Serialize(ClientCharacter.From(player.Character)) },
             ownedAppIds: [],
             observerCamMode: false));

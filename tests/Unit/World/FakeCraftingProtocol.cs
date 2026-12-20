@@ -9,11 +9,15 @@ namespace WorldsAdrift.Unit.World;
 internal sealed class FakeCraftingProtocol : ICraftingProtocol
 {
     /// <summary>What the next request asks for.</summary>
-    public WorkbenchChange Request { get; set; } = _ => false;
+    public WorkbenchRequest Request { get; set; } = new(Place: null, _ => false);
 
-    public IReadOnlyList<WorkbenchChange> Read(EntityId player, ComponentPayload request) => [Request];
+    public EntityId? ReadPlace(ComponentPayload request) => null;
+
+    public IReadOnlyList<WorkbenchRequest> Read(PlayerEntity player, ComponentPayload request) => [Request];
 
     public ComponentPayload Describe(Workbench workbench) => new(new ComponentId(1), []);
+
+    public ComponentPayload Opened(PlayerEntity player, Workbench workbench) => new(new ComponentId(4), []);
 
     public ComponentPayload Started(Schematic schematic) => new(new ComponentId(2), []);
 

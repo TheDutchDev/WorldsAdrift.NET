@@ -16,7 +16,7 @@ public sealed class PlayerInventories(IInventoryRepository inventories, Starting
     /// </summary>
     public void Save(PlayerEntity player)
     {
-        if (player.Workbench.IsEmpty)
+        if (player.Workbench.IsEmpty && player.Using is not IWorkplace { Workbench.IsEmpty: false })
         {
             inventories.Save(player.Character.Uid, player.Inventory);
         }

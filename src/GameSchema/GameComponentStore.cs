@@ -14,8 +14,8 @@ internal sealed class GameComponentStore(ComponentTemplateCatalog templates) : I
             new ComponentPayload(value.Key, ComponentCodec.SerializeSnapshot(value.Key.Value, value.Value.Data))),
     ];
 
-    public IReadOnlyList<ComponentId> OwnedBy(ComponentOwner owner, WorldEntity entity) =>
-        [.. ValuesOf(entity).Where(value => value.Value.Template.OwnerFor(entity) == owner).Select(value => value.Key)];
+    public IReadOnlyList<ComponentId> OwnedByClient(WorldEntity entity) =>
+        [.. ValuesOf(entity).Where(value => value.Value.Template.BelongsToClient).Select(value => value.Key)];
 
     public bool Supports(WorldEntity entity, ComponentId component) => ValuesOf(entity).ContainsKey(component);
 

@@ -2,6 +2,7 @@ using Bossa.Travellers.Craftingstation;
 using WorldsAdrift.Application.World;
 using WorldsAdrift.Application.World.Crafting;
 using WorldsAdrift.Domain.Crafting;
+using WorldsAdrift.Domain.World;
 using EntityId = WorldsAdrift.Domain.World.EntityId;
 
 namespace WorldsAdrift.GameSchema.Crafting;
@@ -10,25 +11,35 @@ internal sealed class CraftingProtocol(ISchematicCatalog catalog, SlottedMateria
 {
     private const int AllSlots = -1;
 
-    public IReadOnlyList<WorkbenchChange> Read(EntityId player, ComponentPayload request)
+    public EntityId? ReadPlace(ComponentPayload request) =>
+        Read(request).craftingStationEntityId is { HasValue: true } place ? place.Value.ToDomain() : null;
+
+    public IReadOnlyList<WorkbenchRequest> Read(PlayerEntity player, ComponentPayload request)
     {
-        var update = (PlayerCraftingInteractionState.Update)ComponentCodec.DeserializeUpdate(request.Id.Value, request.Data);
-        Improbable.EntityId own = new(player.Value);
+        PlayerCraftingInteractionState.Update update = Read(request);
         return
         [
-            .. Changes(update.returnItemToInventory.Where(item => item.craftingInventoryEntityId == own && item.slotType == CraftingSlotType.Main),
-                (workbench, item) => item.slotIndex == AllSlots ? workbench.ReturnAll() : workbench.ReturnMaterial(item.slotIndex)),
-            .. Changes(update.setSchematic, (workbench, choice) =>
-                workbench.Select(choice.schematicId.HasValue ? catalog.Find(choice.schematicId.Value) : null)),
-            .. Changes(update.addItemFromInventory.Where(item => item.craftingInventoryEntityId == own && item.slotType == CraftingSlotType.Main),
-                (workbench, item) => workbench.AddMaterial(item.itemId, item.targetSlotIndex)),
-            .. Changes(update.startPlayerCrafting, (workbench, _) => workbench.Start()),
+            .. update.returnItemToInventory.Where(item => item.slotType == CraftingSlotType.Main)
+                .Select(item => new WorkbenchRequest(item.craftingInventoryEntityId.ToDomain(), workbench =>
+                    item.slotIndex == AllSlots ? workbench.ReturnAll() : workbench.ReturnMaterial(item.slotIndex))),
+            .. update.setSchematic.Select(choice => new WorkbenchRequest(Place: null, workbench =>
+                workbench.Select(choice.schematicId.HasValue ? Find(player, choice.schematicId.Value) : null))),
+            .. update.addItemFromInventory.Where(item => item.slotType == CraftingSlotType.Main)
+                .Select(item => new WorkbenchRequest(item.craftingInventoryEntityId.ToDomain(), workbench =>
+                    workbench.AddMaterial(item.itemId, item.targetSlotIndex))),
+            .. update.startPlayerCrafting.Select(_ => new WorkbenchRequest(player.Id, workbench => workbench.Start())),
+            .. update.startCrafting.Select(start => new WorkbenchRequest(
+                start.craftingEntity.ToDomain(), workbench => workbench.Start())),
         ];
     }
 
     public ComponentPayload Describe(Workbench workbench) => Payload.Of(new CraftingStationClientState.Update()
-        .SetClientSchematicId(workbench.Schematic?.Id ?? string.Empty)
+        .SetClientSchematicId(ClientSchematics.ReferenceTo(workbench.Schematic))
+        .SetPredictedStats(PredictedStats.Of(workbench.Schematic))
         .SetSlottedMaterials(materials.On(workbench)));
+
+    public ComponentPayload Opened(PlayerEntity player, Workbench workbench) => Payload.Of(new CraftingStationClientState.Update()
+        .AddPlayerStartCrafting(new PlayerStartCrafting(player.Id.ToGame(), ClientSchematics.ReferenceTo(workbench.Schematic))));
 
     public ComponentPayload Started(Schematic schematic) => Payload.Of(new CraftingStationClientState.Update()
         .SetItemReadyInSeconds(SecondsOf(schematic))
@@ -38,8 +49,14 @@ internal sealed class CraftingProtocol(ISchematicCatalog catalog, SlottedMateria
         .SetItemReadyInSeconds(0)
         .AddCraftingCompleted(new CraftingCompleted(schematic.Id)));
 
+    /// <summary>Only finds what the player knows.</summary>
+    private Schematic? Find(PlayerEntity player, string id) =>
+        player.Knowledge.Memory.Find(id)
+        ?? (player.HullDesigns.Find(id) is { } hull ? FrameRecipe.For(hull) : null)
+        ?? (catalog.Find(id) is { IsCommon: true } common ? common : null);
+
     private static int SecondsOf(Schematic schematic) => (int)schematic.TimeToCraft.TotalSeconds;
 
-    private static IEnumerable<WorkbenchChange> Changes<TRequest>(IEnumerable<TRequest> requests, Func<Workbench, TRequest, bool> change) =>
-        requests.Select<TRequest, WorkbenchChange>(request => workbench => change(workbench, request));
+    private static PlayerCraftingInteractionState.Update Read(ComponentPayload request) =>
+        (PlayerCraftingInteractionState.Update)ComponentCodec.DeserializeUpdate(request.Id.Value, request.Data);
 }

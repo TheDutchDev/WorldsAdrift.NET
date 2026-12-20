@@ -1,6 +1,7 @@
 using WorldsAdrift.Application.Events;
 using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Application.World.Resources;
+using WorldsAdrift.Domain.Characters;
 using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Islands;
 
@@ -21,6 +22,12 @@ public sealed class PopulateIsland(GameWorld world, WorldStage stage, ResourceNu
         foreach (Spot deposit in layout.FuelDeposits.Concat(layout.MetalDeposits))
         {
             nursery.PlaceDeposit(deposit);
+        }
+
+        foreach ((int index, PrefabSpot databank) in layout.Databanks.Index())
+        {
+            var name = new DatabankId($"{world.Island.Prefab.Name}/{index}");
+            world.Island.Databanks.Add(stage.Add(id => new DatabankEntity(id, name, world.Island, databank)));
         }
     }
 

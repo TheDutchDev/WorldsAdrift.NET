@@ -1,0 +1,34 @@
+using System.Numerics;
+using WorldsAdrift.Application.World.Physics;
+using WorldsAdrift.Domain.World;
+using WorldsAdrift.Domain.World.Physics;
+
+namespace WorldsAdrift.Unit.World;
+
+internal sealed class FakePhysicsEngine : IPhysicsEngine
+{
+    public Dictionary<EntityId, BodyModel> Standing { get; } = [];
+
+    public Dictionary<EntityId, BodyModel> Falling { get; } = [];
+
+    /// <summary>What the next step moves.</summary>
+    public Dictionary<EntityId, BodyMotion> Moved { get; } = [];
+
+    public void Place(EntityId id, BodyModel body, WorldPosition position, Quaternion rotation) => Standing[id] = body;
+
+    public void Drop(EntityId id, BodyModel body, BodyMotion motion) => Falling[id] = body;
+
+    public void Remove(EntityId id)
+    {
+        Standing.Remove(id);
+        Falling.Remove(id);
+    }
+
+    public Dictionary<EntityId, Push> Pushed { get; } = [];
+
+    public void Push(EntityId id, Push push) => Pushed[id] = push;
+
+    public BodyMotion? MotionOf(EntityId id) => Moved.TryGetValue(id, out BodyMotion? motion) ? motion : null;
+
+    public IReadOnlyDictionary<EntityId, BodyMotion> Advance(TimeSpan time) => Moved;
+}

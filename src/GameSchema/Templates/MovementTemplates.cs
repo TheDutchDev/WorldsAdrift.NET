@@ -19,15 +19,7 @@ internal sealed class MovementTemplates : IComponentTemplates
 
     public void AddTo(ComponentTemplateCatalog catalog)
     {
-        catalog.Add((WorldEntity entity) => new TransformState.Data(
-            localPosition: entity.Position.ToFixedPoint(),
-            localRotation: entity.Rotation.ToPacked(),
-            parent: null,
-            pivot: new Vector3d(0, 0, 0),
-            velocity: new Vector3f(0, 0, 0),
-            angularVelocity: new Vector3f(0, 0, 0),
-            isSleeping: false,
-            timestamp: 0), ByPhysicsIfMoving);
+        catalog.Add((WorldEntity entity) => Transforms.Of(entity));
         catalog.Add((WorldEntity _) => new TransformHierarchyState.Data(children: []));
         catalog.Add((WorldEntity entity) => new GlobalTransformState.Data(
             entity.Position.ToCoordinates(), entity.Rotation.ToGame(), pivot: new Vector3d(0, 0, 0), timestamp: 0));
@@ -62,14 +54,11 @@ internal sealed class MovementTemplates : IComponentTemplates
         AddLatency(catalog);
     }
 
-    private static ComponentOwner ByPhysicsIfMoving(WorldEntity entity) =>
-        entity.IsMovedByPhysics ? ComponentOwner.Physics : ComponentOwner.Server;
-
     private static void AddTeleporting(ComponentTemplateCatalog catalog)
     {
         catalog.Add((WorldEntity _) => new TeleportRequestState.Data(
             localPosition: new Option<Vector3d>(), localRotation: new Option<Quaternion>(), parent: new Option<Parent>(), request: 0));
-        catalog.Add((WorldEntity _) => new TeleportAckState.Data(lastExecutedRequest: 0), ByPhysicsIfMoving);
+        catalog.Add((WorldEntity _) => new TeleportAckState.Data(lastExecutedRequest: 0));
     }
 
     private static void AddLatency(ComponentTemplateCatalog catalog)

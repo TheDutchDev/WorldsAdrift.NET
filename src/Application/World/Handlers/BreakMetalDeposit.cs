@@ -1,12 +1,13 @@
 using WorldsAdrift.Application.Events;
 using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Application.World.Resources;
+using WorldsAdrift.Domain.World.Physics;
 using WorldsAdrift.Domain.World.Resources;
 
 namespace WorldsAdrift.Application.World.Handlers;
 
 public sealed class BreakMetalDeposit(
-    WorldStage stage, IMetalDepositProtocol protocol, ILodgingProtocol lodging, IWorldEventQueue queue, ResourceOptions options)
+    WorldStage stage, IMetalDepositProtocol protocol, ILodgingProtocol lodging, IEventBus events, IWorldEventQueue queue, ResourceOptions options)
     : IEventHandler<EntityShot>
 {
     public void Handle(EntityShot @event)
@@ -30,6 +31,7 @@ public sealed class BreakMetalDeposit(
         foreach (DepositPieceEntity piece in deposit.Pieces.Where(stage.Contains))
         {
             stage.Update(piece, lodging.Describe(piece));
+            events.Publish(new CameLoose(piece.Id, piece.Body, BodyMotion.Still(piece.Position, piece.Rotation)));
             queue.EnqueueAfter(options.DebrisLifetime, new DebrisDue(piece));
         }
     }

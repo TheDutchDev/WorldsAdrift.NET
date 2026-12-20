@@ -22,7 +22,8 @@ internal sealed class IslandTemplates : IComponentTemplates
             islandBoundsSize: new Vector3f(100, 100, 100),
             creatorName: new Option<string>(),
             localTurretsChecked: false,
-            islandDatabanks: []));
+            islandDatabanks: [.. island.Databanks.Select(databank =>
+                new IslandDatabank(databank.Id.ToGame(), (island.Position - databank.Position).ToGame()))]));
         catalog.Add((IslandEntity _) => new IslandFabricState.Data(
             maxRespawners: 5,
             respawnersRequired: 0,

@@ -18,7 +18,7 @@ public sealed class CarryingAndCraftingTests
     private static readonly ClientId Client = new(7);
     private static readonly EntityId Player = new(2);
     private static readonly Character Ayla = new(CharacterUid.New(), "Ayla");
-    private static readonly Schematic Lamp = new("lamp", "Lamp", "tools", TimeSpan.FromSeconds(3), new ItemStack(TestItems.Torch),
+    private static readonly Schematic Lamp = new("lamp", "Lamp", "tools", TimeSpan.FromSeconds(3), new ItemProduct(new ItemStack(TestItems.Torch)),
         [new Requirement("Casing", "Metal", 30, "iron")]);
 
     private readonly WorldFixture _world = new(new WorldOptions
@@ -32,7 +32,7 @@ public sealed class CarryingAndCraftingTests
     [Fact]
     public void A_carried_out_request_is_saved_and_answered()
     {
-        AskInventory(inventory => inventory.Move(Iron, new GridPosition(5, 5)));
+        AskInventory(inventories => inventories.Own.Move(Iron, new GridPosition(5, 5)));
 
         Assert.Equal(["update 2: 1081"], _world.Drain());
         Assert.Equal(new GridPosition(5, 5), Assert.Single(Saved).Position);
@@ -41,7 +41,7 @@ public sealed class CarryingAndCraftingTests
     [Fact]
     public void A_refused_request_is_answered_too_because_the_client_waits_for_it()
     {
-        AskInventory(inventory => inventory.Move(Iron, new GridPosition(-1, 0)));
+        AskInventory(inventories => inventories.Own.Move(Iron, new GridPosition(-1, 0)));
 
         Assert.Equal(["update 2: 1081"], _world.Drain());
         Assert.Empty(_world.Inventories.Saved);
@@ -86,7 +86,7 @@ public sealed class CarryingAndCraftingTests
 
         Assert.Equal(50, Assert.Single(Saved).Stack.Amount);
         _world.Drain();
-        _world.Events.Publish(new CraftingDue(Client, Player));
+        _world.Events.Publish((CraftingDue)Assert.Single(_world.Queue.Delayed).Event);
         Assert.Empty(_world.Drain());
     }
 
@@ -118,7 +118,7 @@ public sealed class CarryingAndCraftingTests
 
     private void AskWorkbench(WorkbenchChange change)
     {
-        _world.CraftingProtocol.Request = change;
+        _world.CraftingProtocol.Request = new WorkbenchRequest(Place: null, change);
         _world.Update(Client, Player, PlayerComponents.CraftingRequest);
     }
 }

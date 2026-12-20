@@ -1,0 +1,14 @@
+using WorldsAdrift.Domain.World.Ships;
+
+namespace WorldsAdrift.Application.World.Flying;
+
+/// <summary>Translates what simple ship parts do into the game's components.</summary>
+public interface IShipDeviceProtocol
+{
+    ComponentPayload Describe(SailEntity sail);
+
+    ComponentPayload Describe(LampEntity lamp);
+
+    /// <summary>Lets everyone near hear it.</summary>
+    ComponentPayload SoundHorn();
+}

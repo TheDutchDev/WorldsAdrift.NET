@@ -53,12 +53,12 @@ public sealed class WorldClient : IDisposable
 
     public bool IsConnected => _connection.IsConnected;
 
+    /// <summary>A setting that the server decides, or null when it leaves it to the game.</summary>
+    public string? Setting(string name) => _connection.GetWorkerFlag(name) is { HasValue: true } setting ? setting.Value : null;
+
     public List<string> LoadedPrefabs { get; } = [];
 
     public Dictionary<EntityId, string> Prefabs { get; } = [];
-
-    /// <summary>Connects the way the game does when it runs as the physics program.</summary>
-    public static WorldClient ForPhysics(Uri server) => new(server, "UnityWorker", streamCount: 1, metadata: []);
 
     public EntityId WaitForEntity(string prefab)
     {
