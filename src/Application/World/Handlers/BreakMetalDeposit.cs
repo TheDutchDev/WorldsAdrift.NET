@@ -6,7 +6,8 @@ using WorldsAdrift.Domain.World.Resources;
 namespace WorldsAdrift.Application.World.Handlers;
 
 public sealed class BreakMetalDeposit(
-    WorldStage stage, IMetalDepositProtocol protocol, IWorldEventQueue queue, ResourceOptions options) : IEventHandler<EntityShot>
+    WorldStage stage, IMetalDepositProtocol protocol, ILodgingProtocol lodging, IWorldEventQueue queue, ResourceOptions options)
+    : IEventHandler<EntityShot>
 {
     public void Handle(EntityShot @event)
     {
@@ -20,7 +21,7 @@ public sealed class BreakMetalDeposit(
         if (deposit.IsBroken)
         {
             Release(deposit);
-            queue.EnqueueAfter(options.DepositRegrowth, new RegrowthDue(deposit.Spot, Remains: deposit));
+            queue.EnqueueAfter(options.DepositRegrowth, new RegrowthDue(deposit));
         }
     }
 
@@ -28,7 +29,7 @@ public sealed class BreakMetalDeposit(
     {
         foreach (DepositPieceEntity piece in deposit.Pieces.Where(stage.Contains))
         {
-            stage.Update(piece, protocol.Release(piece));
+            stage.Update(piece, lodging.Describe(piece));
             queue.EnqueueAfter(options.DebrisLifetime, new DebrisDue(piece));
         }
     }

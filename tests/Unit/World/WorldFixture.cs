@@ -50,6 +50,7 @@ internal sealed class WorldFixture
         .AddSingleton<IInteractionProtocol>(InteractionProtocol)
         .AddSingleton<ITreeProtocol>(TreeProtocol)
         .AddSingleton<IMetalDepositProtocol, FakeMetalDepositProtocol>()
+        .AddSingleton<ILodgingProtocol, FakeLodgingProtocol>()
         .BuildServiceProvider();
 
     public IEventBus Events => _services.GetRequiredService<IEventBus>();

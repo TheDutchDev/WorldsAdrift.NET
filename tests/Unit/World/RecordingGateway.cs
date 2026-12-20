@@ -17,7 +17,7 @@ internal sealed class RecordingGateway : IClientGateway
     public void UpdateComponent(ClientId client, EntityId entity, ComponentPayload update) =>
         Sent.Add($"update {entity.Value}: {update.Id.Value}");
 
-    private static string Describe(Prefab prefab) => prefab.Context.Length == 0 ? prefab.Name : $"{prefab.Name}@{prefab.Context}";
+    private static string Describe(Prefab prefab) => prefab.Context == Prefab.DefaultContext ? prefab.Name : $"{prefab.Name}@{prefab.Context}";
 
     private static string Join(IEnumerable<ComponentId> components) => string.Join(',', components.Select(component => component.Value));
 }

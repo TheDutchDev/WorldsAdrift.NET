@@ -25,7 +25,8 @@ public sealed class ResourceNursery(WorldStage stage, IItemCatalog items, ITreeC
         }
         else
         {
-            stage.Add(id => new FuelDepositEntity(id, spot, MaterialOf(Fuel)));
+            FuelCradleEntity cradle = stage.Add(id => new FuelCradleEntity(id, spot));
+            stage.Add(id => new FuelPodEntity(id, cradle, MaterialOf(Fuel)));
         }
     }
 

@@ -6,4 +6,7 @@ namespace WorldsAdrift.Domain.World.Resources;
 public interface IRegrowing
 {
     Spot Spot { get; }
+
+    /// <summary>What stays behind until then.</summary>
+    WorldEntity Remains { get; }
 }

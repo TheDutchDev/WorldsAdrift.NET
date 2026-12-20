@@ -23,13 +23,9 @@ internal sealed class MetalDepositProtocol : IMetalDepositProtocol
             .SetExploded(deposit.IsBroken)),
     ];
 
-    public ComponentPayload Release(DepositPieceEntity piece) => Payload.Of(new LodgeableState.Update().SetIsLodged(false));
-
     private static Vector3f OffsetOf(MetalDepositEntity deposit, WorldPosition point)
     {
-        Vector3 distance = new(
-            (float)(point.X - deposit.Position.X), (float)(point.Y - deposit.Position.Y), (float)(point.Z - deposit.Position.Z));
-        Vector3 offset = Vector3.Transform(distance, Quaternion.Inverse(deposit.Rotation));
+        Vector3 offset = Vector3.Transform(point - deposit.Position, Quaternion.Inverse(deposit.Rotation));
         return new Vector3f(offset.X, offset.Y, offset.Z);
     }
 }

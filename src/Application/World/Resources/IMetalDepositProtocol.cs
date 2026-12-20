@@ -9,6 +9,4 @@ public interface IMetalDepositProtocol
     ComponentPayload Splinter(MetalDepositEntity deposit, WorldPosition point);
 
     IReadOnlyList<ComponentPayload> Describe(MetalDepositEntity deposit);
-
-    ComponentPayload Release(DepositPieceEntity piece);
 }

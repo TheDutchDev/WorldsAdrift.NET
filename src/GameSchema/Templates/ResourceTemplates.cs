@@ -54,6 +54,8 @@ internal sealed class ResourceTemplates : IComponentTemplates
                     timeToUse: 0),
             ],
             syncSchematics: false));
+        catalog.Add((DepositPieceEntity piece) => LodgingOf(piece));
+        catalog.Add((FuelPodEntity pod) => LodgingOf(pod));
     }
 
     private static void AddMetalDeposits(ComponentTemplateCatalog catalog)
@@ -63,11 +65,13 @@ internal sealed class ResourceTemplates : IComponentTemplates
             depositId: deposit.Id.ToGame(), attachedEntities: [], islandId: NoEntity.Id, isDestroyed: false));
         catalog.Add((MetalDepositEntity deposit) => new MetalRockCrustState.Data(
             coreId: deposit.Id.ToGame(), depositId: deposit.Id.ToGame(), shotPoints: [], exploded: false));
-        catalog.Add((DepositPieceEntity piece) => new LodgeableState.Data(isLodged: true, ownerId: piece.Deposit.Id.ToGame(), slotName: string.Empty));
         catalog.Add((MetalScrapEntity scrap) => new MetalRockScrapState.Data(
-            scrap.Deposit.Id.ToGame(), scrap.Slot, scrapTypeIndex: (int)(scrap.Id.Value % ScrapShapes)));
-        catalog.Add((AtlasShardEntity shard) => new MetalDepositAtlasShardState.Data(shard.Deposit.Id.ToGame(), shard.Slot));
+            scrap.Support.Id.ToGame(), scrap.Slot, scrapTypeIndex: (int)(scrap.Id.Value % ScrapShapes)));
+        catalog.Add((AtlasShardEntity shard) => new MetalDepositAtlasShardState.Data(shard.Support.Id.ToGame(), shard.Slot));
     }
+
+    private static LodgeableState.Data LodgingOf(ILodged piece) =>
+        new(piece.IsLodged, ownerId: piece.Support.Id.ToGame(), slotName: string.Empty);
 
     private static ItemHealthState.Data HealthOf(ResourceEntity resource)
     {

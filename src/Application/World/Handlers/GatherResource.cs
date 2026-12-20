@@ -7,7 +7,8 @@ using WorldsAdrift.Domain.World.Resources;
 namespace WorldsAdrift.Application.World.Handlers;
 
 /// <summary>Puts what a hit yields into the inventory. Nothing is lost when that is full.</summary>
-public sealed class GatherResource(InventoryKeeper keeper, WorldStage stage, IWorldEventQueue queue, ResourceOptions options)
+public sealed class GatherResource(
+    InventoryKeeper keeper, WorldStage stage, ILodgingProtocol lodging, IWorldEventQueue queue, ResourceOptions options)
     : IEventHandler<EntityShot>
 {
     public void Handle(EntityShot @event)
@@ -18,15 +19,22 @@ public sealed class GatherResource(InventoryKeeper keeper, WorldStage stage, IWo
         }
 
         keeper.Commit(@event.Session);
-        if (salvageable.Salvage())
+        if (!salvageable.Salvage())
         {
-            return;
+            Clear(@event);
         }
-
-        stage.Remove(@event.Target);
-        if (salvageable is IRegrowing { Spot: var spot })
+        else if (salvageable is ILodged { IsLodged: false } loose)
         {
-            queue.EnqueueAfter(options.DepositRegrowth, new RegrowthDue(spot));
+            stage.Update(@event.Target, lodging.Describe(loose));
+        }
+    }
+
+    private void Clear(EntityShot @event)
+    {
+        stage.Remove(@event.Target);
+        if (@event.Target is IRegrowing regrowing)
+        {
+            queue.EnqueueAfter(options.DepositRegrowth, new RegrowthDue(regrowing));
         }
     }
 }

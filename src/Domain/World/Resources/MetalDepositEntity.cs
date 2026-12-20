@@ -17,6 +17,8 @@ public sealed class MetalDepositEntity(EntityId id, MetalDepositSpot spot, Mater
 
     public Spot Spot { get; } = spot;
 
+    public WorldEntity Remains => this;
+
     public int Health => MaxHealth - _hits.Count;
 
     public bool IsBroken => Health == 0;

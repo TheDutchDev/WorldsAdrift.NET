@@ -26,11 +26,7 @@ public sealed class PopulateIsland(GameWorld world, WorldStage stage, ResourceNu
 
     public void Handle(RegrowthDue @event)
     {
-        if (@event.Remains is { } remains)
-        {
-            stage.Remove(remains);
-        }
-
-        nursery.PlaceDeposit(@event.Spot);
+        stage.Remove(@event.Previous.Remains);
+        nursery.PlaceDeposit(@event.Previous.Spot);
     }
 }

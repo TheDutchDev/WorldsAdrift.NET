@@ -22,28 +22,30 @@ public sealed class GatheringTests
     private readonly Character _character = new(CharacterUid.New());
 
     [Fact]
-    public void Fuel_comes_out_of_a_deposit_in_three_shots()
+    public void A_pod_gives_fuel_three_times_and_falls_out_of_its_cradle()
     {
-        EntityId deposit = Start(new IslandLayout([], [], [new Spot(Somewhere, Quaternion.Identity)], [], []), "FuelDeposit").Single();
+        EntityId pod = Start(new IslandLayout([], [], [new Spot(Somewhere, Quaternion.Identity)], [], []), "Egg").Single();
 
         List<int> amounts = [];
         for (int shot = 0; shot < 3; shot++)
         {
-            Shoot(deposit);
+            Shoot(pod);
             amounts.Add(Carried(TestItems.Fuel));
         }
 
         Assert.Equal([8, 16, 25], amounts);
-        Assert.Contains($"remove {deposit.Value}", _world.Drain());
+        IReadOnlyList<string> sent = _world.Drain();
+        Assert.Contains($"update {pod.Value}: {FakeLodgingProtocol.Loose.Value}", sent);
+        Assert.Contains($"remove {pod.Value}", sent);
     }
 
     [Fact]
     public void A_used_up_deposit_comes_back_later()
     {
-        EntityId deposit = Start(new IslandLayout([], [], [new Spot(Somewhere, Quaternion.Identity)], [], []), "FuelDeposit").Single();
+        EntityId pod = Start(new IslandLayout([], [], [new Spot(Somewhere, Quaternion.Identity)], [], []), "Egg").Single();
         for (int shot = 0; shot < 3; shot++)
         {
-            Shoot(deposit);
+            Shoot(pod);
         }
 
         _world.Drain();
@@ -51,18 +53,19 @@ public sealed class GatheringTests
         _world.Events.Publish((RegrowthDue)due);
 
         Assert.Equal(TimeSpan.FromMinutes(90), delay);
-        Assert.StartsWith($"entity {deposit.Value + 2} FuelDeposit", Assert.Single(_world.Drain()));
+        Assert.Equal(["remove", "entity", "entity"], _world.Drain().Select(sent => sent.Split(' ')[0]));
+        Assert.NotEqual(pod, _world.EntitiesOf("Egg").Single());
     }
 
     [Fact]
     public void Nothing_is_lost_when_the_inventory_is_full()
     {
         _world.Inventories.Saved[_character.Uid] = FullInventory();
-        EntityId deposit = Start(new IslandLayout([], [], [new Spot(Somewhere, Quaternion.Identity)], [], []), "FuelDeposit").Single();
+        EntityId pod = Start(new IslandLayout([], [], [new Spot(Somewhere, Quaternion.Identity)], [], []), "Egg").Single();
 
         for (int shot = 0; shot < 5; shot++)
         {
-            Shoot(deposit);
+            Shoot(pod);
         }
 
         Assert.Equal(0, Carried(TestItems.Fuel));
@@ -98,7 +101,7 @@ public sealed class GatheringTests
 
         IEnumerable<string> released = _world.Drain().Where(sent => sent.EndsWith(": 2102", StringComparison.Ordinal));
         Assert.Equal(5, released.Count());
-        Assert.Contains(_world.Queue.Delayed, delayed => delayed.Event is RegrowthDue { Remains: MetalDepositEntity });
+        Assert.Contains(_world.Queue.Delayed, delayed => delayed.Event is RegrowthDue { Previous: MetalDepositEntity });
     }
 
     [Fact]
@@ -195,7 +198,7 @@ public sealed class GatheringTests
 
     private void LoadPrefabs(ClientId client)
     {
-        foreach (string prefab in new[] { "island", "Traveller", "FuelDeposit", "metal_deposit_entity", "MetalDepositScrap", "MetalDepositAtlas", Palm })
+        foreach (string prefab in new[] { "island", "Traveller", "EggHolder", "Egg", "metal_deposit_entity", "MetalDepositScrap", "MetalDepositAtlas", Palm })
         {
             _world.Events.Publish(new PrefabLoaded(client, new Prefab(prefab)));
         }
