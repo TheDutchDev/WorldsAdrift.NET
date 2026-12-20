@@ -1,0 +1,196 @@
+namespace WorldsAdrift.Domain.Items;
+
+/// <summary>
+/// The things a player carries and wears. Every change either succeeds completely, or returns false and changes nothing.
+/// </summary>
+public sealed class Inventory(InventoryGrid grid, IEnumerable<Item> items)
+{
+    /// <summary>The client reserves lower ids for items that are always worn.</summary>
+    private const int FirstItemId = 100;
+
+    private List<Item> _items = [.. items];
+    private int _lastId = items.Select(item => item.Id).DefaultIfEmpty(FirstItemId - 1).Max();
+
+    public Inventory() : this(InventoryGrid.Personal, [])
+    {
+    }
+
+    public InventoryGrid Grid { get; } = grid;
+
+    public IReadOnlyList<Item> Items => _items;
+
+    public Item? OnHotBar(int slot) => _items.Find(item => item.HotBarSlot == slot);
+
+    public Item? Find(int itemId) => _items.Find(item => item.Id == itemId);
+
+    /// <summary>Fills up existing stacks first, and puts the rest in free places.</summary>
+    public bool Add(ItemStack stack) => Change(draft => AddTo(draft, stack));
+
+    public bool HasSpaceFor(ItemStack stack) => AddTo([.. _items], stack);
+
+    /// <summary>An item that is dropped on a stack of the same kind joins it, as far as it fits.</summary>
+    public bool Move(int itemId, GridPosition position) =>
+        Find(itemId) is { IsWorn: false } item && Change(draft =>
+        {
+            draft.Remove(item);
+            int joined = Join(draft, item.Stack, position);
+            if (joined == 0)
+            {
+                return Place(draft, item with { Position = position });
+            }
+
+            if (joined < item.Stack.Amount)
+            {
+                draft.Add(WithAmount(item, item.Stack.Amount - joined));
+            }
+
+            return true;
+        });
+
+    public bool Split(int itemId, int amount, GridPosition position) =>
+        amount > 0 && Find(itemId) is { IsWorn: false } item && amount < item.Stack.Amount && Change(draft =>
+        {
+            Replace(draft, item, WithAmount(item, item.Stack.Amount - amount));
+            return Place(draft, new Item(NextId(), item.Stack with { Amount = amount }, position));
+        });
+
+    public bool Remove(int itemId) => _items.RemoveAll(item => item.Id == itemId) > 0;
+
+    /// <summary>Takes up to the given amount out of a stack.</summary>
+    public ItemStack? Take(int itemId, int amount)
+    {
+        if (amount <= 0 || Find(itemId) is not { IsWorn: false } item)
+        {
+            return null;
+        }
+
+        int taken = Math.Min(amount, item.Stack.Amount);
+        if (taken == item.Stack.Amount)
+        {
+            _items.Remove(item);
+        }
+        else
+        {
+            Replace(_items, item, WithAmount(item, item.Stack.Amount - taken));
+        }
+
+        return item.Stack with { Amount = taken };
+    }
+
+    /// <summary>Whatever was worn in the same place goes to the grid.</summary>
+    public bool Wear(int itemId) =>
+        Find(itemId) is { IsWorn: false } item && item.Stack.Type.Slot != WearableSlot.None && Change(draft =>
+        {
+            Replace(draft, item, item with { Position = null });
+            return WornIn(item.Stack.Type.Slot) is not { } previous || PutAway(draft, previous);
+        });
+
+    public bool TakeOff(WearableSlot slot) => WornIn(slot) is { } item && Change(draft => PutAway(draft, item));
+
+    /// <summary>An item on the hot bar keeps its place on the grid.</summary>
+    public bool AssignToHotBar(int itemId, int slot) =>
+        HotBar.IsFree(slot) && Find(itemId) is { IsWorn: false, Stack.Type.FitsHotBar: true } && Change(draft =>
+        {
+            ClearHotBarSlot(draft, slot);
+            Replace(draft, Find(itemId)!, Find(itemId)! with { HotBarSlot = slot });
+            return true;
+        });
+
+    public bool RemoveFromHotBar(int slot) => Change(draft => ClearHotBarSlot(draft, slot));
+
+    private Item? WornIn(WearableSlot slot) => _items.Find(item => item.IsWorn && item.Stack.Type.Slot == slot);
+
+    private bool Change(Func<List<Item>, bool> change)
+    {
+        List<Item> draft = [.. _items];
+        if (!change(draft))
+        {
+            return false;
+        }
+
+        _items = draft;
+        return true;
+    }
+
+    private bool AddTo(List<Item> draft, ItemStack stack)
+    {
+        int remaining = stack.Amount;
+        foreach (Item item in draft.Where(item => !item.IsWorn && item.Stack.IsSameKindAs(stack)).ToList())
+        {
+            int joined = Math.Min(remaining, item.Stack.Type.StackLimit - item.Stack.Amount);
+            Replace(draft, item, WithAmount(item, item.Stack.Amount + joined));
+            remaining -= joined;
+        }
+
+        while (remaining > 0)
+        {
+            int amount = Math.Min(remaining, stack.Type.StackLimit);
+            if (FindSpace(draft, stack.Type) is not { } position)
+            {
+                return false;
+            }
+
+            draft.Add(new Item(NextId(), stack with { Amount = amount }, position));
+            remaining -= amount;
+        }
+
+        return true;
+    }
+
+    private static int Join(List<Item> draft, ItemStack stack, GridPosition position)
+    {
+        List<Item> covered = draft.FindAll(item => item.Covers(GridArea.Of(stack.Type, position)));
+        if (covered is not [var target] || !target.Stack.IsSameKindAs(stack))
+        {
+            return 0;
+        }
+
+        int joined = Math.Min(stack.Amount, stack.Type.StackLimit - target.Stack.Amount);
+        Replace(draft, target, WithAmount(target, target.Stack.Amount + joined));
+        return joined;
+    }
+
+    private bool Place(List<Item> draft, Item item)
+    {
+        bool fits = IsSpace(draft, item.Stack.Type, item.Position!.Value);
+        draft.Add(item);
+        return fits;
+    }
+
+    private bool PutAway(List<Item> draft, Item item)
+    {
+        if (FindSpace(draft, item.Stack.Type) is not { } position)
+        {
+            return false;
+        }
+
+        Replace(draft, item, item with { Position = position });
+        return true;
+    }
+
+    private GridPosition? FindSpace(List<Item> draft, ItemType type) =>
+        Grid.PositionsFor(type).Where(position => IsSpace(draft, type, position)).Select(position => (GridPosition?)position).FirstOrDefault();
+
+    private bool IsSpace(List<Item> draft, ItemType type, GridPosition position)
+    {
+        GridArea area = GridArea.Of(type, position);
+        return Grid.Contains(area) && !draft.Exists(item => item.Covers(area));
+    }
+
+    private static bool ClearHotBarSlot(List<Item> draft, int slot)
+    {
+        if (draft.Find(item => item.HotBarSlot == slot) is not { } item)
+        {
+            return false;
+        }
+
+        Replace(draft, item, item with { HotBarSlot = null });
+        return true;
+    }
+
+    private static void Replace(List<Item> draft, Item item, Item replacement) => draft[draft.IndexOf(item)] = replacement;
+
+    private static Item WithAmount(Item item, int amount) => item with { Stack = item.Stack with { Amount = amount } };
+
+    private int NextId() => ++_lastId;
+}

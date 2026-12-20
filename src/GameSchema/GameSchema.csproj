@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Application\Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Generated.Code" HintPath="$(GameManagedDir)\Generated.Code.dll" />
+    <Reference Include="Improbable.WorkerSdkCsharp" HintPath="$(GameManagedDir)\Improbable.WorkerSdkCsharp.dll" />
+    <Reference Include="Improbable.WorkerSdkCsharp.Framework" HintPath="$(GameManagedDir)\Improbable.WorkerSdkCsharp.Framework.dll" />
+    <Reference Include="protobuf-net" HintPath="$(GameManagedDir)\protobuf-net.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="WorldsAdrift.EndToEnd" />
+  </ItemGroup>
+  <Target Name="RequireGameFiles" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(GameManagedDir)\Generated.Code.dll')">
+    <Error Text="Worlds Adrift was not found in '$(GameDir)'. Set the WORLDS_ADRIFT_DIR environment variable to the folder that holds UnityClient@Windows.exe." />
+  </Target>
+</Project>

@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>WorldsAdrift.$(MSBuildProjectName)</AssemblyName>
+    <RootNamespace>WorldsAdrift.$(MSBuildProjectName)</RootNamespace>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>
+    <!-- Bossa's libraries are read from your own copy of the game and never stored in this repository. -->
+    <GameDir Condition="'$(GameDir)' == ''">$(WORLDS_ADRIFT_DIR)</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files\Steam\steamapps\content\app_322780\depot_322783</GameDir>
+    <GameManagedDir>$(GameDir)\UnityClient@Windows_Data\Managed</GameManagedDir>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,92 @@
+// The part of SpatialOS's worker protocol this server uses. Names and numbers are those of the original
+// improbable/protocol/worker_protocol.proto, whose description is embedded in the game's CoreSdkDll.dll.
+syntax = "proto3";
+
+package improbable.protocol;
+option csharp_namespace = "WorldsAdrift.Transport.Messages";
+
+message ToWorker {
+  AddEntity add_entity = 2;
+  RemoveEntity remove_entity = 3;
+  OpaqueComponentSnapshot add_component = 4;
+  OpaqueComponentUpdate delegate_component = 6;
+  OpaqueComponentUpdate component_update = 8;
+  AssetLoadRequest asset_load_request = 10;
+  UpdateWorkerConfiguration configuration_update = 13;
+  uint32 channel_id = 16;
+  CriticalSectionBoundary critical_section_boundary = 17;
+}
+
+message FromWorker {
+  WorkerReady worker_ready = 2;
+  ComponentInterest component_interest = 3;
+  OpaqueComponentUpdate component_update = 4;
+  WorkerLogMessage worker_log_message = 6;
+  AssetLoaded asset_loaded = 7;
+}
+
+message WorkerReady {
+}
+
+message UpdateWorkerConfiguration {
+  optional bool is_complete_list = 1;
+  optional string worker_id = 3;
+}
+
+message CriticalSectionBoundary {
+  bool in_critical_section = 1;
+}
+
+message AssetLoadRequest {
+  optional string asset_type = 1;
+  optional string name = 2;
+  optional string context = 3;
+  optional string url = 4;
+}
+
+message AssetLoaded {
+  optional string asset_type = 1;
+  optional string name = 2;
+  optional string context = 3;
+}
+
+message AddEntity {
+  optional int64 entity_id = 1;
+  optional string prefab = 2;
+  optional string context = 3;
+}
+
+message RemoveEntity {
+  int64 entity_id = 1;
+}
+
+message OpaqueComponentSnapshot {
+  int64 entity_id = 1;
+  uint32 component_id = 2;
+  bytes entity_state = 3;
+}
+
+message OpaqueComponentUpdate {
+  int64 entity_id = 1;
+  uint32 component_id = 2;
+  bytes entity_component_update = 3;
+}
+
+message ComponentInterest {
+  message InterestUpdateEntry {
+    uint32 key = 1;
+    InterestOverride value = 2;
+  }
+
+  message InterestOverride {
+    bool is_interested = 1;
+  }
+
+  int64 entity_id = 1;
+  repeated InterestUpdateEntry interest_update = 3;
+}
+
+message WorkerLogMessage {
+  optional string logger_name = 2;
+  optional string rendered_message = 3;
+}
