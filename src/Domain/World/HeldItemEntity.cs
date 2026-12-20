@@ -12,5 +12,7 @@ public sealed class HeldItemEntity(EntityId id, Prefab prefab, PlayerEntity hold
 
     public int HotBarSlot { get; } = hotBarSlot;
 
+    public override WorldEntity Anchor => Holder;
+
     public override bool IsControlledBy(PlayerEntity player) => player == Holder;
 }

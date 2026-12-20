@@ -7,30 +7,35 @@ using WorldsAdrift.Domain.World.Weather;
 
 namespace WorldsAdrift.Application.World.Handlers;
 
-/// <summary>Gives all regions around the island the same wind, which changes slowly.</summary>
-public sealed class ChangeWeather(WorldStage stage, IWeatherProtocol protocol)
-    : IWeather, IEventHandler<WorldStarted>, IEventHandler<PhysicsDue>
+/// <summary>Gives all regions around players the same wind, which changes slowly.</summary>
+public sealed class ChangeWeather(WorldStage stage, WorldSessions sessions, IWeatherProtocol protocol)
+    : IWeather, IEventHandler<SecondPassed>, IEventHandler<PhysicsDue>
 {
-    /// <summary>How many regions there are to every side of the middle.</summary>
+    /// <summary>How many regions there are to every side of a player's.</summary>
     private const int Reach = 3;
 
     private static readonly TimeSpan Interval = TimeSpan.FromSeconds(10);
 
     private readonly Breeze _breeze = new();
-    private readonly List<WeatherCellEntity> _cells = [];
+    private readonly Dictionary<(int X, int Z), WeatherCellEntity> _cells = [];
     private TimeSpan _unannounced;
 
     public Vector3 WindAt(WorldPosition position) => _breeze.Wind;
 
-    public void Handle(WorldStarted @event)
+    /// <summary>The sky has far too many regions to describe them all.</summary>
+    public void Handle(SecondPassed @event)
     {
-        foreach (int x in Enumerable.Range(-Reach, (2 * Reach) + 1))
+        HashSet<(int X, int Z)> near = [.. sessions.All.SelectMany(session => RegionsAround(session.Player.Position))];
+        foreach ((int X, int Z) region in _cells.Keys.Except(near).ToList())
         {
-            foreach (int z in Enumerable.Range(-Reach, (2 * Reach) + 1))
-            {
-                WorldPosition corner = new(x * WeatherCellEntity.Size, 0, z * WeatherCellEntity.Size);
-                _cells.Add(stage.Add(id => new WeatherCellEntity(id, corner, _breeze)));
-            }
+            _cells.Remove(region, out WeatherCellEntity? cell);
+            stage.Remove(cell!);
+        }
+
+        foreach ((int X, int Z) region in near.Except(_cells.Keys).ToList())
+        {
+            WorldPosition corner = new(region.X * WeatherCellEntity.Size, 0, region.Z * WeatherCellEntity.Size);
+            _cells.Add(region, stage.Add(id => new WeatherCellEntity(id, corner, _breeze)));
         }
     }
 
@@ -45,9 +50,18 @@ public sealed class ChangeWeather(WorldStage stage, IWeatherProtocol protocol)
 
         _breeze.Advance(_unannounced);
         _unannounced = TimeSpan.Zero;
-        foreach (WeatherCellEntity cell in _cells)
+        foreach (WeatherCellEntity cell in _cells.Values)
         {
             stage.Update(cell, protocol.Describe(_breeze));
         }
+    }
+
+    private static IEnumerable<(int X, int Z)> RegionsAround(WorldPosition position)
+    {
+        int middleX = (int)Math.Floor(position.X / WeatherCellEntity.Size);
+        int middleZ = (int)Math.Floor(position.Z / WeatherCellEntity.Size);
+        return from x in Enumerable.Range(middleX - Reach, (2 * Reach) + 1)
+               from z in Enumerable.Range(middleZ - Reach, (2 * Reach) + 1)
+               select (x, z);
     }
 }

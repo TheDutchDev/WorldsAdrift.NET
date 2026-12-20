@@ -14,7 +14,7 @@ public sealed class FlightTests : IDisposable
 {
     private static readonly TimeSpan Step = TimeSpan.FromMilliseconds(50);
 
-    private readonly BepuPhysicsEngine _engine = new(new FlatTerrain(), new GameWorld(new Prefab("island"), WorldPosition.Origin));
+    private readonly BepuPhysicsEngine _engine = new();
     private readonly TestShip _ship = new();
 
     public FlightTests() =>

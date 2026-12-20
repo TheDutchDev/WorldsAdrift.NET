@@ -17,7 +17,7 @@ public sealed class ChattingTests
     private static readonly ClientId Listener = new(8);
     private static readonly EntityId ListeningPlayer = new(3);
 
-    private readonly WorldFixture _world = new(new WorldOptions { IslandPrefab = "island" });
+    private readonly WorldFixture _world = new(new WorldOptions());
 
     public ChattingTests()
     {

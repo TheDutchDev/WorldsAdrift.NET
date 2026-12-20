@@ -14,7 +14,7 @@ public sealed class MovingTests
     private static readonly ClientId Client = new(7);
     private static readonly WorldPosition Below = new(0, -5, 0);
 
-    private readonly WorldFixture _world = new(new WorldOptions { IslandPrefab = "island" });
+    private readonly WorldFixture _world = new(new WorldOptions());
 
     [Fact]
     public void What_falls_is_shown_where_it_is()

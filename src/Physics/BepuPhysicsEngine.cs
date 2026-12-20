@@ -8,7 +8,7 @@ using WorldsAdrift.Domain.World.Physics;
 
 namespace WorldsAdrift.Physics;
 
-/// <summary>Runs the physics of the island inside the server. Only used while handling world events, which happens one at a time.</summary>
+/// <summary>Runs the physics of the world inside the server. Only used while handling world events, which happens one at a time.</summary>
 public sealed class BepuPhysicsEngine : IPhysicsEngine, IDisposable
 {
     /// <summary>Low enough that a tree that is cut through does not fall asleep before it starts to topple.</summary>
@@ -35,13 +35,19 @@ public sealed class BepuPhysicsEngine : IPhysicsEngine, IDisposable
     private readonly Dictionary<EntityId, StandingBody> _standing = [];
     private TimeSpan _ahead;
 
-    public BepuPhysicsEngine(IIslandTerrain terrain, GameWorld world)
+    public BepuPhysicsEngine()
     {
         _frictions = new CollidableProperty<float>(_pool);
         _simulation = Simulation.Create(_pool, new ContactRules(_frictions), default(Gravity), new SolveDescription(SolverIterations, substepCount: 1));
         _shapes = new ShapeFactory(_simulation, _pool);
-        TypedIndex ground = _shapes.CreateGround(terrain.TrianglesOf(world.Island.Prefab));
-        AddStatic(world.Island.Position, world.Island.Rotation, ground, GroundFriction);
+    }
+
+    public void AddGround(IReadOnlyList<Vector3> corners, WorldPosition position)
+    {
+        if (corners.Count > 0)
+        {
+            AddStatic(position, Quaternion.Identity, _shapes.CreateGround(corners), GroundFriction);
+        }
     }
 
     public void Place(EntityId id, BodyModel body, WorldPosition position, Quaternion rotation)

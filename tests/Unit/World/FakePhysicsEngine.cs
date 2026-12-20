@@ -16,6 +16,10 @@ internal sealed class FakePhysicsEngine : IPhysicsEngine
     /// <summary>What the next step moves.</summary>
     public Dictionary<EntityId, BodyMotion> Moved { get; } = [];
 
+    public void AddGround(IReadOnlyList<Vector3> corners, WorldPosition position)
+    {
+    }
+
     public void Place(EntityId id, BodyModel body, WorldPosition position, Quaternion rotation) => Standing[id] = body;
 
     public void Drop(EntityId id, BodyModel body, BodyMotion motion) => Falling[id] = body;

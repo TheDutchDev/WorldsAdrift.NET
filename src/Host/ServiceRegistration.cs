@@ -8,6 +8,7 @@ using WorldsAdrift.Application.World.Inventories;
 using WorldsAdrift.Application.World.Physics;
 using WorldsAdrift.Application.World.Resources;
 using WorldsAdrift.Application.World.Scanning;
+using WorldsAdrift.Application.World.Travelling;
 using WorldsAdrift.Domain.Characters;
 using WorldsAdrift.Domain.Crafting;
 using WorldsAdrift.Domain.Items;
@@ -54,13 +55,15 @@ internal static class ServiceRegistration
         .AddSingleton<IRockCatalog, RockCatalog>()
         .AddSingleton<IBodyCatalog, BodyCatalog>()
         .AddSingleton<ISpeciesCatalog, SpeciesCatalog>()
-        .AddSingleton<IIslandLayouts, IslandLayouts>()
+        .AddSingleton<IWorldAtlas, WorldAtlas>()
         .AddSingleton<IIslandTerrain>(_ => new IslandTerrain(GameDirectory.Find(configuration)))
         .AddSingleton<IPhysicsEngine, BepuPhysicsEngine>()
         .AddSingleton<IInventoryRepository>(provider => new JsonInventoryRepository(
             configuration["Storage:InventoryFile"] ?? "data/inventories.json", provider.GetRequiredService<IItemCatalog>()))
         .AddSingleton<IPlacedItemRepository>(provider => new JsonPlacedItemRepository(
             configuration["Storage:PlacedItemFile"] ?? "data/placed-items.json", provider.GetRequiredService<IItemCatalog>()))
+        .AddSingleton<IWhereaboutsRepository>(_ =>
+            new JsonWhereaboutsRepository(configuration["Storage:WhereaboutsFile"] ?? "data/whereabouts.json"))
         .AddSingleton<ILootCatalog, LootCatalog>()
         .AddSingleton<IHullCatalog, HullCatalog>()
         .AddSingleton<IHullDesignRepository>(_ =>

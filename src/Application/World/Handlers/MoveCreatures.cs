@@ -22,12 +22,7 @@ public sealed class MoveCreatures(
 
     public void Handle(PhysicsDue @event)
     {
-        if (sessions.All.Count == 0)
-        {
-            return;
-        }
-
-        foreach (CreatureEntity creature in world.Entities.OfType<CreatureEntity>().Where(creature => creature.IsAlive))
+        foreach (CreatureEntity creature in world.Entities.OfType<CreatureEntity>().Where(IsWatched))
         {
             moods.Cool(creature, @event.Elapsed);
             if (!creature.Temper.IsAngry && NeedsDestination(creature))
@@ -39,6 +34,9 @@ public sealed class MoveCreatures(
             stage.Update(creature, protocol.Describe(creature, isAtRest: false));
         }
     }
+
+    private bool IsWatched(CreatureEntity creature) =>
+        creature.IsAlive && sessions.All.Any(session => session.Sees(creature));
 
     private bool NeedsDestination(CreatureEntity creature) =>
         creature.Flight.IsOver(creature.Position)

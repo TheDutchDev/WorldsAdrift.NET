@@ -23,11 +23,21 @@ public sealed class PlayerEntity(EntityId id, Character character, WorldPosition
 
     public Health Health { get; } = new();
 
+    /// <summary>Whether the player is done with the island for new players.</summary>
+    public bool HasLeftHaven { get; set; }
+
     /// <summary>
-    /// Whether the player was revived, but is not yet at the place where that happens. Until then, the client still tells
-    /// where the player died.
+    /// Whether the server took the player somewhere, but the client is not there yet. Until then, it still tells where the
+    /// player was before.
     /// </summary>
-    public bool IsComingBack { get; set; }
+    public bool IsTravelling { get; private set; }
+
+    /// <summary>How often the server has taken the player somewhere.</summary>
+    public int Journeys { get; private set; }
+
+    public Whereabouts Whereabouts => new(Position, HasLeftHaven);
+
+    public override float ViewDistance => 1500;
 
     /// <summary>The crafting function of the gauntlet.</summary>
     public Workbench Workbench { get; } = new(inventory);
@@ -60,4 +70,12 @@ public sealed class PlayerEntity(EntityId id, Character character, WorldPosition
     public override Prefab PrefabSeenBy(PlayerEntity viewer) => viewer == this ? OwnPrefab : Prefab;
 
     public override bool IsControlledBy(PlayerEntity player) => player == this;
+
+    public void BeginJourney()
+    {
+        Journeys++;
+        IsTravelling = true;
+    }
+
+    public void EndJourney() => IsTravelling = false;
 }

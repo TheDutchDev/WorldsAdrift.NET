@@ -5,7 +5,7 @@ using WorldsAdrift.Domain.World.Ships;
 
 namespace WorldsAdrift.Application.World.Shipbuilding;
 
-/// <summary>The ships and loose ship parts of the island. They are still there after a restart.</summary>
+/// <summary>The ships and loose ship parts. They are still there after a restart.</summary>
 public sealed class Fleet(GameWorld world, Shipwright shipwright, IShipRepository repository)
     : IEventHandler<WorldStarted>, IEventHandler<ShipsChanged>, IEventHandler<EntityRemoved>, IEventHandler<ContentsChanged>
 {
@@ -17,7 +17,7 @@ public sealed class Fleet(GameWorld world, Shipwright shipwright, IShipRepositor
     public void Handle(WorldStarted @event)
     {
         _isLoading = true;
-        StoredShips stored = repository.Load(world.Island.Prefab);
+        StoredShips stored = repository.Load();
         foreach (StoredShip ship in stored.Ships)
         {
             Restore(ship);
@@ -82,7 +82,7 @@ public sealed class Fleet(GameWorld world, Shipwright shipwright, IShipRepositor
         if (!_isLoading)
         {
             Remember();
-            repository.Save(world.Island.Prefab, new StoredShips(
+            repository.Save(new StoredShips(
                 [.. world.Entities.OfType<ShipEntity>().Select(Store)],
                 [.. world.Entities.OfType<ShipPartEntity>().Where(part => part.Attachment is null)
                     .Select(part => new StoredPart(part.Part, part.Position, part.Rotation))]));

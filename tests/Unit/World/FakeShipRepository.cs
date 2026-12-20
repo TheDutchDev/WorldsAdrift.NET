@@ -7,7 +7,7 @@ internal sealed class FakeShipRepository : IShipRepository
 {
     public StoredShips Saved { get; set; } = StoredShips.None;
 
-    public StoredShips Load(Prefab island) => Saved;
+    public StoredShips Load() => Saved;
 
-    public void Save(Prefab island, StoredShips ships) => Saved = ships;
+    public void Save(StoredShips ships) => Saved = ships;
 }

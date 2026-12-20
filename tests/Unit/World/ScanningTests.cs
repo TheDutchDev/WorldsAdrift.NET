@@ -14,7 +14,7 @@ public sealed class ScanningTests
     private const string Databank = "DataBank_001";
     private static readonly ClientId Client = new(7);
 
-    private readonly WorldFixture _world = new(new WorldOptions { IslandPrefab = "island" });
+    private readonly WorldFixture _world = new(new WorldOptions());
     private readonly Character _character = new(CharacterUid.New());
 
     [Fact]
@@ -37,7 +37,7 @@ public sealed class ScanningTests
         Start(WithDatabanks(1));
         Scan(_world.EntitiesOf(Databank).Single());
 
-        WorldFixture restarted = new(new WorldOptions { IslandPrefab = "island" }, _world.Knowledge);
+        WorldFixture restarted = new(new WorldOptions(), _world.Knowledge);
         Start(restarted, WithDatabanks(1));
 
         Assert.Equal(ScanOutcome.AlreadyKnown, Scan(restarted, restarted.EntitiesOf(Databank).Single()).Outcome);

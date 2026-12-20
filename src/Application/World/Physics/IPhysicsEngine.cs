@@ -4,9 +4,14 @@ using WorldsAdrift.Domain.World.Physics;
 
 namespace WorldsAdrift.Application.World.Physics;
 
-/// <summary>Calculates how things fall and collide on the island.</summary>
+/// <summary>Calculates how things fall and collide.</summary>
 public interface IPhysicsEngine
 {
+    /// <summary>Adds ground that stays there for good.</summary>
+    /// <param name="corners">Three corners for every triangle, seen from its position. From the outside, they go clockwise.</param>
+    /// <param name="position">Where it is.</param>
+    void AddGround(IReadOnlyList<Vector3> corners, WorldPosition position);
+
     /// <summary>Puts down something that does not move, or changes its shape.</summary>
     void Place(EntityId id, BodyModel body, WorldPosition position, Quaternion rotation);
 

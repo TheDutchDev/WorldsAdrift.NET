@@ -26,7 +26,7 @@ public sealed class ShipbuildingTests
     private static readonly Hull Wide = new HullDrawing().Add(0, 0, 4).ToHull();
     private static readonly LocalPlace OnDeck = new(new Vector3(0, 1, 0), Quaternion.Identity);
 
-    private readonly WorldFixture _world = new(new WorldOptions { IslandPrefab = "island" });
+    private readonly WorldFixture _world = new(new WorldOptions());
 
     public ShipbuildingTests()
     {
@@ -178,7 +178,7 @@ public sealed class ShipbuildingTests
         Put(new AttachRequest(Ship.Parts[0].Id, OnDeck, OnDeck, []));
         DeliverHelm();
 
-        WorldFixture restarted = new(new WorldOptions { IslandPrefab = "island" });
+        WorldFixture restarted = new(new WorldOptions());
         restarted.Placed.Saved = _world.Placed.Saved;
         restarted.Ships.Saved = _world.Ships.Saved;
         restarted.Events.Publish(new WorldStarted());

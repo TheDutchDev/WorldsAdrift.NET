@@ -18,7 +18,7 @@ internal sealed class FakeHealthProtocol : IHealthProtocol
 
     public ComponentPayload ShowDeathScreen(Health health) => new(new ComponentId(1092), []);
 
-    public IReadOnlyList<ComponentPayload> Revive(Health health, WorldPosition place, WorldEntity ground) => [new(new ComponentId(190605), [])];
+    public IReadOnlyList<ComponentPayload> Carry(PlayerEntity player, WorldEntity ground) => [new(new ComponentId(190605), [])];
 
     public ComponentPayload Welcome() => new(new ComponentId(1092), []);
 }

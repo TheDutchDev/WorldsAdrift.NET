@@ -1,13 +1,15 @@
 using Bossa.Travellers.Creatures;
 using Bossa.Travellers.Player;
-using EntityId = Improbable.EntityId;
-using HealthState = Bossa.Travellers.Player.HealthState;
-using HealthStateData = Bossa.Travellers.Player.HealthStateData;
 using Improbable.Corelib.Math;
 using Improbable.Corelibrary.Math;
 using Improbable.Corelibrary.Transforms;
 using Improbable.Corelibrary.Transforms.Teleport;
 using Improbable.Math;
+using Microsoft.Extensions.DependencyInjection;
+using WorldsAdrift.Domain.World;
+using EntityId = Improbable.EntityId;
+using HealthState = Bossa.Travellers.Player.HealthState;
+using HealthStateData = Bossa.Travellers.Player.HealthStateData;
 
 namespace WorldsAdrift.EndToEnd;
 
@@ -33,7 +35,8 @@ public sealed class SurvivingTests : IDisposable
         client.WaitUntil(() => HealthOf(client, player).alive, "the player to live again");
         Assert.Equal(200, HealthOf(client, player).health);
         TeleportRequestStateData journey = ((TeleportRequestState.Data)client.WaitForComponent<TeleportRequestState>(player)).Value;
-        Assert.Equal((1, new Vector3d(0, -29, 0)), (journey.request, journey.localPosition.Value));
+        WorldPosition arrival = _server.Services.GetRequiredService<GameWorld>().StartingIsland.Arrival;
+        Assert.Equal((1, new Vector3d(arrival.X, arrival.Y, arrival.Z)), (journey.request, journey.localPosition.Value));
         Assert.True(RevivalOf(client, player).waitingRespawn);
 
         client.Send(player, new RespawnClientState.Update().AddRespawnDone(new RespawnDone(client.WaitForEntity("949069116@Island"))));

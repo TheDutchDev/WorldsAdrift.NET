@@ -1,11 +1,14 @@
 namespace WorldsAdrift.Domain.World.Creatures;
 
 /// <summary>Creatures that fly together and defend each other.</summary>
-public sealed class Herd(Species species)
+public sealed class Herd(Species species, IslandEntity home)
 {
     private readonly List<CreatureEntity> _members = [];
 
     public Species Species { get; } = species;
+
+    /// <summary>The island around which they live.</summary>
+    public IslandEntity Home { get; } = home;
 
     public IReadOnlyList<CreatureEntity> Members => _members;
 

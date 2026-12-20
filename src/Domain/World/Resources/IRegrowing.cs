@@ -7,6 +7,9 @@ public interface IRegrowing
 {
     Spot Spot { get; }
 
+    /// <summary>What it consists of.</summary>
+    Material Material { get; }
+
     /// <summary>What stays behind until then.</summary>
     WorldEntity Remains { get; }
 }

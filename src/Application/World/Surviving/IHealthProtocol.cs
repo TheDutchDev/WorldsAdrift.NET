@@ -13,8 +13,8 @@ public interface IHealthProtocol
 
     ComponentPayload ShowDeathScreen(Health health);
 
-    /// <summary>Takes the player to a place, and waits there until the client has loaded the ground.</summary>
-    IReadOnlyList<ComponentPayload> Revive(Health health, WorldPosition place, WorldEntity ground);
+    /// <summary>Takes the player to its new position, and waits there until the client has loaded the ground.</summary>
+    IReadOnlyList<ComponentPayload> Carry(PlayerEntity player, WorldEntity ground);
 
     ComponentPayload Welcome();
 }

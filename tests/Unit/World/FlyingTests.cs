@@ -26,7 +26,7 @@ public sealed class FlyingTests
     private static readonly PlacedItem Yard = new(new ItemStack(TestItems.Shipyard), new WorldPosition(10, 5, 20), Quaternion.Identity, Contents: []);
     private static readonly Hull Wide = new HullDrawing().Add(0, 0, 4).ToHull();
 
-    private readonly WorldFixture _world = new(new WorldOptions { IslandPrefab = "island" });
+    private readonly WorldFixture _world = new(new WorldOptions());
 
     public FlyingTests()
     {

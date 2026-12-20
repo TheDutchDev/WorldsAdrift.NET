@@ -4,24 +4,48 @@ using WorldsAdrift.Domain.World;
 
 namespace WorldsAdrift.Application.World;
 
-/// <summary>Adds, changes and removes entities, and keeps every client informed.</summary>
+/// <summary>Adds, changes and removes entities, and shows every client what its player can see.</summary>
 public sealed class WorldStage(GameWorld world, WorldSessions sessions, IComponentStore components, IClientGateway gateway, IEventBus events)
 {
-    /// <summary>Shows everything that exists, beginning with the ground and the player.</summary>
+    /// <summary>What is in sight stays so until it is this much further away. Otherwise things at the limit would come and go.</summary>
+    private const float Persistence = 1.2f;
+
+    /// <summary>Shows everything in sight, beginning with the ground and the player.</summary>
     public void Open(PlayerSession session)
     {
         sessions.Open(session);
-        IEnumerable<WorldEntity> first = [world.Island, session.Player];
-        foreach (WorldEntity entity in first.Union(world.Entities))
+        IslandEntity island = world.NearestIsland(session.Player.Position);
+        IEnumerable<WorldEntity?> ground = IsInSight(session, island) ? [island, island.Shelter] : [];
+        foreach (WorldEntity entity in ground.OfType<WorldEntity>().Append(session.Player))
         {
             Show(session, entity);
+        }
+
+        LookAround(session);
+    }
+
+    /// <summary>Shows what came within sight of the player, and hides what is too far away by now.</summary>
+    public void LookAround(PlayerSession session)
+    {
+        foreach (WorldEntity entity in world.Entities)
+        {
+            bool wasInSight = session.Knows(entity);
+            bool isInSight = IsInSight(session, entity);
+            if (isInSight && !wasInSight)
+            {
+                Show(session, entity);
+            }
+            else if (wasInSight && !isInSight)
+            {
+                Hide(session, entity);
+            }
         }
     }
 
     public TEntity Add<TEntity>(Func<EntityId, TEntity> create) where TEntity : WorldEntity
     {
         TEntity entity = world.Add(create);
-        foreach (PlayerSession session in sessions.All)
+        foreach (PlayerSession session in sessions.All.Where(session => IsInSight(session, entity)))
         {
             Show(session, entity);
         }
@@ -36,9 +60,9 @@ public sealed class WorldStage(GameWorld world, WorldSessions sessions, ICompone
     {
         world.Remove(entity);
         components.Forget(entity.Id);
-        foreach (PlayerSession session in sessions.All.Where(session => session.Forget(entity)))
+        foreach (PlayerSession session in sessions.All)
         {
-            gateway.RemoveEntity(session.Client, entity.Id);
+            Hide(session, entity);
         }
 
         events.Publish(new EntityRemoved(entity.Id));
@@ -72,6 +96,19 @@ public sealed class WorldStage(GameWorld world, WorldSessions sessions, ICompone
         }
     }
 
+    /// <summary>What belongs to something else is in sight together with it.</summary>
+    private static bool IsInSight(PlayerSession session, WorldEntity entity)
+    {
+        WorldEntity whole = entity;
+        while (whole.Anchor is { } anchor)
+        {
+            whole = anchor;
+        }
+
+        float limit = whole.ViewDistance * (session.Knows(whole) ? Persistence : 1);
+        return float.IsPositiveInfinity(limit) || (whole.Position - session.Player.Position).Length() <= limit;
+    }
+
     private void Show(PlayerSession session, WorldEntity entity)
     {
         if (session.Await(entity) is { } prefab)
@@ -80,6 +117,14 @@ public sealed class WorldStage(GameWorld world, WorldSessions sessions, ICompone
         }
 
         ShowReady(session);
+    }
+
+    private void Hide(PlayerSession session, WorldEntity entity)
+    {
+        if (session.Forget(entity))
+        {
+            gateway.RemoveEntity(session.Client, entity.Id);
+        }
     }
 
     private void ShowReady(PlayerSession session)

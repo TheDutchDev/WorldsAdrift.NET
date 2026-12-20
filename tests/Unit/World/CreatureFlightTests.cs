@@ -11,7 +11,7 @@ public sealed class CreatureFlightTests
     private static readonly TimeSpan Tick = TimeSpan.FromSeconds(0.05);
 
     private readonly CreatureEntity _creature = new(
-        new EntityId(5), new Herd(TestSpecies.Manta), TestItems.Oak, new BodyModel("manta", 6, 0, 0, []), maturity: 1, WorldPosition.Origin);
+        new EntityId(5), new Herd(TestSpecies.Manta, new IslandEntity(new EntityId(1), FakeWorldAtlas.IslandAt("island", WorldPosition.Origin))), TestItems.Oak, new BodyModel("manta", 6, 0, 0, []), maturity: 1, WorldPosition.Origin);
 
     [Fact]
     public void It_arrives_with_its_nose_in_front()

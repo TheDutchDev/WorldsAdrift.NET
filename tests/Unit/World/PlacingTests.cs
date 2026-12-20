@@ -26,7 +26,7 @@ public sealed class PlacingTests
     private static readonly Schematic Lamp = new("lamp", "Lamp", "tools", TimeSpan.FromSeconds(3), new ItemProduct(new ItemStack(TestItems.Torch)),
         [new Requirement("Casing", "Metal", 30, "iron")]) { Place = CraftingPlace.Fire };
 
-    private readonly WorldFixture _world = new(new WorldOptions { IslandPrefab = "island" });
+    private readonly WorldFixture _world = new(new WorldOptions());
 
     private Character Ayla { get; } = new(CharacterUid.New(), "Ayla");
 
@@ -90,7 +90,7 @@ public sealed class PlacingTests
         Assert.Null(_world.PlayerInventory.Find(Iron));
         Assert.Equal(50, Assert.Single(Contents.Items).Stack.Amount);
 
-        WorldFixture restarted = new(new WorldOptions { IslandPrefab = "island" });
+        WorldFixture restarted = new(new WorldOptions());
         restarted.Placed.Saved = _world.Placed.Saved;
         restarted.Events.Publish(new WorldStarted());
 

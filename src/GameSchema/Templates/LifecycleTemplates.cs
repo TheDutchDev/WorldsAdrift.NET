@@ -9,6 +9,9 @@ namespace WorldsAdrift.GameSchema.Templates;
 /// <summary>Health, dying and leaving, and the activation state that ends the loading screen.</summary>
 internal sealed class LifecycleTemplates : IComponentTemplates
 {
+    /// <summary>The original gave two every day. Here they do not run out.</summary>
+    private const int RandomRevivals = 2;
+
     public void AddTo(ComponentTemplateCatalog catalog)
     {
         catalog.Add((PlayerEntity player) => new HealthState.Data(
@@ -36,7 +39,7 @@ internal sealed class LifecycleTemplates : IComponentTemplates
             waitingRespawnParent: NoEntity.Id,
             respawnIsland: string.Empty,
             nearestRespawnCount: 0,
-            randomRespawnsRemaining: 0,
+            randomRespawnsRemaining: RandomRevivals,
             nearestRespawnResetTime: 0,
             randomRespawnResetTime: 0,
             deathCount: 0,

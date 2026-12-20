@@ -19,6 +19,12 @@ public abstract class WorldEntity(EntityId id, Prefab prefab, WorldPosition posi
     /// <summary>How long it has been moving in total.</summary>
     public double SecondsMoved { get; private set; }
 
+    /// <summary>From how far, in metres, players can see it.</summary>
+    public virtual float ViewDistance => 800;
+
+    /// <summary>What it belongs to, or null when it is on its own. Both come and go together.</summary>
+    public virtual WorldEntity? Anchor => null;
+
     /// <summary>A player's own character looks different to that player than to others.</summary>
     public virtual Prefab PrefabSeenBy(PlayerEntity viewer) => Prefab;
 

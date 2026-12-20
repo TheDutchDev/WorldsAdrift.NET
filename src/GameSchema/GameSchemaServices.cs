@@ -6,6 +6,7 @@ using WorldsAdrift.Application.World.Creatures;
 using WorldsAdrift.Application.World.Flying;
 using WorldsAdrift.Application.World.HotBars;
 using WorldsAdrift.Application.World.Inventories;
+using WorldsAdrift.Application.World.Islands;
 using WorldsAdrift.Application.World.Knowing;
 using WorldsAdrift.Application.World.Leaving;
 using WorldsAdrift.Application.World.Moving;
@@ -16,6 +17,7 @@ using WorldsAdrift.Application.World.Scanning;
 using WorldsAdrift.Application.World.Shipbuilding;
 using WorldsAdrift.Application.World.Shooting;
 using WorldsAdrift.Application.World.Surviving;
+using WorldsAdrift.Application.World.Travelling;
 using WorldsAdrift.Application.World.Weather;
 using WorldsAdrift.GameSchema.Crafting;
 using WorldsAdrift.GameSchema.Creatures;
@@ -41,6 +43,7 @@ public static class GameSchemaServices
         .AddSingleton<IComponentTemplates, SocialTemplates>()
         .AddSingleton<IComponentTemplates, IslandTemplates>()
         .AddSingleton<IComponentTemplates, GlobalTemplates>()
+        .AddSingleton<IComponentTemplates, ShelterTemplates>()
         .AddSingleton<IComponentTemplates, ResourceTemplates>()
         .AddSingleton<IComponentTemplates, TreeTemplates>()
         .AddSingleton<IComponentTemplates, FuelTemplates>()
@@ -75,6 +78,8 @@ public static class GameSchemaServices
         .AddSingleton<ILeaveProtocol, LeaveProtocol>()
         .AddSingleton<IMovementProtocol, MovementProtocol>()
         .AddSingleton<IHealthProtocol, HealthProtocol>()
+        .AddSingleton<IHavenProtocol, HavenProtocol>()
+        .AddSingleton<IIslandProtocol, IslandProtocol>()
         .AddSingleton<IChatProtocol, ChatProtocol>()
         .AddSingleton<IMealProtocol, MealProtocol>()
         .AddSingleton<IFirearmProtocol, FirearmProtocol>()

@@ -15,45 +15,44 @@ public sealed class ResourceNursery(
     ITreeCatalog trees,
     IRockCatalog rocks,
     IBodyCatalog bodies,
-    IEventBus events,
-    ResourceOptions options)
+    IEventBus events)
 {
     private const string Fuel = "fuel";
     private const string AtlasShard = "atlasShard";
     private const int ScrapsPerDeposit = 5;
     private const int ScrapLooks = 8;
 
-    public void Plant(PrefabSpot spot)
+    public void Plant(PrefabSpot spot, int quality)
     {
         TreeSpecies species = trees.Get(spot.Prefab);
-        StandingTreeEntity tree = stage.Add(id => new StandingTreeEntity(id, species, MaterialOf(species.Wood), spot));
+        StandingTreeEntity tree = stage.Add(id => new StandingTreeEntity(id, species, MaterialOf(species.Wood, quality), spot));
         events.Publish(new ObstacleChanged(tree, tree.Body));
     }
 
-    public void PlaceDeposit(Spot spot)
+    public void PlaceDeposit(Spot spot, int quality)
     {
         if (spot is MetalDepositSpot metal)
         {
-            PlaceMetal(metal);
+            PlaceMetal(metal, quality);
         }
         else
         {
             FuelCradleEntity cradle = stage.Add(id => new FuelCradleEntity(id, spot, bodies.Get("fuelCradle")));
             events.Publish(new ObstacleChanged(cradle, cradle.Body));
-            stage.Add(id => new FuelPodEntity(id, cradle, MaterialOf(Fuel), bodies.Get("fuelPod")));
+            stage.Add(id => new FuelPodEntity(id, cradle, MaterialOf(Fuel, quality), bodies.Get("fuelPod")));
         }
     }
 
-    private void PlaceMetal(MetalDepositSpot spot)
+    private void PlaceMetal(MetalDepositSpot spot, int quality)
     {
-        MetalDepositEntity deposit = stage.Add(id => new MetalDepositEntity(id, spot, rocks.Get(spot.Variant), MaterialOf(spot.Metal)));
+        MetalDepositEntity deposit = stage.Add(id => new MetalDepositEntity(id, spot, rocks.Get(spot.Variant), MaterialOf(spot.Metal, quality)));
         foreach (int slot in Enumerable.Range(0, ScrapsPerDeposit))
         {
             deposit.Pieces.Add(stage.Add(id => Scrap(id, deposit, slot)));
         }
 
         deposit.Pieces.Add(stage.Add(id => new AtlasShardEntity(
-            id, deposit, ScrapsPerDeposit, MaterialOf(AtlasShard), bodies.Get(AtlasShard))));
+            id, deposit, ScrapsPerDeposit, MaterialOf(AtlasShard, quality), bodies.Get(AtlasShard))));
     }
 
     private MetalScrapEntity Scrap(EntityId id, MetalDepositEntity deposit, int slot)
@@ -62,6 +61,6 @@ public sealed class ResourceNursery(
         return new MetalScrapEntity(id, deposit, slot, look, bodies.Get($"scrap{look}"));
     }
 
-    private Material MaterialOf(string itemType) =>
-        new(items.Find(itemType) ?? throw new InvalidOperationException($"There is no item '{itemType}'."), options.MaterialQuality);
+    private Material MaterialOf(string itemType, int quality) =>
+        new(items.Find(itemType) ?? throw new InvalidOperationException($"There is no item '{itemType}'."), quality);
 }

@@ -10,7 +10,7 @@ public sealed class FollowPlayer(WorldSessions sessions, IMovementProtocol proto
     protected override void Handle(PlayerSession session, ComponentPayload update)
     {
         PlayerEntity player = session.Player;
-        if (!player.IsComingBack)
+        if (!player.IsTravelling)
         {
             Movement movement = protocol.ReadMovement(update);
             player.MoveTo(movement.Position ?? player.Position, movement.Rotation ?? player.Rotation, TimeSpan.Zero);

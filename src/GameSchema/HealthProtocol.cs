@@ -10,7 +10,6 @@ using WorldsAdrift.Domain.World;
 
 namespace WorldsAdrift.GameSchema;
 
-/// <summary>Every death is followed by one journey back, so the number of deaths also numbers the journeys.</summary>
 internal sealed class HealthProtocol : IHealthProtocol
 {
     public int ReadDamage(ComponentPayload update) =>
@@ -21,8 +20,8 @@ internal sealed class HealthProtocol : IHealthProtocol
         var request = (RespawnClientState.Update)ComponentCodec.DeserializeUpdate(update.Id.Value, update.Data);
         return
         [
-            .. request.respawnAtNearestAncientRespawner.Select(_ => RevivalRequest.Revive),
-            .. request.respawnAtRandomAncientRespawner.Select(_ => RevivalRequest.Revive),
+            .. request.respawnAtNearestAncientRespawner.Select(_ => RevivalRequest.ReviveNearby),
+            .. request.respawnAtRandomAncientRespawner.Select(_ => RevivalRequest.ReviveElsewhere),
             .. request.respawnDone.Select(_ => RevivalRequest.Arrive),
         ];
     }
@@ -34,15 +33,15 @@ internal sealed class HealthProtocol : IHealthProtocol
         .SetDeathCount(health.Deaths)
         .AddShowDeathScreen(new ShowDeathScreen(new Option<ReviverData>())));
 
-    public IReadOnlyList<ComponentPayload> Revive(Health health, WorldPosition place, WorldEntity ground) =>
+    public IReadOnlyList<ComponentPayload> Carry(PlayerEntity player, WorldEntity ground) =>
     [
         Payload.Of(new TeleportRequestState.Update()
-            .SetLocalPosition(new Vector3d(place.X, place.Y, place.Z))
+            .SetLocalPosition(new Vector3d(player.Position.X, player.Position.Y, player.Position.Z))
             .SetLocalRotation(Quaternion.Identity)
             .SetParent(new Option<Parent>())
-            .SetRequest(health.Deaths)),
+            .SetRequest(player.Journeys)),
         Payload.Of(new RespawnState.Update()
-            .SetTeleportRequest(health.Deaths)
+            .SetTeleportRequest(player.Journeys)
             .SetWaitingRespawnParent(ground.Id.ToGame())
             .SetWaitingRespawn(true)),
     ];

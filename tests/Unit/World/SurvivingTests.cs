@@ -1,9 +1,11 @@
+using System.Numerics;
 using WorldsAdrift.Application.World;
 using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Application.World.Moving;
 using WorldsAdrift.Application.World.Surviving;
 using WorldsAdrift.Domain.Characters;
 using WorldsAdrift.Domain.World;
+using WorldsAdrift.Domain.World.Islands;
 
 namespace WorldsAdrift.Unit.World;
 
@@ -13,9 +15,13 @@ public sealed class SurvivingTests
     private static readonly EntityId PlayerId = new(2);
     private static readonly WorldPosition SpawnPoint = new(0, -29, 0);
 
-    private readonly WorldFixture _world = new(new WorldOptions { IslandPrefab = "island", SpawnPoint = SpawnPoint });
+    private readonly WorldFixture _world = new(new WorldOptions());
 
-    public SurvivingTests() => _world.Enter(Client, new Character(CharacterUid.New()));
+    public SurvivingTests()
+    {
+        _world.Layouts.Layout = IslandLayout.Empty with { Landing = new Spot(SpawnPoint, Quaternion.Identity) };
+        _world.Enter(Client, new Character(CharacterUid.New()));
+    }
 
     private PlayerEntity Player => (PlayerEntity)_world.Find(PlayerId);
 
@@ -53,7 +59,7 @@ public sealed class SurvivingTests
         Land(500);
         _world.Drain();
 
-        Ask(RevivalRequest.Revive);
+        Ask(RevivalRequest.ReviveNearby);
         Assert.True(Player.Health.IsAlive);
         Assert.Equal(SpawnPoint, Player.Position);
         Assert.Equal(["update 2: 190605", "update 2: 1077"], _world.Drain());
@@ -67,7 +73,7 @@ public sealed class SurvivingTests
     {
         Stand(new WorldPosition(50, -30, 2));
 
-        Ask(RevivalRequest.Revive);
+        Ask(RevivalRequest.ReviveNearby);
 
         Assert.Equal(50, Player.Position.X);
         Assert.Empty(_world.Drain());
@@ -80,7 +86,7 @@ public sealed class SurvivingTests
         Wait();
         Assert.True(Player.Health.IsAlive);
 
-        Stand(new WorldPosition(400, -900, 0));
+        Stand(new WorldPosition(400, -1100, 0));
         Wait();
         Assert.False(Player.Health.IsAlive);
     }
@@ -89,11 +95,11 @@ public sealed class SurvivingTests
     [Fact]
     public void A_revived_player_does_not_fall_to_death_again()
     {
-        Stand(new WorldPosition(400, -900, 0));
+        Stand(new WorldPosition(400, -1100, 0));
         Wait();
-        Ask(RevivalRequest.Revive);
+        Ask(RevivalRequest.ReviveNearby);
 
-        Stand(new WorldPosition(400, -900, 0));
+        Stand(new WorldPosition(400, -1100, 0));
         Wait();
         Assert.True(Player.Health.IsAlive);
 

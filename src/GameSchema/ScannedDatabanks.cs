@@ -10,7 +10,8 @@ internal sealed class ScannedDatabanks(GameWorld world)
 
     public Map<string, string> PropertiesOf(PlayerEntity player)
     {
-        IEnumerable<string> known = world.Island.Databanks
+        IEnumerable<string> known = world.Islands
+            .SelectMany(island => island.Databanks)
             .Where(databank => player.Knowledge.Knows(databank.Databank))
             .Select(databank => $"\"ScannableRuin{databank.Id.Value}\"");
         return new Map<string, string> { [Key] = $"[{string.Join(',', known)}]" };

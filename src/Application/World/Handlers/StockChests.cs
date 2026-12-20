@@ -6,14 +6,14 @@ using WorldsAdrift.Domain.World.Islands;
 
 namespace WorldsAdrift.Application.World.Handlers;
 
-/// <summary>Puts chests with loot on the island. An emptied chest disappears, and comes back much later.</summary>
+/// <summary>Puts chests with loot on islands. An emptied chest disappears, and comes back much later.</summary>
 public sealed class StockChests(
-    GameWorld world, WorldStage stage, IIslandLayouts layouts, LootDealer dealer, IWorldEventQueue queue, ResourceOptions options)
-    : IEventHandler<WorldStarted>, IEventHandler<PlaceVacated>, IEventHandler<ChestDue>
+    WorldStage stage, LootDealer dealer, IWorldEventQueue queue, ResourceOptions options)
+    : IEventHandler<IslandExplored>, IEventHandler<PlaceVacated>, IEventHandler<ChestDue>
 {
-    public void Handle(WorldStarted @event)
+    public void Handle(IslandExplored @event)
     {
-        foreach (PrefabSpot spot in layouts.For(world.Island.Prefab).Chests)
+        foreach (PrefabSpot spot in @event.Layout.Chests)
         {
             Place(spot);
         }

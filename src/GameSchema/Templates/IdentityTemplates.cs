@@ -32,7 +32,7 @@ internal sealed class IdentityTemplates(ScannedDatabanks databanks) : IComponent
         catalog.AddForClient((PlayerEntity _) => new PlayerPropertiesClientState.Data());
         catalog.AddForClient((PlayerEntity _) => new CustomisationSenderState.Data());
         catalog.Add((PlayerEntity _) => new PlayerPermissionsState.Data(Role.NonAdmin));
-        catalog.Add((PlayerEntity _) => new NewPlayerState.Data(isNewPlayer: false));
+        catalog.Add((PlayerEntity player) => new NewPlayerState.Data(isNewPlayer: !player.HasLeftHaven));
         catalog.Add((PlayerEntity _) => new AllianceNameState.Data(new Option<string>()));
         catalog.Add((PlayerEntity _) => new AllianceAndCrewWorkerState.Data("alliance_invalid_uid", "crew_invalid_uid"));
         catalog.Add((PlayerEntity _) => new SocialWorkerId.Data("local"));

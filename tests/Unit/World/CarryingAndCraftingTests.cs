@@ -23,7 +23,6 @@ public sealed class CarryingAndCraftingTests
 
     private readonly WorldFixture _world = new(new WorldOptions
     {
-        IslandPrefab = "island",
         StartingItems = new Dictionary<string, int> { ["iron"] = 50 },
     });
 

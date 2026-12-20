@@ -3,6 +3,7 @@ using WorldsAdrift.Application.Events;
 using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Application.World.Inventories;
 using WorldsAdrift.Application.World.Shipbuilding;
+using WorldsAdrift.Application.World.Travelling;
 using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Placed;
 using WorldsAdrift.Domain.World.Ships;
@@ -17,6 +18,7 @@ public sealed class LeaveWorld(
     LiftTool liftTool,
     IShipyardProtocol shipyards,
     PlayerInventories inventories,
+    IWhereaboutsRepository whereabouts,
     ILogger<LeaveWorld> logger)
     : IEventHandler<ClientDisconnected>
 {
@@ -43,6 +45,7 @@ public sealed class LeaveWorld(
 
         player.Workbench.Abandon();
         inventories.Save(player);
+        whereabouts.Save(player.Character.Uid, player.Whereabouts);
         if (player.Held is { } held)
         {
             stage.Remove(held);

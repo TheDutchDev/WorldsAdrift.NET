@@ -1,11 +1,12 @@
-using System.Numerics;
 using WorldsAdrift.Application.World.Shipbuilding;
+using WorldsAdrift.Application.World.Travelling;
 using WorldsAdrift.Domain.World;
 
 namespace WorldsAdrift.Application.World.Surviving;
 
 /// <summary>Hurts and revives players. Who dies keeps everything. In the original, part of it stayed behind in a bag.</summary>
-public sealed class Infirmary(GameWorld world, WorldStage stage, Occupancy occupancy, LiftTool liftTool, IHealthProtocol protocol)
+public sealed class Infirmary(
+    WorldStage stage, Occupancy occupancy, LiftTool liftTool, Arrivals arrivals, Ferry ferry, IHealthProtocol protocol)
 {
     public void Harm(PlayerSession session, int damage)
     {
@@ -25,25 +26,16 @@ public sealed class Infirmary(GameWorld world, WorldStage stage, Occupancy occup
         }
     }
 
-    public void Revive(PlayerSession session)
+    public void Revive(PlayerSession session, bool isNearby)
     {
         PlayerEntity player = session.Player;
-        if (player.Health.IsAlive)
+        if (!player.Health.IsAlive)
         {
-            return;
+            player.Health.Restore();
+            ferry.Take(session, isNearby
+                ? arrivals.Near(player.Position, player.HasLeftHaven)
+                : arrivals.Far(player.Position, player.HasLeftHaven));
+            stage.Update(player, protocol.Describe(player.Health));
         }
-
-        player.Health.Restore();
-        player.IsComingBack = true;
-        player.MoveTo(world.SpawnPoint, Quaternion.Identity, TimeSpan.Zero);
-        stage.Update(player, protocol.Revive(player.Health, world.SpawnPoint, world.Island));
-        stage.Update(player, protocol.Describe(player.Health));
-    }
-
-    /// <summary>The player arrived where it was revived.</summary>
-    public void Welcome(PlayerSession session)
-    {
-        session.Player.IsComingBack = false;
-        stage.Update(session.Player, protocol.Welcome());
     }
 }

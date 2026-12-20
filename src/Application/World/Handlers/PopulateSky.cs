@@ -10,17 +10,17 @@ namespace WorldsAdrift.Application.World.Handlers;
 
 public sealed class PopulateSky(
     WorldStage stage, ISpeciesCatalog catalog, IItemCatalog items, IBodyCatalog bodies, Habitats habitats, Random random)
-    : IEventHandler<WorldStarted>, IEventHandler<CreatureDue>
+    : IEventHandler<IslandExplored>, IEventHandler<CreatureDue>
 {
     private const float YoungestMaturity = 0.6f;
 
-    public void Handle(WorldStarted @event)
+    public void Handle(IslandExplored @event)
     {
-        foreach (Species species in catalog.All)
+        foreach (Species species in catalog.All.Where(species => IsWelcome(species, @event.Island)))
         {
             foreach (int _ in Enumerable.Range(0, species.Herds))
             {
-                Herd herd = new(species);
+                Herd herd = new(species, @event.Island);
                 foreach (int __ in Enumerable.Range(0, species.HerdSize))
                 {
                     Add(herd);
@@ -30,6 +30,9 @@ public sealed class PopulateSky(
     }
 
     public void Handle(CreatureDue @event) => Add(@event.Herd);
+
+    /// <summary>Nothing attacks new players.</summary>
+    private static bool IsWelcome(Species species, IslandEntity island) => !island.Island.IsHaven || species.TerritoryRadius == 0;
 
     private void Add(Herd herd)
     {

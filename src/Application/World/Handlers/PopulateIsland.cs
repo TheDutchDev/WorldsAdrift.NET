@@ -7,33 +7,38 @@ using WorldsAdrift.Domain.World.Islands;
 
 namespace WorldsAdrift.Application.World.Handlers;
 
-public sealed class PopulateIsland(GameWorld world, WorldStage stage, ResourceNursery nursery, IIslandLayouts layouts)
-    : IEventHandler<WorldStarted>, IEventHandler<RegrowthDue>
+public sealed class PopulateIsland(WorldStage stage, ResourceNursery nursery)
+    : IEventHandler<IslandExplored>, IEventHandler<RegrowthDue>
 {
-    public void Handle(WorldStarted @event)
+    public void Handle(IslandExplored @event)
     {
-        stage.Add(id => new GlobalEntity(id));
-        IslandLayout layout = layouts.For(world.Island.Prefab);
+        IslandEntity island = @event.Island;
+        IslandLayout layout = @event.Layout;
         foreach (PrefabSpot tree in layout.Trees)
         {
-            nursery.Plant(tree);
+            nursery.Plant(tree, island.Island.Quality);
         }
 
-        foreach (Spot deposit in layout.FuelDeposits.Concat(layout.MetalDeposits))
+        foreach (Spot deposit in layout.FuelDeposits)
         {
-            nursery.PlaceDeposit(deposit);
+            nursery.PlaceDeposit(deposit, island.Island.Quality);
+        }
+
+        foreach (MetalDepositSpot deposit in layout.MetalDeposits)
+        {
+            nursery.PlaceDeposit(deposit, island.Island.Metals.GetValueOrDefault(deposit.Metal, island.Island.Quality));
         }
 
         foreach ((int index, PrefabSpot databank) in layout.Databanks.Index())
         {
-            var name = new DatabankId($"{world.Island.Prefab.Name}/{index}");
-            world.Island.Databanks.Add(stage.Add(id => new DatabankEntity(id, name, world.Island, databank)));
+            var name = new DatabankId($"{island.Prefab.Name}/{index}");
+            island.Databanks.Add(stage.Add(id => new DatabankEntity(id, name, island, databank)));
         }
     }
 
     public void Handle(RegrowthDue @event)
     {
         stage.Remove(@event.Previous.Remains);
-        nursery.PlaceDeposit(@event.Previous.Spot);
+        nursery.PlaceDeposit(@event.Previous.Spot, @event.Previous.Material.Quality);
     }
 }

@@ -11,8 +11,9 @@ public sealed class BepuPhysicsEngineTests : IDisposable
     private static readonly EntityId Support = new(6);
     private static readonly TimeSpan Step = TimeSpan.FromMilliseconds(50);
 
-    private readonly BepuPhysicsEngine _engine = new(
-        new FlatTerrain(), new GameWorld(new Prefab("island"), WorldPosition.Origin));
+    private readonly BepuPhysicsEngine _engine = new();
+
+    public BepuPhysicsEngineTests() => _engine.AddGround(Plain.Corners, WorldPosition.Origin);
 
     public void Dispose() => _engine.Dispose();
 

@@ -19,6 +19,8 @@ public sealed class FuelPodEntity(EntityId id, FuelCradleEntity cradle, Material
 
     public WorldEntity Support => cradle;
 
+    public override WorldEntity Anchor => cradle;
+
     public WorldEntity Remains => cradle;
 
     public bool IsLodged { get; private set; } = true;

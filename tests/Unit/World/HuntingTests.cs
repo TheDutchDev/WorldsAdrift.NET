@@ -18,7 +18,7 @@ public sealed class HuntingTests
     private static readonly ClientId Client = new(7);
     private static readonly TimeSpan Tick = TimeSpan.FromSeconds(0.05);
 
-    private readonly WorldFixture _world = new(new WorldOptions { IslandPrefab = "island", SpawnPoint = WorldPosition.Origin });
+    private readonly WorldFixture _world = new(new WorldOptions());
     private readonly PlayerEntity _player;
 
     public HuntingTests()

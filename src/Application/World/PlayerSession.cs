@@ -9,6 +9,7 @@ public sealed class PlayerSession(ClientId client, PlayerEntity player)
     private readonly HashSet<Prefab> _loaded = [];
     private readonly Dictionary<EntityId, WorldEntity> _visible = [];
     private readonly List<WorldEntity> _waiting = [];
+    private readonly HashSet<EntityId> _awaited = [];
 
     public ClientId Client { get; } = client;
 
@@ -17,6 +18,9 @@ public sealed class PlayerSession(ClientId client, PlayerEntity player)
     public bool HasEntered => Sees(Player);
 
     public bool Sees(WorldEntity entity) => _visible.ContainsKey(entity.Id);
+
+    /// <summary>Whether the client sees the entity, or will do so once its prefab is loaded.</summary>
+    public bool Knows(WorldEntity entity) => Sees(entity) || _awaited.Contains(entity.Id);
 
     public WorldEntity? FindEntity(EntityId id) => _visible.GetValueOrDefault(id);
 
@@ -27,6 +31,7 @@ public sealed class PlayerSession(ClientId client, PlayerEntity player)
     public Prefab? Await(WorldEntity entity)
     {
         _waiting.Add(entity);
+        _awaited.Add(entity.Id);
         Prefab prefab = PrefabOf(entity);
         return _requested.Add(prefab) ? prefab : null;
     }
@@ -45,6 +50,7 @@ public sealed class PlayerSession(ClientId client, PlayerEntity player)
             if (_loaded.Contains(PrefabOf(entity)))
             {
                 _waiting.Remove(entity);
+                _awaited.Remove(entity.Id);
                 _visible.Add(entity.Id, entity);
                 ready.Add(entity);
             }
@@ -60,7 +66,11 @@ public sealed class PlayerSession(ClientId client, PlayerEntity player)
     /// <summary>Returns whether the player could see the entity.</summary>
     public bool Forget(WorldEntity entity)
     {
-        _waiting.Remove(entity);
+        if (_awaited.Remove(entity.Id))
+        {
+            _waiting.Remove(entity);
+        }
+
         return _visible.Remove(entity.Id);
     }
 }

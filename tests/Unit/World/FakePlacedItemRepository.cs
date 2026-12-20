@@ -7,7 +7,7 @@ internal sealed class FakePlacedItemRepository : IPlacedItemRepository
 {
     public IReadOnlyList<PlacedItem> Saved { get; set; } = [];
 
-    public IReadOnlyList<PlacedItem> Load(Prefab island) => Saved;
+    public IReadOnlyList<PlacedItem> Load() => Saved;
 
-    public void Save(Prefab island, IEnumerable<PlacedItem> items) => Saved = [.. items];
+    public void Save(IEnumerable<PlacedItem> items) => Saved = [.. items];
 }

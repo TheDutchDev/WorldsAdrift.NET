@@ -10,7 +10,6 @@ namespace WorldsAdrift.Unit.Persistence;
 
 public sealed class JsonShipRepositoryTests : IDisposable
 {
-    private static readonly Prefab Island = new("island");
     private static readonly ItemCatalog Items = new();
     private static readonly ShipPartCatalog Parts = new();
 
@@ -30,8 +29,8 @@ public sealed class JsonShipRepositoryTests : IDisposable
         StoredShip ship = new(frame, new WorldPosition(4, 5, 6), Quaternion.Identity,
             [new StoredAttachment(deck, Parent: null, place, place), new StoredAttachment(chest, Parent: 0, place, place)]);
 
-        new JsonShipRepository(_file, Items, Parts).Save(Island, new StoredShips([ship], [new StoredPart(chest, ship.Position, ship.Rotation)]));
-        StoredShips loaded = new JsonShipRepository(_file, Items, Parts).Load(Island);
+        new JsonShipRepository(_file, Items, Parts).Save(new StoredShips([ship], [new StoredPart(chest, ship.Position, ship.Rotation)]));
+        StoredShips loaded = new JsonShipRepository(_file, Items, Parts).Load();
 
         StoredShip restored = Assert.Single(loaded.Ships);
         Assert.Equal((ship.Frame.Name, ship.Position, ship.Rotation), (restored.Frame.Name, restored.Position, restored.Rotation));
@@ -44,7 +43,7 @@ public sealed class JsonShipRepositoryTests : IDisposable
 
     [Fact]
     public void There_are_no_ships_at_first() =>
-        Assert.Empty(new JsonShipRepository(_file, Items, Parts).Load(Island).Ships);
+        Assert.Empty(new JsonShipRepository(_file, Items, Parts).Load().Ships);
 
     public void Dispose() => File.Delete(_file);
 }

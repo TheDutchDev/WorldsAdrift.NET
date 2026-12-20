@@ -36,6 +36,8 @@ public sealed class ShipEntity(EntityId id, ShipFrame frame, WorldPosition posit
     /// <summary>Where the levers of the helm stand.</summary>
     public Steering Steering { get; set; } = Steering.Neutral;
 
+    public override float ViewDistance => 2000;
+
     /// <summary>The direction in which it goes, without any tilt.</summary>
     public Quaternion Heading
     {

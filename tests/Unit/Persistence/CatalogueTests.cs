@@ -18,6 +18,21 @@ public sealed class CatalogueTests
     });
 
     [Fact]
+    public void Every_island_has_trees_and_metals_that_exist()
+    {
+        WorldAtlas atlas = new();
+        HashSet<string> woods = [.. new TreeCatalog().All.Select(tree => tree.Wood)];
+
+        Assert.Single(atlas.Islands, island => island.IsHaven);
+        Assert.All(atlas.Islands, island =>
+        {
+            Assert.All(island.Metals.Keys, metal => Assert.NotNull(Items.Find(metal)));
+            Assert.Subset(woods, island.Woods.ToHashSet());
+            Assert.Equal(island.Tier, atlas.Regions.MinBy(region => region.Centre.HorizontalDistanceTo(island.Position))!.Tier);
+        });
+    }
+
+    [Fact]
     public void Every_schematic_can_be_crafted_from_existing_items() => Assert.All(Schematics.Schematics, schematic =>
     {
         Assert.NotEmpty(schematic.Requirements);

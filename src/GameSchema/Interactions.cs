@@ -8,6 +8,8 @@ internal static class Interactions
 {
     private const float ReachInMetres = 5;
 
+    public static InteractiveState.Data None => new(available: false, inUseBy: NoEntity.Id, interactions: [], syncSchematics: false);
+
     public static InteractiveState.Data Of(WorldEntity entity) => new(
         available: true,
         inUseBy: (entity as IOccupiable)?.User?.Id.ToGame() ?? NoEntity.Id,

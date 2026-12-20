@@ -9,6 +9,7 @@ using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Application.World.Flying;
 using WorldsAdrift.Application.World.HotBars;
 using WorldsAdrift.Application.World.Inventories;
+using WorldsAdrift.Application.World.Islands;
 using WorldsAdrift.Application.World.Knowing;
 using WorldsAdrift.Application.World.Leaving;
 using WorldsAdrift.Application.World.Moving;
@@ -19,6 +20,7 @@ using WorldsAdrift.Application.World.Scanning;
 using WorldsAdrift.Application.World.Shipbuilding;
 using WorldsAdrift.Application.World.Shooting;
 using WorldsAdrift.Application.World.Surviving;
+using WorldsAdrift.Application.World.Travelling;
 using WorldsAdrift.Application.World.Weather;
 using WorldsAdrift.Domain.Characters;
 using WorldsAdrift.Domain.Crafting;
@@ -38,7 +40,7 @@ namespace WorldsAdrift.Unit.World;
 /// <summary>The world's use cases, with fakes around them.</summary>
 internal sealed class WorldFixture
 {
-    public static readonly Prefab Island = new("island");
+    public static readonly Prefab Island = new("island@Island");
     public static readonly Prefab OwnPlayer = new("Traveller", "Player");
     public static readonly Prefab OtherPlayer = new("Traveller");
 
@@ -48,7 +50,8 @@ internal sealed class WorldFixture
 
     /// <param name="options">How the world is set up.</param>
     /// <param name="knowledge">What was stored by a server that ran before this one.</param>
-    public WorldFixture(WorldOptions options, FakeKnowledgeRepository? knowledge = null)
+    /// <param name="atlas">The map, when one island is not enough.</param>
+    public WorldFixture(WorldOptions options, FakeKnowledgeRepository? knowledge = null, FakeWorldAtlas? atlas = null)
     {
         Knowledge = knowledge ?? new FakeKnowledgeRepository();
         _services = new ServiceCollection()
@@ -68,7 +71,12 @@ internal sealed class WorldFixture
             .AddSingleton<IHeartbeat, FakeHeartbeat>()
             .AddSingleton<IReferenceData, FakeReferenceData>()
             .AddSingleton<ITreeCatalog, FakeTreeCatalog>()
+            .AddSingleton<IWorldAtlas>(atlas ?? new FakeWorldAtlas())
+            .AddSingleton<IIslandTerrain, FakeIslandTerrain>()
             .AddSingleton<IIslandLayouts>(Layouts)
+            .AddSingleton<IIslandProtocol, FakeIslandProtocol>()
+            .AddSingleton<IHavenProtocol, FakeHavenProtocol>()
+            .AddSingleton<IWhereaboutsRepository>(Whereabouts)
             .AddSingleton<ISalvagerProtocol>(SalvagerProtocol)
             .AddSingleton<IInteractionProtocol>(InteractionProtocol)
             .AddSingleton<ITreeProtocol, FakeTreeProtocol>()
@@ -146,6 +154,8 @@ internal sealed class WorldFixture
 
     public FakeHullDesignRepository HullDesigns { get; } = new();
 
+    public FakeWhereaboutsRepository Whereabouts { get; } = new();
+
     public FakeShipRepository Ships { get; } = new();
 
     public FakeShipyardProtocol ShipyardProtocol { get; } = new();
@@ -180,6 +190,7 @@ internal sealed class WorldFixture
         Events.Publish(new ClientConnected(client, character));
         Events.Publish(new PrefabLoaded(client, Island));
         Events.Publish(new PrefabLoaded(client, OwnPlayer));
+        Components.Applied.Clear();
         Drain();
     }
 

@@ -8,14 +8,17 @@ using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Application.World.Flying;
 using WorldsAdrift.Application.World.Handlers;
 using WorldsAdrift.Application.World.Inventories;
+using WorldsAdrift.Application.World.Islands;
 using WorldsAdrift.Application.World.Knowing;
 using WorldsAdrift.Application.World.Placing;
 using WorldsAdrift.Application.World.Resources;
 using WorldsAdrift.Application.World.Shipbuilding;
 using WorldsAdrift.Application.World.Surviving;
+using WorldsAdrift.Application.World.Travelling;
 using WorldsAdrift.Application.World.Weather;
 using WorldsAdrift.Domain.Crafting;
 using WorldsAdrift.Domain.World;
+using WorldsAdrift.Domain.World.Islands;
 
 namespace WorldsAdrift.Application;
 
@@ -28,7 +31,8 @@ public static class ApplicationServices
 
     public static IServiceCollection AddWorld(
         this IServiceCollection services, WorldOptions options, ResourceOptions resources, CreatureOptions creatures) => services
-        .AddSingleton(new GameWorld(new Prefab(options.IslandPrefab), options.SpawnPoint))
+        .AddSingleton(provider => new GameWorld(provider.GetRequiredService<IWorldAtlas>(), options.StartingIsland))
+        .AddSingleton<IIslandLayouts, LayoutPlanner>()
         .AddSingleton<WorldSessions>()
         .AddSingleton<StartingKit>()
         .AddSingleton<PlayerInventories>()
@@ -43,7 +47,9 @@ public static class ApplicationServices
         .AddSingleton(options)
         .AddSingleton(resources)
         .AddSingleton(creatures)
-        .AddSingleton<IEventHandler<WorldStarted>>(provider => provider.GetRequiredService<PopulateIsland>())
+        .AddSingleton<IEventHandler<WorldStarted>, PopulateWorld>()
+        .AddSingleton<IEventHandler<IslandExplored>, BuildShelters>()
+        .AddSingleton<IEventHandler<IslandExplored>>(provider => provider.GetRequiredService<PopulateIsland>())
         .AddSingleton<IEventHandler<RegrowthDue>>(provider => provider.GetRequiredService<PopulateIsland>())
         .AddSingleton<IEventHandler<ClientConnected>, EnterWorld>()
         .AddSingleton<IEventHandler<PrefabLoaded>, EnterWorld>()
@@ -79,7 +85,7 @@ public static class ApplicationServices
         .AddSingleton<IEventHandler<ContentsChanged>>(provider => provider.GetRequiredService<PlacedItems>())
         .AddSingleton<IEventHandler<EntityRemoved>>(provider => provider.GetRequiredService<PlacedItems>())
         .AddSingleton<StockChests>()
-        .AddSingleton<IEventHandler<WorldStarted>>(provider => provider.GetRequiredService<StockChests>())
+        .AddSingleton<IEventHandler<IslandExplored>>(provider => provider.GetRequiredService<StockChests>())
         .AddSingleton<IEventHandler<PlaceVacated>>(provider => provider.GetRequiredService<StockChests>())
         .AddSingleton<IEventHandler<ChestDue>>(provider => provider.GetRequiredService<StockChests>())
         .AddSingleton<Shipwright>()
@@ -132,7 +138,7 @@ public static class ApplicationServices
         .AddSingleton<Habitats>()
         .AddSingleton<CreatureMoods>()
         .AddSingleton<PopulateSky>()
-        .AddSingleton<IEventHandler<WorldStarted>>(provider => provider.GetRequiredService<PopulateSky>())
+        .AddSingleton<IEventHandler<IslandExplored>>(provider => provider.GetRequiredService<PopulateSky>())
         .AddSingleton<IEventHandler<CreatureDue>>(provider => provider.GetRequiredService<PopulateSky>())
         .AddSingleton<DefendTerritory>()
         .AddSingleton<IEventHandler<PhysicsDue>>(provider => provider.GetRequiredService<DefendTerritory>())
@@ -140,7 +146,7 @@ public static class ApplicationServices
         .AddSingleton<IEventHandler<PhysicsDue>, MoveCreatures>()
         .AddSingleton<ChangeWeather>()
         .AddSingleton<IWeather>(provider => provider.GetRequiredService<ChangeWeather>())
-        .AddSingleton<IEventHandler<WorldStarted>>(provider => provider.GetRequiredService<ChangeWeather>())
+        .AddSingleton<IEventHandler<SecondPassed>>(provider => provider.GetRequiredService<ChangeWeather>())
         .AddSingleton<IEventHandler<PhysicsDue>>(provider => provider.GetRequiredService<ChangeWeather>())
         .AddSingleton<HoldSelectedItem>()
         .AddSingleton<IEventHandler<HotBarSlotSelected>>(provider => provider.GetRequiredService<HoldSelectedItem>())
@@ -155,5 +161,18 @@ public static class ApplicationServices
         .AddSingleton<IEventHandler<CraftingDue>, FinishCrafting>()
         .AddSingleton<IEventHandler<CharacterDeleted>>(provider => provider.GetRequiredService<PlayerInventories>())
         .AddSingleton<IEventHandler<HeartbeatDue>, SendHeartbeats>()
-        .AddSingleton<IEventHandler<ClientDisconnected>, LeaveWorld>();
+        .AddSingleton<IEventHandler<ClientDisconnected>, LeaveWorld>()
+        .AddSingleton<IEventHandler<IslandExplored>, AnnounceIsland>()
+        .AddSingleton<RememberWhereabouts>()
+        .AddSingleton<IEventHandler<HeartbeatDue>>(provider => provider.GetRequiredService<RememberWhereabouts>())
+        .AddSingleton<IEventHandler<CharacterDeleted>>(provider => provider.GetRequiredService<RememberWhereabouts>())
+        .AddSingleton<Arrivals>()
+        .AddSingleton<Ferry>()
+        .AddSingleton<IslandExplorer>()
+        // After everything that puts ships and things in the world, because the ground around those is needed as well.
+        .AddSingleton<IEventHandler<WorldStarted>>(provider => provider.GetRequiredService<IslandExplorer>())
+        .AddSingleton<IEventHandler<PhysicsDue>, CountSeconds>()
+        .AddSingleton<IEventHandler<SecondPassed>, RunHavenTeleporter>()
+        .AddSingleton<IEventHandler<SecondPassed>>(provider => provider.GetRequiredService<IslandExplorer>())
+        .AddSingleton<IEventHandler<SecondPassed>, LookAround>();
 }

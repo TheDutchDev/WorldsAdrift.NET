@@ -17,7 +17,7 @@ public sealed class GatheringTests
     private static readonly ClientId Client = new(7);
     private static readonly WorldPosition Somewhere = new(1, 2, 3);
 
-    private readonly WorldFixture _world = new(new WorldOptions { IslandPrefab = "island" });
+    private readonly WorldFixture _world = new(new WorldOptions());
     private readonly Character _character = new(CharacterUid.New());
 
     [Fact]
@@ -196,7 +196,7 @@ public sealed class GatheringTests
 
     private void LoadPrefabs(ClientId client)
     {
-        foreach (string prefab in new[] { "island", "Traveller", "EggHolder", "Egg", "metal_deposit_entity", "MetalDepositScrap", "MetalDepositAtlas", Palm })
+        foreach (string prefab in new[] { "island@Island", "Traveller", "EggHolder", "Egg", "metal_deposit_entity", "MetalDepositScrap", "MetalDepositAtlas", Palm })
         {
             _world.Events.Publish(new PrefabLoaded(client, new Prefab(prefab)));
         }

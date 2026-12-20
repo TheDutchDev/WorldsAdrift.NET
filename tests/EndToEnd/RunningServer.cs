@@ -1,6 +1,8 @@
-using System.Globalization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using WorldsAdrift.Domain.World.Islands;
 using WorldsAdrift.TestClient;
 
 namespace WorldsAdrift.EndToEnd;
@@ -8,15 +10,18 @@ namespace WorldsAdrift.EndToEnd;
 /// <summary>The complete server on a real port, because the game's library cannot use an in-memory connection.</summary>
 public sealed class RunningServer : WebApplicationFactory<Program>
 {
-    public const int KnowledgePerDatabank = 200;
+    public const int KnowledgePerDatabank = 210;
     public const string PlacedItemFile = "placed-items.json";
     public const string ShipFile = "ships.json";
 
+    private readonly bool _hasWholeWorld;
     private readonly string _dataDirectory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
 
     /// <param name="prepare">Puts files in the data directory before the server starts.</param>
-    public RunningServer(Action<string>? prepare = null)
+    /// <param name="hasWholeWorld">Whether to use the original map instead of a single island.</param>
+    public RunningServer(Action<string>? prepare = null, bool hasWholeWorld = false)
     {
+        _hasWholeWorld = hasWholeWorld;
         prepare?.Invoke(_dataDirectory);
         UseKestrel(0);
         StartServer();
@@ -43,6 +48,15 @@ public sealed class RunningServer : WebApplicationFactory<Program>
         .UseSetting("Storage:PlacedItemFile", Path.Combine(_dataDirectory, PlacedItemFile))
         .UseSetting("Storage:ShipFile", Path.Combine(_dataDirectory, ShipFile))
         .UseSetting("Storage:HullDesignFile", Path.Combine(_dataDirectory, "hull-designs.json"))
+        .UseSetting("Storage:WhereaboutsFile", Path.Combine(_dataDirectory, "whereabouts.json"))
+        .UseSetting("World:StartingItems:iron", "600")
+        .UseSetting("World:StartingItems:lead", "300")
+        .UseSetting("World:StartingItems:gold", "50")
+        .UseSetting("World:StartingItems:oak", "300")
+        .UseSetting("World:StartingItems:ash", "200")
+        .UseSetting("World:StartingItems:fuel", "300")
+        .UseSetting("World:StartingItems:plantFiber", "60")
+        .UseSetting("World:StartingItems:atlasShard", "20")
         .UseSetting("World:StartingItems:torch", "1")
         .UseSetting("World:StartingItems:pistol", "1")
         .UseSetting("World:StartingItems:pistolBullets", "5")
@@ -50,8 +64,15 @@ public sealed class RunningServer : WebApplicationFactory<Program>
         .UseSetting("World:StartingItems:campfire", "1")
         .UseSetting("World:StartingItems:craftingStation", "1")
         .UseSetting("World:StartingItems:shipyard", "1")
-        .UseSetting("World:KnowledgePerDatabank", KnowledgePerDatabank.ToString(CultureInfo.InvariantCulture))
-        .UseSetting("World:HeartbeatInterval", "00:00:00.2");
+        .UseSetting("World:KnowledgeMultiplier", "3")
+        .UseSetting("World:HeartbeatInterval", "00:00:00.2")
+        .ConfigureTestServices(services =>
+        {
+            if (!_hasWholeWorld)
+            {
+                services.AddSingleton<IWorldAtlas, OneIsland>();
+            }
+        });
 
     protected override void Dispose(bool disposing)
     {

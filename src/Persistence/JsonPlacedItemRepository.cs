@@ -6,22 +6,25 @@ namespace WorldsAdrift.Persistence;
 
 public sealed class JsonPlacedItemRepository(string file, IItemCatalog catalog) : IPlacedItemRepository
 {
+    /// <summary>The only key in the file.</summary>
+    private const string World = "world";
+
     private readonly JsonFile<IReadOnlyList<PlacedItemRecord>> _file = new(file);
     private readonly Lock _gate = new();
 
-    public IReadOnlyList<PlacedItem> Load(Prefab island)
+    public IReadOnlyList<PlacedItem> Load()
     {
         lock (_gate)
         {
-            return [.. (_file.Records.GetValueOrDefault(island.Name) ?? []).Select(record => record.ToPlacedItem(catalog))];
+            return [.. (_file.Records.GetValueOrDefault(World) ?? []).Select(record => record.ToPlacedItem(catalog))];
         }
     }
 
-    public void Save(Prefab island, IEnumerable<PlacedItem> items)
+    public void Save(IEnumerable<PlacedItem> items)
     {
         lock (_gate)
         {
-            _file.Records[island.Name] = [.. items.Select(PlacedItemRecord.From)];
+            _file.Records[World] = [.. items.Select(PlacedItemRecord.From)];
             _file.Save();
         }
     }

@@ -2,12 +2,12 @@ using System.Numerics;
 using WorldsAdrift.Application.World.Physics;
 using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Creatures;
-using WorldsAdrift.Domain.World.Resources;
+using WorldsAdrift.Domain.World.Islands;
 
 namespace WorldsAdrift.Application.World.Creatures;
 
 /// <summary>Knows where creatures like to be. The original had them look around; these only choose among good places.</summary>
-public sealed class Habitats(GameWorld world, IPhysicsEngine physics, Random random)
+public sealed class Habitats(IPhysicsEngine physics, Random random)
 {
     private const int Attempts = 8;
     private const int NearbyTrees = 12;
@@ -24,8 +24,8 @@ public sealed class Habitats(GameWorld world, IPhysicsEngine physics, Random ran
     /// <summary>Where new creatures appear. Nothing is known yet about what is around them there.</summary>
     public WorldPosition ArrivalOf(Herd herd) =>
         herd.Members is [var leader, ..] ? leader.Position + Spread(HerdSpread)
-        : herd.Species.Habitat == Habitat.Trees && Trees.ToArray() is { Length: > 0 } trees ? Above(random.GetItems(trees, 1)[0])
-        : OverTheIsland(IslandRadius * 1.3f);
+        : herd.Species.Habitat == Habitat.Trees && TreesOf(herd) is { Count: > 0 } trees ? Above(AnyOf(trees))
+        : Over(herd.Home, RadiusOf(herd.Home) * 1.3f);
 
     /// <summary>Somewhere a creature can go to in a straight line. Goes up when it is surrounded.</summary>
     public WorldPosition DestinationOf(CreatureEntity creature) =>
@@ -34,10 +34,10 @@ public sealed class Habitats(GameWorld world, IPhysicsEngine physics, Random ran
             .Append(creature.Position + Escape)
             .First(place => place == creature.Position + Escape || !physics.IsBlocked(creature.Position, place));
 
-    private IEnumerable<StandingTreeEntity> Trees => world.Entities.OfType<StandingTreeEntity>();
+    private static IReadOnlyList<PrefabSpot> TreesOf(Herd herd) => herd.Home.Layout?.Trees ?? [];
 
-    private float IslandRadius =>
-        Trees.Select(tree => ((tree.Position - world.Island.Position) with { Y = 0 }).Length()).Append(SmallestIslandRadius).Max();
+    private static float RadiusOf(IslandEntity island) =>
+        (island.Layout?.Trees ?? []).Select(tree => tree.Position.HorizontalDistanceTo(island.Position)).Append(SmallestIslandRadius).Max();
 
     private WorldPosition Somewhere(CreatureEntity creature)
     {
@@ -46,22 +46,24 @@ public sealed class Habitats(GameWorld world, IPhysicsEngine physics, Random ran
             return destination + Spread(HerdSpread);
         }
 
-        StandingTreeEntity[] trees = creature.Species.Habitat == Habitat.Trees
-            ? [.. Trees.OrderBy(tree => (tree.Position - creature.Position).LengthSquared()).Take(NearbyTrees)]
+        PrefabSpot[] trees = creature.Species.Habitat == Habitat.Trees
+            ? [.. TreesOf(creature.Herd).OrderBy(tree => (tree.Position - creature.Position).LengthSquared()).Take(NearbyTrees)]
             : [];
         return trees.Length > 0
-            ? Above(random.GetItems(trees, 1)[0])
-            : OverTheIsland(IslandRadius * 1.3f * MathF.Sqrt(random.NextSingle()));
+            ? Above(AnyOf(trees))
+            : Over(creature.Herd.Home, RadiusOf(creature.Herd.Home) * 1.3f * MathF.Sqrt(random.NextSingle()));
     }
 
-    private WorldPosition Above(StandingTreeEntity tree) =>
+    private WorldPosition Above(PrefabSpot tree) =>
         tree.Position + (Spread(LowestAboveTree) with { Y = Between(LowestAboveTree, HighestAboveTree) });
 
-    private WorldPosition OverTheIsland(float distance)
+    private WorldPosition Over(IslandEntity island, float distance)
     {
         (float x, float z) = MathF.SinCos(random.NextSingle() * MathF.Tau);
-        return world.Island.Position + new Vector3(x * distance, Between(LowestFlight, HighestFlight), z * distance);
+        return island.Position + new Vector3(x * distance, Between(LowestFlight, HighestFlight), z * distance);
     }
+
+    private PrefabSpot AnyOf(IReadOnlyList<PrefabSpot> trees) => trees[random.Next(trees.Count)];
 
     private Vector3 Spread(float distance) =>
         new(Between(-distance, distance), Between(-distance, distance), Between(-distance, distance));

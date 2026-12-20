@@ -5,12 +5,12 @@ using WorldsAdrift.Domain.World;
 
 namespace WorldsAdrift.Application.World.Handlers;
 
-/// <summary>Lets wounds heal, and gives up players who fell off the island.</summary>
+/// <summary>Lets wounds heal, and gives up players who fell out of the world.</summary>
 public sealed class WatchOverPlayers(WorldSessions sessions, WorldStage stage, IHealthProtocol protocol, Infirmary infirmary)
     : IEventHandler<PhysicsDue>
 {
-    /// <summary>How far below the middle of the island players can fall, in metres. A guess.</summary>
-    private const double LowestFall = -800;
+    /// <summary>In metres. Far below the lowest island. A guess.</summary>
+    private const double LowestFall = -1_000;
 
     public void Handle(PhysicsDue @event)
     {

@@ -39,6 +39,8 @@ public class ShipPartEntity(EntityId id, ShipPart part, WorldPosition position, 
         ? attachment.Ship.Rotation * attachment.OnShip.Rotation
         : base.Rotation;
 
+    public override WorldEntity? Anchor => Attachment?.Ship;
+
     /// <summary>The salvage tool takes it apart, one material at a time.</summary>
     public ItemStack? Yield => CanBeMoved ? Part.Materials[^1] : null;
 

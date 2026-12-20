@@ -38,9 +38,9 @@ public sealed class FallingTests : IDisposable
 
         client.Send(player, new TreeCutterState.Update().SetTreeEntityId(tree).SetSectionId(1).SetAboveOrBelow(true));
         Shoot(client, tree);
-        client.WaitUntil(() => client.Prefabs.Keys.Any(id => id.Id > player.Id), "the top of the tree");
+        client.WaitUntil(() => client.Prefabs.Any(entity => entity.Key.Id > player.Id && entity.Value == Tree), "the top of the tree");
 
-        EntityId top = client.Prefabs.Keys.Single(id => id.Id > player.Id);
+        EntityId top = client.Prefabs.Single(entity => entity.Key.Id > player.Id && entity.Value == Tree).Key;
         Assert.Equal(whole & ~0b11, SectionsOf(client, top));
         client.WaitUntil(() => SectionsOf(client, tree) == (whole & 0b11), "the tree to lose its top");
         TransformStateData start = PlaceOf(client, top);
