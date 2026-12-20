@@ -4,6 +4,6 @@ namespace WorldsAdrift.Application.World.Resources;
 
 public interface ILodgingProtocol
 {
-    /// <summary>Tells whether something is still stuck. The physics program lets it fall when it is not.</summary>
+    /// <summary>Tells whether something is still stuck.</summary>
     ComponentPayload Describe(ILodged piece);
 }

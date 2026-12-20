@@ -6,12 +6,24 @@ namespace WorldsAdrift.Domain.Items;
 /// <param name="Height">The number of grid rows an unrotated item takes.</param>
 public sealed record ItemType(string Id, string Name, string Category, string Icon, int Width, int Height, int StackLimit = 1)
 {
+    public const string Metal = "Metal";
+
+    public const string Wood = "Wood";
+
+    public const string Fuel = "Fuel";
+
+    /// <summary>The weight in kilograms of one unit in a ship part. Only materials have one.</summary>
+    public float Weight { get; init; }
+
     public WearableSlot Slot { get; init; }
 
     public bool FitsHotBar { get; init; }
 
     /// <summary>What others see in the hand of a player who selects the item, or null when there is nothing to see.</summary>
     public string? HeldPrefab { get; init; }
+
+    /// <summary>How the item can be put down, or null when it cannot.</summary>
+    public Placement? Placement { get; init; }
 
     public string Description { get; init; } = string.Empty;
 
@@ -20,6 +32,6 @@ public sealed record ItemType(string Id, string Name, string Category, string Ic
     /// <summary>The properties a new item of this type starts with.</summary>
     public IReadOnlyDictionary<string, string> Properties { get; init; } = new Dictionary<string, string>();
 
-    /// <summary>Recipes ask for either one exact material, or any material of a category.</summary>
-    public bool CountsAs(string material) => Id == material || Category == material;
+    /// <summary>Recipes ask for one exact material, any material of a category, or any of several categories ("Wood/Metal").</summary>
+    public bool CountsAs(string material) => Id == material || material.Split('/').Contains(Category);
 }

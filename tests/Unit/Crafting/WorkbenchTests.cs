@@ -9,7 +9,7 @@ public sealed class WorkbenchTests
     private const int Body = 0;
     private const int Handle = 1;
 
-    private static readonly Schematic Hammer = new("hammer", "Hammer", "tools", TimeSpan.FromSeconds(3), new ItemStack(Torch),
+    private static readonly Schematic Hammer = new("hammer", "Hammer", "tools", TimeSpan.FromSeconds(3), new ItemProduct(new ItemStack(Torch)),
         [new Requirement("Body", "Metal", 30, "iron"), new Requirement("Handle", "oak", 10, "oak")]);
 
     private readonly Inventory _inventory = new();
@@ -89,12 +89,12 @@ public sealed class WorkbenchTests
 
         Assert.True(_workbench.Start());
         Assert.Equal(0, AmountOf(Torch));
-        Assert.True(_workbench.Finish());
+        Assert.Equal(40, _workbench.Finish()!.Sum(material => material.Amount));
 
         Assert.Equal((0, 0, 1), (AmountOf(Iron), AmountOf(Oak), AmountOf(Torch)));
         Assert.True(_workbench.IsEmpty);
         Assert.False(_workbench.IsCrafting);
-        Assert.False(_workbench.Finish());
+        Assert.Null(_workbench.Finish());
     }
 
     [Fact]

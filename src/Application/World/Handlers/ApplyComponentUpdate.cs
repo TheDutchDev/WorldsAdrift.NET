@@ -12,7 +12,7 @@ public sealed class ApplyComponentUpdate(
 {
     public void Handle(ComponentUpdateReceived @event)
     {
-        if (!sessions.TryGet(@event.Client, out WorldSession? session))
+        if (sessions.Find(@event.Client) is not { } session)
         {
             return;
         }
@@ -27,6 +27,6 @@ public sealed class ApplyComponentUpdate(
         stage.Relay(session, entity, @event.Update);
     }
 
-    private bool MayChange(WorldSession session, WorldEntity entity, ComponentId component) =>
-        session.RoleFor(entity) is { } role && components.OwnedBy(role, entity).Contains(component);
+    private bool MayChange(PlayerSession session, WorldEntity entity, ComponentId component) =>
+        entity.IsControlledBy(session.Player) && components.OwnedByClient(entity).Contains(component);
 }

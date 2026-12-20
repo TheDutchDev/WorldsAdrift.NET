@@ -12,7 +12,8 @@ public sealed class SelectHotBarSlot(WorldSessions sessions, IHotBarProtocol pro
     {
         if (protocol.ReadSelectedSlot(update) is { } slot)
         {
-            events.Publish(new HotBarSlotSelected(session, slot));
+            session.Player.SelectedHotBarSlot = slot;
+            events.Publish(new HotBarSlotSelected(session));
         }
     }
 }

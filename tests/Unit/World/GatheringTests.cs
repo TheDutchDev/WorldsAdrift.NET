@@ -15,7 +15,6 @@ public sealed class GatheringTests
 {
     private const string Palm = "palm";
     private static readonly ClientId Client = new(7);
-    private static readonly ClientId Physics = new(8);
     private static readonly WorldPosition Somewhere = new(1, 2, 3);
 
     private readonly WorldFixture _world = new(new WorldOptions { IslandPrefab = "island" });
@@ -120,28 +119,44 @@ public sealed class GatheringTests
     }
 
     [Fact]
-    public void A_shot_at_a_tree_is_passed_on_to_be_cut()
+    public void A_tree_is_cut_where_the_player_aims_and_the_top_falls()
     {
         EntityId tree = Start(WithTree(), Palm).Single();
-
         Shoot(tree);
         Assert.Empty(_world.Drain());
 
-        Aim(tree);
-        Shoot(tree);
-        Assert.Equal([$"update {tree.Value}: 1035"], _world.Drain());
+        Cut(tree, section: 2);
+
+        EntityId piece = _world.EntitiesOf(Palm).Except([tree]).Single();
+        Assert.Contains($"update {tree.Value}: {FakeTreeProtocol.Sections.Value}", _world.Drain());
+        Assert.Equal((0b000011, 0b111100), (SectionsOf(tree), SectionsOf(piece)));
+        Assert.Contains(tree, _world.Physics.Standing.Keys);
+        Assert.Contains(piece, _world.Physics.Falling.Keys);
+        Assert.Contains(_world.Queue.Delayed, delayed => delayed.Event is DebrisDue);
+    }
+
+    [Fact]
+    public void A_fallen_part_that_is_too_big_to_take_is_cut_again()
+    {
+        EntityId tree = Start(WithTree(), Palm).Single();
+        Cut(tree, section: 1);
+        EntityId top = _world.EntitiesOf(Palm).Except([tree]).Single();
+
+        Cut(top, section: 4);
+
+        Assert.Equal(0, Carried(TestItems.Oak));
+        Assert.Equal(0b001110, SectionsOf(top));
+        Assert.Equal(3, _world.EntitiesOf(Palm).Count);
     }
 
     [Fact]
     public void A_part_that_is_cut_off_can_be_taken_when_it_is_small_enough()
     {
         EntityId tree = Start(WithTree(), Palm).Single();
-        ConnectPhysics();
-
-        Fell(tree, left: 0b0001, piece: 0b1110);
+        Cut(tree, section: 3);
         EntityId piece = _world.EntitiesOf(Palm).Except([tree]).Single();
-        Aim(piece);
-        Shoot(piece);
+
+        Cut(piece, section: 4);
 
         Assert.Equal(45, Carried(TestItems.Oak));
         Assert.DoesNotContain(piece, _world.EntitiesOf(Palm));
@@ -151,26 +166,15 @@ public sealed class GatheringTests
     public void A_damaged_tree_grows_again_later_but_only_once()
     {
         EntityId tree = Start(WithTree(), Palm).Single();
-        ConnectPhysics();
 
-        Fell(tree, left: 0b0011, piece: 0b1100);
-        Fell(tree, left: 0b0001, piece: 0b0010);
+        Cut(tree, section: 4);
+        Cut(tree, section: 2);
 
         object due = Assert.Single(_world.Queue.Delayed, delayed => delayed.Event is TreeRegrowthDue).Event;
         _world.Drain();
         _world.Events.Publish((TreeRegrowthDue)due);
-        Assert.Contains($"update {tree.Value}: {FakeTreeProtocol.RegrowOrder.Value}", _world.Drain());
-    }
-
-    [Fact]
-    public void A_player_cannot_claim_to_have_cut_a_tree()
-    {
-        EntityId tree = Start(WithTree(), Palm).Single();
-        _world.TreeProtocol.Pieces.Add(new FelledPiece(0b0001, Somewhere, Quaternion.Identity));
-
-        _world.Update(Client, tree, PhysicsComponents.Tree);
-
-        Assert.Equal([tree], _world.EntitiesOf(Palm));
+        Assert.Equal(0b111111, SectionsOf(tree));
+        Assert.Equal([$"update {tree.Value}: {FakeTreeProtocol.Sections.Value}"], _world.Drain());
     }
 
     private EntityId Player => _world.EntitiesOf("Traveller").Single();
@@ -190,12 +194,6 @@ public sealed class GatheringTests
         return _world.EntitiesOf(prefab);
     }
 
-    private void ConnectPhysics()
-    {
-        _world.Events.Publish(new PhysicsConnected(Physics));
-        LoadPrefabs(Physics);
-    }
-
     private void LoadPrefabs(ClientId client)
     {
         foreach (string prefab in new[] { "island", "Traveller", "EggHolder", "Egg", "metal_deposit_entity", "MetalDepositScrap", "MetalDepositAtlas", Palm })
@@ -206,11 +204,12 @@ public sealed class GatheringTests
         _world.Drain();
     }
 
-    private void Aim(EntityId tree)
+    private void Cut(EntityId tree, int section)
     {
-        _world.SalvagerProtocol.Aim = new TreeAim(tree, Section: 1, IsUpperHalf: false);
+        _world.SalvagerProtocol.Aim = new TreeAim(tree, section, IsUpperHalf: false);
         _world.Update(Client, Player, PlayerComponents.TreeAim);
         _world.Drain();
+        Shoot(tree);
     }
 
     private void Shoot(EntityId target)
@@ -220,13 +219,7 @@ public sealed class GatheringTests
         _world.Update(Client, Player, PlayerComponents.Salvager);
     }
 
-    private void Fell(EntityId tree, int left, int piece)
-    {
-        _world.TreeProtocol.Sections = left;
-        _world.TreeProtocol.Pieces.Clear();
-        _world.TreeProtocol.Pieces.Add(new FelledPiece(piece, Somewhere, Quaternion.Identity));
-        _world.Update(Physics, tree, PhysicsComponents.Tree);
-    }
+    private int SectionsOf(EntityId tree) => ((TreeEntity)_world.Find(tree)).Sections;
 
     private int Carried(ItemType type) =>
         _world.PlayerInventory.Items.Where(item => item.Stack.Type.Id == type.Id).Sum(item => item.Stack.Amount);

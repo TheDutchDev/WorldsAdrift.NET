@@ -1,12 +1,14 @@
 using WorldsAdrift.Domain.Characters;
 using WorldsAdrift.Domain.Crafting;
 using WorldsAdrift.Domain.Items;
+using WorldsAdrift.Domain.Ships;
 using WorldsAdrift.Domain.World.Resources;
+using WorldsAdrift.Domain.World.Ships;
 
 namespace WorldsAdrift.Domain.World;
 
-public sealed class PlayerEntity(EntityId id, Character character, WorldPosition position, Inventory inventory)
-    : WorldEntity(id, new Prefab(PrefabName), position)
+public sealed class PlayerEntity(EntityId id, Character character, WorldPosition position, Inventory inventory, Knowledge knowledge, HullDesigns hullDesigns)
+    : WorldEntity(id, new Prefab(PrefabName), position), IWorkplace
 {
     private const string PrefabName = "Traveller";
     private static readonly Prefab OwnPrefab = new(PrefabName, "Player");
@@ -15,8 +17,24 @@ public sealed class PlayerEntity(EntityId id, Character character, WorldPosition
 
     public Inventory Inventory { get; } = inventory;
 
+    public Knowledge Knowledge { get; } = knowledge;
+
+    public HullDesigns HullDesigns { get; } = hullDesigns;
+
     /// <summary>The crafting function of the gauntlet.</summary>
     public Workbench Workbench { get; } = new(inventory);
+
+    /// <summary>Where the player crafts: at the station in use, or with the gauntlet.</summary>
+    public EntityId CraftingPlace { get; set; } = id;
+
+    /// <summary>What nobody else can use until the player is done with it.</summary>
+    public WorldEntity? Using { get; set; }
+
+    /// <summary>The item for which the player is choosing a place.</summary>
+    public int? PlacingItemId { get; set; }
+
+    /// <summary>The ship part that the player is moving.</summary>
+    public ShipPartEntity? Lifting { get; set; }
 
     public int SelectedHotBarSlot { get; set; }
 

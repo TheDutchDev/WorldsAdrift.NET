@@ -6,14 +6,14 @@ namespace WorldsAdrift.Domain.World.Resources;
 /// A rock with pieces of metal in it. After enough hits it bursts, and the pieces that nobody took yet come loose.
 /// The client does not tell whether a shot hit the shell or the rock inside, so every hit counts.
 /// </summary>
-public sealed class MetalDepositEntity(EntityId id, MetalDepositSpot spot, Material metal)
+public sealed class MetalDepositEntity(EntityId id, MetalDepositSpot spot, RockShape shape, Material metal)
     : ResourceEntity(id, new Prefab("metal_deposit_entity"), spot.Position, spot.Rotation, metal), IRegrowing
 {
     public const int MaxHealth = 15;
 
     private readonly List<WorldPosition> _hits = [];
 
-    public string Variant { get; } = spot.Variant;
+    public RockShape Shape { get; } = shape;
 
     public Spot Spot { get; } = spot;
 

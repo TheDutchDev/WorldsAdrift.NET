@@ -1,6 +1,5 @@
 using WorldsAdrift.Application.World;
 using WorldsAdrift.Domain.World;
-using WorldsAdrift.Domain.World.Resources;
 
 namespace WorldsAdrift.Unit.World;
 
@@ -14,6 +13,7 @@ internal sealed class FakeComponentStore : IComponentStore
         PlayerComponents.Interaction,
         PlayerComponents.Salvager,
         PlayerComponents.TreeAim,
+        PlayerComponents.Placing,
         PlayerComponents.LogoutRequest,
     ];
 
@@ -23,13 +23,7 @@ internal sealed class FakeComponentStore : IComponentStore
 
     public IReadOnlyList<ComponentPayload> Snapshot(WorldEntity entity) => [new(new ComponentId(190602), [])];
 
-    public IReadOnlyList<ComponentId> OwnedBy(ComponentOwner owner, WorldEntity entity) =>
-        (owner, entity) switch
-        {
-            (ComponentOwner.Client, PlayerEntity) => ClientOwned,
-            (ComponentOwner.Physics, TreeEntity) => [PhysicsComponents.Tree],
-            _ => [],
-        };
+    public IReadOnlyList<ComponentId> OwnedByClient(WorldEntity entity) => entity is PlayerEntity ? ClientOwned : [];
 
     public bool Supports(WorldEntity entity, ComponentId component) => true;
 

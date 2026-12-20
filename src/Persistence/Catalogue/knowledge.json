@@ -1,0 +1,795 @@
+[
+  {
+    "id": "Artificial Horizon",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Compass"
+    ],
+    "teaches": [
+      "artificialHorizon"
+    ]
+  },
+  {
+    "id": "Atlas Core Air Filter",
+    "cost": 120,
+    "usesToUnlock": 1,
+    "parents": [
+      "Atlas Core Generator"
+    ],
+    "teaches": [
+      "coreAirFilter"
+    ]
+  },
+  {
+    "id": "Atlas Core Circuitry Network",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Atlas Core Efficiency Module",
+      "Atlas Core Computer"
+    ],
+    "teaches": [
+      "coreCircuitryNetwork"
+    ]
+  },
+  {
+    "id": "Atlas Core Computer",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Atlas Core Stabiliser"
+    ],
+    "teaches": [
+      "coreComputer"
+    ]
+  },
+  {
+    "id": "Atlas Core Coolant System",
+    "cost": 120,
+    "usesToUnlock": 1,
+    "parents": [
+      "Atlas Core Generator"
+    ],
+    "teaches": [
+      "coreCoolantSystem"
+    ]
+  },
+  {
+    "id": "Atlas Core Efficiency Module",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Atlas Core Stabiliser"
+    ],
+    "teaches": [
+      "coreEfficiencyModule"
+    ]
+  },
+  {
+    "id": "Atlas Core Enhancer",
+    "cost": 60,
+    "usesToUnlock": 1,
+    "parents": [
+      "Shipbuilding"
+    ],
+    "teaches": [
+      "coreAtlasEnhancer"
+    ]
+  },
+  {
+    "id": "Atlas Core Generator",
+    "cost": 120,
+    "usesToUnlock": 1,
+    "parents": [
+      "Atlas Core Enhancer"
+    ],
+    "teaches": [
+      "coreGenerator"
+    ]
+  },
+  {
+    "id": "Atlas Core Stabiliser",
+    "cost": 180,
+    "usesToUnlock": 1,
+    "parents": [
+      "Atlas Core Coolant System",
+      "Atlas Core Air Filter"
+    ],
+    "teaches": [
+      "coreStabiliser"
+    ]
+  },
+  {
+    "id": "Bread",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Flour"
+    ]
+  },
+  {
+    "id": "Breaded Mushrooms",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Bread"
+    ]
+  },
+  {
+    "id": "Campfire",
+    "cost": 60,
+    "usesToUnlock": 1,
+    "parents": [
+      "Shipbuilding"
+    ],
+    "teaches": [
+      "campfire"
+    ]
+  },
+  {
+    "id": "CannonsRootSchematic",
+    "cost": 90,
+    "usesToUnlock": 3,
+    "parents": [
+      "Shipbuilding"
+    ],
+    "teaches": [
+      "cannonball"
+    ],
+    "designs": {
+      "part": "modularCannon",
+      "rarity": "Common"
+    }
+  },
+  {
+    "id": "CannonsSchematic2",
+    "cost": 180,
+    "usesToUnlock": 4,
+    "parents": [
+      "CannonsRootSchematic"
+    ],
+    "designs": {
+      "part": "modularCannon",
+      "rarity": "Uncommon"
+    }
+  },
+  {
+    "id": "CannonsSchematic3",
+    "cost": 270,
+    "usesToUnlock": 5,
+    "parents": [
+      "CannonsSchematic2"
+    ],
+    "designs": {
+      "part": "modularCannon",
+      "rarity": "Rare"
+    }
+  },
+  {
+    "id": "CannonsSchematic4",
+    "cost": 360,
+    "usesToUnlock": 6,
+    "parents": [
+      "CannonsSchematic3"
+    ],
+    "designs": {
+      "part": "modularCannon",
+      "rarity": "Exotic"
+    }
+  },
+  {
+    "id": "CannonsSchematic5",
+    "cost": 500,
+    "usesToUnlock": 5,
+    "parents": [
+      "CannonsSchematic4"
+    ],
+    "designs": {
+      "part": "modularCannon",
+      "rarity": "Legendary"
+    }
+  },
+  {
+    "id": "Compass",
+    "cost": 180,
+    "usesToUnlock": 1,
+    "parents": [
+      "Fuel Gauge"
+    ],
+    "teaches": [
+      "headingIndicator"
+    ]
+  },
+  {
+    "id": "Crows Nest",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Railing Corner"
+    ],
+    "teaches": [
+      "crowsNest"
+    ]
+  },
+  {
+    "id": "Dye",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Loom"
+    ],
+    "teaches": [
+      "clothDyed"
+    ]
+  },
+  {
+    "id": "EnginesRootSchematic",
+    "cost": 150,
+    "usesToUnlock": 3,
+    "parents": [
+      "Shipbuilding"
+    ],
+    "teaches": [
+      "powerGenerator01"
+    ],
+    "designs": {
+      "part": "modularEngine",
+      "rarity": "Common"
+    }
+  },
+  {
+    "id": "EnginesSchematic2",
+    "cost": 300,
+    "usesToUnlock": 4,
+    "parents": [
+      "EnginesRootSchematic"
+    ],
+    "designs": {
+      "part": "modularEngine",
+      "rarity": "Uncommon"
+    }
+  },
+  {
+    "id": "EnginesSchematic3",
+    "cost": 450,
+    "usesToUnlock": 5,
+    "parents": [
+      "EnginesSchematic2"
+    ],
+    "designs": {
+      "part": "modularEngine",
+      "rarity": "Rare"
+    }
+  },
+  {
+    "id": "EnginesSchematic4",
+    "cost": 600,
+    "usesToUnlock": 6,
+    "parents": [
+      "EnginesSchematic3"
+    ],
+    "designs": {
+      "part": "modularEngine",
+      "rarity": "Exotic"
+    }
+  },
+  {
+    "id": "EnginesSchematic5",
+    "cost": 500,
+    "usesToUnlock": 5,
+    "parents": [
+      "EnginesSchematic4"
+    ],
+    "designs": {
+      "part": "modularEngine",
+      "rarity": "Legendary"
+    }
+  },
+  {
+    "id": "Flour",
+    "cost": 180,
+    "usesToUnlock": 1,
+    "parents": [
+      "Plain Rice"
+    ]
+  },
+  {
+    "id": "Fuel Gauge",
+    "cost": 120,
+    "usesToUnlock": 1,
+    "parents": [
+      "Makeshift Bandages"
+    ],
+    "teaches": [
+      "fuelGauge"
+    ]
+  },
+  {
+    "id": "Glider",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Head Torch",
+      "Artificial Horizon"
+    ],
+    "teaches": [
+      "glider"
+    ]
+  },
+  {
+    "id": "Head Torch",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Nervure Bandages"
+    ],
+    "teaches": [
+      "tool_head_torch"
+    ]
+  },
+  {
+    "id": "Herder's Poncho",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Penitent's Hood"
+    ]
+  },
+  {
+    "id": "Hip Lamp",
+    "cost": 120,
+    "usesToUnlock": 1,
+    "parents": [
+      "Makeshift Bandages"
+    ],
+    "teaches": [
+      "tool_hip_lamp"
+    ]
+  },
+  {
+    "id": "Large Panel",
+    "cost": 120,
+    "usesToUnlock": 1,
+    "parents": [
+      "Window Panel"
+    ],
+    "teaches": [
+      "panel03"
+    ]
+  },
+  {
+    "id": "Lifter",
+    "cost": 120,
+    "usesToUnlock": 1,
+    "parents": [
+      "Atlas Core Enhancer"
+    ],
+    "teaches": [
+      "atlasLifter"
+    ]
+  },
+  {
+    "id": "Long Metal Table",
+    "cost": 180,
+    "usesToUnlock": 1,
+    "parents": [
+      "Metal Chair"
+    ],
+    "teaches": [
+      "tableMetal01"
+    ]
+  },
+  {
+    "id": "Long Wooden Table",
+    "cost": 180,
+    "usesToUnlock": 1,
+    "parents": [
+      "Wooden Stool"
+    ],
+    "teaches": [
+      "tableWood01"
+    ]
+  },
+  {
+    "id": "Loom",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Storage Container"
+    ],
+    "teaches": [
+      "loom01"
+    ]
+  },
+  {
+    "id": "Makeshift Bandages",
+    "cost": 60,
+    "usesToUnlock": 1,
+    "parents": [
+      "Shipbuilding"
+    ],
+    "teaches": [
+      "makeshiftBandages"
+    ]
+  },
+  {
+    "id": "Manta Burger",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Bread"
+    ]
+  },
+  {
+    "id": "Manta Steak",
+    "cost": 180,
+    "usesToUnlock": 1,
+    "parents": [
+      "Thuntomite Steak"
+    ]
+  },
+  {
+    "id": "Medium Panel",
+    "cost": 120,
+    "usesToUnlock": 1,
+    "parents": [
+      "Stairs"
+    ],
+    "teaches": [
+      "panel02"
+    ]
+  },
+  {
+    "id": "Metal Chair",
+    "cost": 180,
+    "usesToUnlock": 1,
+    "parents": [
+      "Long Wooden Table"
+    ],
+    "teaches": [
+      "chairMetal01"
+    ]
+  },
+  {
+    "id": "Mounted Box",
+    "cost": 120,
+    "usesToUnlock": 1,
+    "parents": [
+      "Trunk"
+    ],
+    "teaches": [
+      "containerMount"
+    ]
+  },
+  {
+    "id": "Nervure Bandages",
+    "cost": 180,
+    "usesToUnlock": 1,
+    "parents": [
+      "Hip Lamp"
+    ],
+    "teaches": [
+      "nervureBandages"
+    ]
+  },
+  {
+    "id": "Paint Can",
+    "cost": 120,
+    "usesToUnlock": 1,
+    "parents": [
+      "Medium Panel"
+    ],
+    "teaches": [
+      "shipPaint"
+    ]
+  },
+  {
+    "id": "Paint Drum",
+    "cost": 180,
+    "usesToUnlock": 1,
+    "parents": [
+      "Paint Can"
+    ],
+    "teaches": [
+      "shipPaintLarge"
+    ]
+  },
+  {
+    "id": "Penitent's Hood",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Loom"
+    ]
+  },
+  {
+    "id": "PhysicalSlots1",
+    "cost": 50,
+    "usesToUnlock": 1,
+    "parents": [
+      "Shipbuilding"
+    ],
+    "addsSlots": 1,
+    "maximumUses": 100,
+    "costGrowth": 10,
+    "highestCost": 500
+  },
+  {
+    "id": "Plain Rice",
+    "cost": 120,
+    "usesToUnlock": 1,
+    "parents": [
+      "Campfire"
+    ]
+  },
+  {
+    "id": "Railing Corner",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Ship Railing"
+    ],
+    "teaches": [
+      "railingCorner"
+    ]
+  },
+  {
+    "id": "RevivalChamberInterface",
+    "cost": 100,
+    "usesToUnlock": 1,
+    "parents": []
+  },
+  {
+    "id": "Ship Railing",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Window Panel"
+    ],
+    "teaches": [
+      "railingStraight"
+    ]
+  },
+  {
+    "id": "Shipbuilding",
+    "cost": 20,
+    "usesToUnlock": 1,
+    "parents": [
+      "RevivalChamberInterface"
+    ],
+    "teaches": [
+      "shipyard",
+      "craftingStation",
+      "sail01",
+      "coreMain",
+      "respawner",
+      "basicHelm",
+      "deck01",
+      "panel01",
+      "chest"
+    ]
+  },
+  {
+    "id": "Shipping Container",
+    "cost": 120,
+    "usesToUnlock": 1,
+    "parents": [
+      "Storage Container"
+    ],
+    "teaches": [
+      "containerLarge"
+    ]
+  },
+  {
+    "id": "ShotgunsSchematic5",
+    "cost": 1,
+    "usesToUnlock": 5,
+    "parents": [
+      "SwivelGunSchematic4"
+    ],
+    "designs": {
+      "part": "modularWing",
+      "rarity": "Rare"
+    }
+  },
+  {
+    "id": "Stairs",
+    "cost": 60,
+    "usesToUnlock": 1,
+    "parents": [
+      "Shipbuilding"
+    ],
+    "teaches": [
+      "stairs1"
+    ]
+  },
+  {
+    "id": "Storage Container",
+    "cost": 120,
+    "usesToUnlock": 1,
+    "parents": [
+      "Mounted Box"
+    ],
+    "teaches": [
+      "containerMedium"
+    ]
+  },
+  {
+    "id": "Stove",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Manta Burger",
+      "Breaded Mushrooms"
+    ],
+    "teaches": [
+      "stove01"
+    ]
+  },
+  {
+    "id": "Strapped Boots",
+    "cost": 240,
+    "usesToUnlock": 1,
+    "parents": [
+      "Herder's Poncho"
+    ]
+  },
+  {
+    "id": "SwivelGunRootSchematic",
+    "cost": 90,
+    "usesToUnlock": 3,
+    "parents": [
+      "Shipbuilding"
+    ],
+    "designs": {
+      "part": "modularSwivelGun",
+      "rarity": "Common"
+    }
+  },
+  {
+    "id": "SwivelGunSchematic2",
+    "cost": 1,
+    "usesToUnlock": 5,
+    "parents": [
+      "SwivelGunRootSchematic"
+    ],
+    "designs": {
+      "part": "modularSwivelGun",
+      "rarity": "Uncommon"
+    }
+  },
+  {
+    "id": "SwivelGunSchematic3",
+    "cost": 1,
+    "usesToUnlock": 5,
+    "parents": [
+      "SwivelGunSchematic2"
+    ],
+    "designs": {
+      "part": "modularSwivelGun",
+      "rarity": "Rare"
+    }
+  },
+  {
+    "id": "SwivelGunSchematic4",
+    "cost": 300,
+    "usesToUnlock": 5,
+    "parents": [
+      "SwivelGunSchematic3"
+    ],
+    "designs": {
+      "part": "modularSwivelGun",
+      "rarity": "Exotic"
+    }
+  },
+  {
+    "id": "Territory Control Tower",
+    "cost": 5000,
+    "usesToUnlock": 1,
+    "parents": [
+      "Shipbuilding"
+    ]
+  },
+  {
+    "id": "Thuntomite Steak",
+    "cost": 120,
+    "usesToUnlock": 1,
+    "parents": [
+      "Campfire"
+    ]
+  },
+  {
+    "id": "Trunk",
+    "cost": 60,
+    "usesToUnlock": 1,
+    "parents": [
+      "Shipbuilding"
+    ],
+    "teaches": [
+      "containerSmall"
+    ]
+  },
+  {
+    "id": "Window Panel",
+    "cost": 120,
+    "usesToUnlock": 1,
+    "parents": [
+      "Medium Panel"
+    ],
+    "teaches": [
+      "window01"
+    ]
+  },
+  {
+    "id": "WingsRootSchematic",
+    "cost": 60,
+    "usesToUnlock": 3,
+    "parents": [
+      "Shipbuilding"
+    ],
+    "designs": {
+      "part": "modularWing",
+      "rarity": "Common"
+    }
+  },
+  {
+    "id": "WingsSchematic2",
+    "cost": 120,
+    "usesToUnlock": 4,
+    "parents": [
+      "WingsRootSchematic"
+    ],
+    "designs": {
+      "part": "modularWing",
+      "rarity": "Uncommon"
+    }
+  },
+  {
+    "id": "WingsSchematic3",
+    "cost": 180,
+    "usesToUnlock": 5,
+    "parents": [
+      "WingsSchematic2"
+    ],
+    "designs": {
+      "part": "modularWing",
+      "rarity": "Rare"
+    }
+  },
+  {
+    "id": "WingsSchematic4",
+    "cost": 240,
+    "usesToUnlock": 6,
+    "parents": [
+      "WingsSchematic3"
+    ],
+    "designs": {
+      "part": "modularWing",
+      "rarity": "Exotic"
+    }
+  },
+  {
+    "id": "WingsSchematic5",
+    "cost": 500,
+    "usesToUnlock": 5,
+    "parents": [
+      "WingsSchematic4"
+    ],
+    "designs": {
+      "part": "modularWing",
+      "rarity": "Legendary"
+    }
+  },
+  {
+    "id": "Wooden Stool",
+    "cost": 120,
+    "usesToUnlock": 1,
+    "parents": [
+      "Trunk"
+    ],
+    "teaches": [
+      "stoolWood01"
+    ]
+  }
+]

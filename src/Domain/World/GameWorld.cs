@@ -1,5 +1,6 @@
 using WorldsAdrift.Domain.Characters;
 using WorldsAdrift.Domain.Items;
+using WorldsAdrift.Domain.Ships;
 
 namespace WorldsAdrift.Domain.World;
 
@@ -20,8 +21,9 @@ public sealed class GameWorld
 
     public IReadOnlyCollection<WorldEntity> Entities => _entities.Values;
 
-    public PlayerEntity CreatePlayer(EntityId id, Character character, Inventory inventory) =>
-        new(id, character, _spawnPoint, inventory);
+    public PlayerEntity CreatePlayer(
+        EntityId id, Character character, Inventory inventory, Knowledge knowledge, HullDesigns hullDesigns) =>
+        new(id, character, _spawnPoint, inventory, knowledge, hullDesigns);
 
     public TEntity Add<TEntity>(Func<EntityId, TEntity> create) where TEntity : WorldEntity
     {
@@ -29,6 +31,8 @@ public sealed class GameWorld
         _entities.Add(entity.Id, entity);
         return entity;
     }
+
+    public WorldEntity? Find(EntityId id) => _entities.GetValueOrDefault(id);
 
     public bool Contains(WorldEntity entity) => _entities.ContainsKey(entity.Id);
 

@@ -11,7 +11,7 @@ public sealed class ReportMissingComponents(WorldSessions sessions, IComponentSt
 {
     public void Handle(ComponentsWanted @event)
     {
-        if (!sessions.TryGet(@event.Client, out WorldSession? session) || session.FindEntity(@event.Entity) is not { } entity)
+        if (sessions.Find(@event.Client)?.FindEntity(@event.Entity) is not { } entity)
         {
             return;
         }

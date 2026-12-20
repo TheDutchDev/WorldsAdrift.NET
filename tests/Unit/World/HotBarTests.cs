@@ -59,7 +59,7 @@ public sealed class HotBarTests
     public void An_item_that_is_thrown_away_leaves_the_hand()
     {
         TakeTorch();
-        _world.InventoryProtocol.Request = inventory => inventory.Remove(TorchId);
+        _world.InventoryProtocol.Request = inventories => inventories.Own.Remove(TorchId);
 
         _world.Update(Client, Player, PlayerComponents.InventoryRequest);
 
@@ -70,7 +70,7 @@ public sealed class HotBarTests
     public void An_item_put_in_the_selected_slot_appears_at_once()
     {
         Select(TorchSlot + 1);
-        _world.InventoryProtocol.Request = inventory => inventory.AssignToHotBar(TorchId, TorchSlot + 1);
+        _world.InventoryProtocol.Request = inventories => inventories.Own.AssignToHotBar(TorchId, TorchSlot + 1);
 
         _world.Update(Client, Player, PlayerComponents.InventoryRequest);
 

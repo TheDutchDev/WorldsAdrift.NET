@@ -1,3 +1,4 @@
+using WorldsAdrift.Domain.World.Physics;
 using System.Numerics;
 using WorldsAdrift.Domain.Items;
 using WorldsAdrift.Domain.World.Islands;
@@ -7,7 +8,7 @@ namespace WorldsAdrift.Domain.World.Resources;
 /// <summary>
 /// A canister of fuel, which the game's files call an egg. The first hit knocks it out of its cradle.
 /// </summary>
-public sealed class FuelPodEntity(EntityId id, FuelCradleEntity cradle, Material fuel)
+public sealed class FuelPodEntity(EntityId id, FuelCradleEntity cradle, Material fuel, BodyModel body)
     : ResourceEntity(id, new Prefab("Egg"), PositionIn(cradle), cradle.Rotation, fuel), ISalvageable, ILodged, IRegrowing
 {
     private const float HeightInCradle = 0.71f;
@@ -22,7 +23,7 @@ public sealed class FuelPodEntity(EntityId id, FuelCradleEntity cradle, Material
 
     public bool IsLodged { get; private set; } = true;
 
-    public override bool IsMovedByPhysics => true;
+    public BodyModel Body { get; } = body;
 
     public ItemStack? Yield => _yields.TryPeek(out int amount) ? Material.Amount(amount) : null;
 

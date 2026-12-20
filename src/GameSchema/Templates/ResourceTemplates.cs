@@ -13,7 +13,6 @@ namespace WorldsAdrift.GameSchema.Templates;
 internal sealed class ResourceTemplates : IComponentTemplates
 {
     private const float ReachInMetres = 3;
-    private const int ScrapShapes = 8;
 
     public void AddTo(ComponentTemplateCatalog catalog)
     {
@@ -60,13 +59,13 @@ internal sealed class ResourceTemplates : IComponentTemplates
 
     private static void AddMetalDeposits(ComponentTemplateCatalog catalog)
     {
-        catalog.Add((MetalDepositEntity deposit) => new MetalDepositState.Data(deposit.Variant, coreId: deposit.Id.ToGame()));
+        catalog.Add((MetalDepositEntity deposit) => new MetalDepositState.Data(deposit.Shape.Variant, coreId: deposit.Id.ToGame()));
         catalog.Add((MetalDepositEntity deposit) => new MetalRockCoreState.Data(
             depositId: deposit.Id.ToGame(), attachedEntities: [], islandId: NoEntity.Id, isDestroyed: false));
         catalog.Add((MetalDepositEntity deposit) => new MetalRockCrustState.Data(
             coreId: deposit.Id.ToGame(), depositId: deposit.Id.ToGame(), shotPoints: [], exploded: false));
         catalog.Add((MetalScrapEntity scrap) => new MetalRockScrapState.Data(
-            scrap.Support.Id.ToGame(), scrap.Slot, scrapTypeIndex: (int)(scrap.Id.Value % ScrapShapes)));
+            scrap.Support.Id.ToGame(), scrap.Slot, scrapTypeIndex: scrap.Look));
         catalog.Add((AtlasShardEntity shard) => new MetalDepositAtlasShardState.Data(shard.Support.Id.ToGame(), shard.Slot));
     }
 

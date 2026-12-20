@@ -1,28 +1,2027 @@
 [
-  {"id": "craftingStation", "title": "Assembly Station", "group": "crafting", "secondsToCraft": 10, "produces": "craftingStation", "amountProduced": 1, "requirements": [{"component": "Casing", "material": "Metal", "amount": 50, "icon": "metals/Metal_Iron"}, {"component": "Mechanical Internals", "material": "Metal", "amount": 20, "icon": "metals/Metal_Iron"}, {"component": "Assembly Device", "material": "Metal", "amount": 30, "icon": "metals/Metal_Iron"}]},
-  {"id": "atlasLifter", "title": "Atlas Lifter", "group": "utility", "secondsToCraft": 10, "produces": "atlasLifter", "amountProduced": 1, "requirements": [{"component": "Housing", "material": "Metal", "amount": 30, "icon": "metals/Metal_Iron"}, {"component": "Generator", "material": "Metal", "amount": 20, "icon": "metals/Metal_Iron"}, {"component": "Atlas Shards", "material": "Atlas", "amount": 2, "icon": "atlas/1x2_atlas_shard"}]},
-  {"id": "makeshiftBandages", "title": "Makeshift Bandages", "group": "firstAid", "secondsToCraft": 5, "produces": "makeshiftBandages", "amountProduced": 5, "requirements": [{"component": "Cloth", "material": "Cloth", "amount": 10, "icon": "materials/3x1_clothMakeshift"}]},
-  {"id": "nervureBandages", "title": "Nervure Bandages", "group": "firstAid", "secondsToCraft": 5, "produces": "nervureBandages", "amountProduced": 10, "requirements": [{"component": "Cloth", "material": "Cloth", "amount": 20, "icon": "materials/3x1_clothMakeshift"}, {"component": "Conductive Vessels", "material": "Conductive Vessels", "amount": 10, "icon": "materials/2x1_Biome1_conductiveVessels"}]},
-  {"id": "bioelectricalGenerator", "title": "Bioelectrical Generator", "group": "utility", "secondsToCraft": 10, "produces": "bioelectricalGenerator", "amountProduced": 1, "requirements": [{"component": "Neural Cluster", "material": "Neural Cluster", "amount": 2, "icon": "materials/1x1_Biome1_neuralCluster"}, {"component": "Conductive Vessels", "material": "Conductive Vessels", "amount": 4, "icon": "materials/2x1_Biome1_conductiveVessels"}, {"component": "Generator", "material": "Metal", "amount": 25, "icon": "metals/Metal_Iron"}]},
-  {"id": "campfire", "title": "Camp Fire", "group": "cooking", "secondsToCraft": 3, "produces": "campfire", "amountProduced": 1, "requirements": [{"component": "Wood", "material": "Wood", "amount": 30, "icon": "woods/Wood_Oak"}, {"component": "Fuel", "material": "Fuel", "amount": 30, "icon": "misc craft materials/2x2_Fuel_container"}]},
-  {"id": "cannonShell", "title": "Cannon Shell", "group": "weapons", "secondsToCraft": 3, "produces": "cannonShell", "amountProduced": 1, "requirements": [{"component": "Shell", "material": "Metal", "amount": 20, "icon": "metals/Metal_Iron"}]},
-  {"id": "clothMakeshift", "title": "Makeshift Cloth", "group": "crafting", "secondsToCraft": 5, "produces": "clothMakeshift", "amountProduced": 5, "requirements": [{"component": "Plant Fibers", "material": "plantFiber", "amount": 15, "icon": "materials/1x2_plantFiber"}]},
-  {"id": "clothDyed", "title": "Dyed Cloth", "group": "crafting", "secondsToCraft": 5, "produces": "clothDyed", "amountProduced": 5, "requirements": [{"component": "Pigment", "material": "Pigment", "amount": 10, "icon": "materials/1x1_pigment"}, {"component": "Cloth", "material": "Cloth", "amount": 5, "icon": "materials/3x1_clothMakeshift"}]},
-  {"id": "inertia_pack", "title": "Epheremus Drifter", "group": "utility", "secondsToCraft": 15, "produces": "inertia_pack", "amountProduced": 1, "requirements": [{"component": "Casing", "material": "Metal", "amount": 60, "icon": "metals/Metal_Iron"}, {"component": "Mechanical Internals", "material": "Metal", "amount": 40, "icon": "metals/Metal_Iron"}, {"component": "Atlas Shards", "material": "Atlas", "amount": 5, "icon": "atlas/1x2_atlas_shard"}, {"component": "Bioelectrical", "material": "Neural Cluster", "amount": 1, "icon": "materials/1x1_Biome1_neuralCluster"}]},
-  {"id": "glider", "title": "Glider", "group": "utility", "secondsToCraft": 5, "produces": "glider", "amountProduced": 1, "requirements": [{"component": "Frame", "material": "Metal", "amount": 100, "icon": "metals/Metal_Iron"}, {"component": "Wings", "material": "Cloth", "amount": 20, "icon": "materials/3x1_clothMakeshift"}, {"component": "Pack", "material": "Leather", "amount": 15, "icon": "materials/2x2_leatherSalvage"}]},
-  {"id": "guitar", "title": "Guitar", "group": "utility", "secondsToCraft": 20, "produces": "guitar", "amountProduced": 1, "requirements": [{"component": "Body", "material": "ash", "amount": 150, "icon": "woods/Wood_Ash"}, {"component": "Fingerboard", "material": "oak", "amount": 25, "icon": "woods/Wood_Oak"}, {"component": "Tuners", "material": "Chitin", "amount": 6, "icon": "materials/2x3_Chitin"}, {"component": "Strings", "material": "Conductive Vessels", "amount": 6, "icon": "materials/2x1_Biome1_conductiveVessels"}]},
-  {"id": "tool_head_torch", "title": "Head Torch", "group": "utility", "secondsToCraft": 3, "produces": "tool_head_torch", "amountProduced": 1, "requirements": [{"component": "Torch", "material": "Metal", "amount": 60, "icon": "metals/Metal_Iron"}, {"component": "Incandescent", "material": "Fuel", "amount": 80, "icon": "misc craft materials/2x2_Fuel_container"}]},
-  {"id": "tool_hip_lamp", "title": "Hip Lamp", "group": "utility", "secondsToCraft": 5, "produces": "tool_hip_lamp", "amountProduced": 1, "requirements": [{"component": "Lantern", "material": "Metal", "amount": 40, "icon": "metals/Metal_Iron"}, {"component": "Incandescent", "material": "Fuel", "amount": 40, "icon": "misc craft materials/2x2_Fuel_container"}]},
-  {"id": "stasis_pack", "title": "Immobilator", "group": "utility", "secondsToCraft": 15, "produces": "stasis_pack", "amountProduced": 1, "requirements": [{"component": "Casing", "material": "Metal", "amount": 40, "icon": "metals/Metal_Iron"}, {"component": "Gold Filament", "material": "gold", "amount": 25, "icon": "metals/Metal_Gold"}, {"component": "Atlas Shard", "material": "Atlas", "amount": 4, "icon": "atlas/1x2_atlas_shard"}, {"component": "Bioelectrical", "material": "Neural Cluster", "amount": 2, "icon": "materials/1x1_Biome1_neuralCluster"}]},
-  {"id": "makeshiftStorage", "title": "Makeshift Storage", "group": "storage", "secondsToCraft": 7, "produces": "makeshiftStorage", "amountProduced": 1, "requirements": [{"component": "Container", "material": "Wood", "amount": 80, "icon": "woods/Wood_Oak"}, {"component": "Clamps", "material": "Metal", "amount": 20, "icon": "metals/Metal_Iron"}]},
-  {"id": "shipPaint", "title": "Paint Can", "group": "shipDecoration", "secondsToCraft": 8, "produces": "shipPaint", "amountProduced": 1, "requirements": [{"component": "Pigment", "material": "Pigment", "amount": 8, "icon": "materials/1x1_pigment"}, {"component": "Lead", "material": "lead", "amount": 20, "icon": "metals/Metal_Lead"}, {"component": "Fuel", "material": "Fuel", "amount": 10, "icon": "misc craft materials/2x2_Fuel_container"}, {"component": "Container", "material": "Metal", "amount": 15, "icon": "metals/Metal_Iron"}]},
-  {"id": "shipPaintLarge", "title": "Paint Drum", "group": "shipDecoration", "secondsToCraft": 45, "produces": "shipPaintLarge", "amountProduced": 1, "requirements": [{"component": "Pigment", "material": "Pigment", "amount": 30, "icon": "materials/1x1_pigment"}, {"component": "Lead", "material": "lead", "amount": 250, "icon": "metals/Metal_Lead"}, {"component": "Fuel", "material": "Fuel", "amount": 100, "icon": "misc craft materials/2x2_Fuel_container"}, {"component": "Container", "material": "Metal", "amount": 90, "icon": "metals/Metal_Iron"}]},
-  {"id": "pistolBullets", "title": "Pistol Bullets", "group": "weapons", "secondsToCraft": 3, "produces": "pistolBullets", "amountProduced": 1, "requirements": [{"component": "Bullet", "material": "Metal", "amount": 10, "icon": "metals/Metal_Iron"}]},
-  {"id": "atlas_boots", "title": "Rhegus Greaves", "group": "utility", "secondsToCraft": 20, "produces": "atlas_boots", "amountProduced": 1, "requirements": [{"component": "Casing", "material": "Metal", "amount": 40, "icon": "metals/Metal_Iron"}, {"component": "Bioelectrical", "material": "Neural Cluster", "amount": 2, "icon": "materials/1x1_Biome1_neuralCluster"}, {"component": "Leather Insoles", "material": "Leather", "amount": 15, "icon": "materials/2x2_leatherSalvage"}, {"component": "Atlas Shard", "material": "Atlas", "amount": 6, "icon": "atlas/1x2_atlas_shard"}]},
-  {"id": "scannerTool", "title": "Scanner Tool", "group": "utility", "secondsToCraft": 10, "produces": "scannerTool", "amountProduced": 1, "requirements": [{"component": "Casing", "material": "Metal", "amount": 100, "icon": "metals/Metal_Iron"}, {"component": "Internals", "material": "Metal", "amount": 100, "icon": "metals/Metal_Iron"}]},
-  {"id": "shipyard", "title": "Shipyard", "group": "crafting", "secondsToCraft": 10, "produces": "shipyard", "amountProduced": 1, "requirements": [{"component": "Casing", "material": "Metal", "amount": 100, "icon": "metals/Metal_Iron"}, {"component": "Docking Mechanism", "material": "Metal", "amount": 30, "icon": "metals/Metal_Iron"}, {"component": "Skyship Generator", "material": "Metal", "amount": 30, "icon": "metals/Metal_Iron"}]},
-  {"id": "torch", "title": "Torch", "group": "utility", "secondsToCraft": 3, "produces": "torch", "amountProduced": 1, "requirements": [{"component": "Handle", "material": "Wood", "amount": 20, "icon": "woods/Wood_Oak"}, {"component": "Incandescent", "material": "Fuel", "amount": 10, "icon": "misc craft materials/2x2_Fuel_container"}]},
-  {"id": "pistol", "title": "Pistol", "group": "weapons", "secondsToCraft": 15, "produces": "pistol", "amountProduced": 1, "requirements": [{"component": "Casing", "material": "Metal", "amount": 40, "icon": "metals/Metal_Iron"}, {"component": "Firing Mechanism", "material": "Metal", "amount": 30, "icon": "metals/Metal_Iron"}, {"component": "Barrel", "material": "Metal", "amount": 40, "icon": "metals/Metal_Iron"}, {"component": "Ammo Loader", "material": "Metal", "amount": 30, "icon": "metals/Metal_Iron"}]},
-  {"id": "pistolPioneer", "title": "Drissian Pistol", "group": "weapons", "secondsToCraft": 5, "produces": "pistolPioneer", "amountProduced": 1, "requirements": [{"component": "Casing", "material": "Metal", "amount": 40, "icon": "metals/Metal_Iron"}, {"component": "Firing Mechanism", "material": "Metal", "amount": 30, "icon": "metals/Metal_Iron"}, {"component": "Barrel", "material": "Metal", "amount": 40, "icon": "metals/Metal_Iron"}, {"component": "Ammo Loader", "material": "Metal", "amount": 30, "icon": "metals/Metal_Iron"}]},
-  {"id": "bomb", "title": "Timed Explosive", "group": "weapons", "secondsToCraft": 3, "produces": "bomb", "amountProduced": 1, "requirements": [{"component": "Container", "material": "Metal", "amount": 75, "icon": "metals/Metal_Iron"}, {"component": "Explosive", "material": "Fuel", "amount": 75, "icon": "misc craft materials/2x2_Fuel_container"}]}
+  {
+    "id": "craftingStation",
+    "title": "Assembly Station",
+    "group": "crafting",
+    "secondsToCraft": 10,
+    "produces": "craftingStation",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 50,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Mechanical Internals",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Assembly Device",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "atlasLifter",
+    "title": "Atlas Lifter",
+    "group": "utility",
+    "secondsToCraft": 10,
+    "produces": "atlasLifter",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Housing",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Generator",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Atlas Shards",
+        "material": "Atlas",
+        "amount": 2,
+        "icon": "atlas/1x2_atlas_shard"
+      }
+    ]
+  },
+  {
+    "id": "makeshiftBandages",
+    "title": "Makeshift Bandages",
+    "group": "firstAid",
+    "secondsToCraft": 5,
+    "produces": "makeshiftBandages",
+    "amountProduced": 5,
+    "requirements": [
+      {
+        "component": "Cloth",
+        "material": "Cloth",
+        "amount": 10,
+        "icon": "materials/3x1_clothMakeshift"
+      }
+    ]
+  },
+  {
+    "id": "nervureBandages",
+    "title": "Nervure Bandages",
+    "group": "firstAid",
+    "secondsToCraft": 5,
+    "produces": "nervureBandages",
+    "amountProduced": 10,
+    "requirements": [
+      {
+        "component": "Cloth",
+        "material": "Cloth",
+        "amount": 20,
+        "icon": "materials/3x1_clothMakeshift"
+      },
+      {
+        "component": "Conductive Vessels",
+        "material": "Conductive Vessels",
+        "amount": 10,
+        "icon": "materials/2x1_Biome1_conductiveVessels"
+      }
+    ]
+  },
+  {
+    "id": "bioelectricalGenerator",
+    "title": "Bioelectrical Generator",
+    "group": "utility",
+    "secondsToCraft": 10,
+    "produces": "bioelectricalGenerator",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Neural Cluster",
+        "material": "Neural Cluster",
+        "amount": 2,
+        "icon": "materials/1x1_Biome1_neuralCluster"
+      },
+      {
+        "component": "Conductive Vessels",
+        "material": "Conductive Vessels",
+        "amount": 4,
+        "icon": "materials/2x1_Biome1_conductiveVessels"
+      },
+      {
+        "component": "Generator",
+        "material": "Metal",
+        "amount": 25,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "isCommon": true
+  },
+  {
+    "id": "campfire",
+    "title": "Camp Fire",
+    "group": "cooking",
+    "secondsToCraft": 3,
+    "produces": "campfire",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Wood",
+        "material": "Wood",
+        "amount": 30,
+        "icon": "woods/Wood_Oak"
+      },
+      {
+        "component": "Fuel",
+        "material": "Fuel",
+        "amount": 30,
+        "icon": "misc craft materials/2x2_Fuel_container"
+      }
+    ]
+  },
+  {
+    "id": "cannonball",
+    "title": "Cannon Shell",
+    "group": "weapons",
+    "secondsToCraft": 3,
+    "produces": "cannonShell",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Shell",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "clothMakeshift",
+    "title": "Makeshift Cloth",
+    "group": "crafting",
+    "secondsToCraft": 5,
+    "produces": "clothMakeshift",
+    "amountProduced": 5,
+    "requirements": [
+      {
+        "component": "Plant Fibers",
+        "material": "plantFiber",
+        "amount": 15,
+        "icon": "materials/1x2_plantFiber"
+      }
+    ],
+    "isCommon": true
+  },
+  {
+    "id": "clothDyed",
+    "title": "Dyed Cloth",
+    "group": "crafting",
+    "secondsToCraft": 5,
+    "produces": "clothDyed",
+    "amountProduced": 5,
+    "requirements": [
+      {
+        "component": "Pigment",
+        "material": "Pigment",
+        "amount": 10,
+        "icon": "materials/1x1_pigment"
+      },
+      {
+        "component": "Cloth",
+        "material": "Cloth",
+        "amount": 5,
+        "icon": "materials/3x1_clothMakeshift"
+      }
+    ]
+  },
+  {
+    "id": "inertia_pack",
+    "title": "Epheremus Drifter",
+    "group": "utility",
+    "secondsToCraft": 15,
+    "produces": "inertia_pack",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Mechanical Internals",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Atlas Shards",
+        "material": "Atlas",
+        "amount": 5,
+        "icon": "atlas/1x2_atlas_shard"
+      },
+      {
+        "component": "Bioelectrical",
+        "material": "Neural Cluster",
+        "amount": 1,
+        "icon": "materials/1x1_Biome1_neuralCluster"
+      }
+    ],
+    "isCommon": true
+  },
+  {
+    "id": "glider",
+    "title": "Glider",
+    "group": "utility",
+    "secondsToCraft": 5,
+    "produces": "glider",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Frame",
+        "material": "Metal",
+        "amount": 100,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Wings",
+        "material": "Cloth",
+        "amount": 20,
+        "icon": "materials/3x1_clothMakeshift"
+      },
+      {
+        "component": "Pack",
+        "material": "Leather",
+        "amount": 15,
+        "icon": "materials/2x2_leatherSalvage"
+      }
+    ]
+  },
+  {
+    "id": "guitar",
+    "title": "Guitar",
+    "group": "utility",
+    "secondsToCraft": 20,
+    "produces": "guitar",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Body",
+        "material": "ash",
+        "amount": 150,
+        "icon": "woods/Wood_Ash"
+      },
+      {
+        "component": "Fingerboard",
+        "material": "oak",
+        "amount": 25,
+        "icon": "woods/Wood_Oak"
+      },
+      {
+        "component": "Tuners",
+        "material": "Chitin",
+        "amount": 6,
+        "icon": "materials/2x3_Chitin"
+      },
+      {
+        "component": "Strings",
+        "material": "Conductive Vessels",
+        "amount": 6,
+        "icon": "materials/2x1_Biome1_conductiveVessels"
+      }
+    ],
+    "isCommon": true
+  },
+  {
+    "id": "tool_head_torch",
+    "title": "Head Torch",
+    "group": "utility",
+    "secondsToCraft": 3,
+    "produces": "tool_head_torch",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Torch",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Incandescent",
+        "material": "Fuel",
+        "amount": 80,
+        "icon": "misc craft materials/2x2_Fuel_container"
+      }
+    ]
+  },
+  {
+    "id": "tool_hip_lamp",
+    "title": "Hip Lamp",
+    "group": "utility",
+    "secondsToCraft": 5,
+    "produces": "tool_hip_lamp",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Lantern",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Incandescent",
+        "material": "Fuel",
+        "amount": 40,
+        "icon": "misc craft materials/2x2_Fuel_container"
+      }
+    ]
+  },
+  {
+    "id": "stasis_pack",
+    "title": "Immobilator",
+    "group": "utility",
+    "secondsToCraft": 15,
+    "produces": "stasis_pack",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Gold Filament",
+        "material": "gold",
+        "amount": 25,
+        "icon": "metals/Metal_Gold"
+      },
+      {
+        "component": "Atlas Shard",
+        "material": "Atlas",
+        "amount": 4,
+        "icon": "atlas/1x2_atlas_shard"
+      },
+      {
+        "component": "Bioelectrical",
+        "material": "Neural Cluster",
+        "amount": 2,
+        "icon": "materials/1x1_Biome1_neuralCluster"
+      }
+    ],
+    "isCommon": true
+  },
+  {
+    "id": "makeshiftStorage",
+    "title": "Makeshift Storage",
+    "group": "storage",
+    "secondsToCraft": 7,
+    "produces": "makeshiftStorage",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Container",
+        "material": "Wood",
+        "amount": 80,
+        "icon": "woods/Wood_Oak"
+      },
+      {
+        "component": "Clamps",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "isCommon": true
+  },
+  {
+    "id": "shipPaint",
+    "title": "Paint Can",
+    "group": "shipDecoration",
+    "secondsToCraft": 8,
+    "produces": "shipPaint",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Pigment",
+        "material": "Pigment",
+        "amount": 8,
+        "icon": "materials/1x1_pigment"
+      },
+      {
+        "component": "Lead",
+        "material": "lead",
+        "amount": 20,
+        "icon": "metals/Metal_Lead"
+      },
+      {
+        "component": "Fuel",
+        "material": "Fuel",
+        "amount": 10,
+        "icon": "misc craft materials/2x2_Fuel_container"
+      },
+      {
+        "component": "Container",
+        "material": "Metal",
+        "amount": 15,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "shipPaintLarge",
+    "title": "Paint Drum",
+    "group": "shipDecoration",
+    "secondsToCraft": 45,
+    "produces": "shipPaintLarge",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Pigment",
+        "material": "Pigment",
+        "amount": 30,
+        "icon": "materials/1x1_pigment"
+      },
+      {
+        "component": "Lead",
+        "material": "lead",
+        "amount": 250,
+        "icon": "metals/Metal_Lead"
+      },
+      {
+        "component": "Fuel",
+        "material": "Fuel",
+        "amount": 100,
+        "icon": "misc craft materials/2x2_Fuel_container"
+      },
+      {
+        "component": "Container",
+        "material": "Metal",
+        "amount": 90,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "pistolBullets",
+    "title": "Pistol Bullets",
+    "group": "weapons",
+    "secondsToCraft": 3,
+    "produces": "pistolBullets",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Bullet",
+        "material": "Metal",
+        "amount": 10,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "isCommon": true
+  },
+  {
+    "id": "atlas_boots",
+    "title": "Rhegus Greaves",
+    "group": "utility",
+    "secondsToCraft": 20,
+    "produces": "atlas_boots",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Bioelectrical",
+        "material": "Neural Cluster",
+        "amount": 2,
+        "icon": "materials/1x1_Biome1_neuralCluster"
+      },
+      {
+        "component": "Leather Insoles",
+        "material": "Leather",
+        "amount": 15,
+        "icon": "materials/2x2_leatherSalvage"
+      },
+      {
+        "component": "Atlas Shard",
+        "material": "Atlas",
+        "amount": 6,
+        "icon": "atlas/1x2_atlas_shard"
+      }
+    ],
+    "isCommon": true
+  },
+  {
+    "id": "scannerTool",
+    "title": "Scanner Tool",
+    "group": "utility",
+    "secondsToCraft": 10,
+    "produces": "scannerTool",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 100,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Internals",
+        "material": "Metal",
+        "amount": 100,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "isCommon": true
+  },
+  {
+    "id": "shipyard",
+    "title": "Shipyard",
+    "group": "crafting",
+    "secondsToCraft": 10,
+    "produces": "shipyard",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 100,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Docking Mechanism",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Skyship Generator",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "torch",
+    "title": "Torch",
+    "group": "utility",
+    "secondsToCraft": 3,
+    "produces": "torch",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Handle",
+        "material": "Wood",
+        "amount": 20,
+        "icon": "woods/Wood_Oak"
+      },
+      {
+        "component": "Incandescent",
+        "material": "Fuel",
+        "amount": 10,
+        "icon": "misc craft materials/2x2_Fuel_container"
+      }
+    ],
+    "isCommon": true
+  },
+  {
+    "id": "pistol",
+    "title": "Pistol",
+    "group": "weapons",
+    "secondsToCraft": 15,
+    "produces": "pistol",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Firing Mechanism",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Barrel",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Ammo Loader",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "isCommon": true
+  },
+  {
+    "id": "pistolPioneer",
+    "title": "Drissian Pistol",
+    "group": "weapons",
+    "secondsToCraft": 5,
+    "produces": "pistolPioneer",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Firing Mechanism",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Barrel",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Ammo Loader",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "isCommon": true
+  },
+  {
+    "id": "bomb",
+    "title": "Timed Explosive",
+    "group": "weapons",
+    "secondsToCraft": 3,
+    "produces": "bomb",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Container",
+        "material": "Metal",
+        "amount": 75,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Explosive",
+        "material": "Fuel",
+        "amount": 75,
+        "icon": "misc craft materials/2x2_Fuel_container"
+      }
+    ],
+    "isCommon": true
+  },
+  {
+    "id": "basicHelm",
+    "title": "Helm",
+    "group": "shipsHelm",
+    "place": "AssemblyStation",
+    "secondsToCraft": 10,
+    "buildsPart": "basicHelm",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Wood/Metal",
+        "amount": 80,
+        "icon": "item_wood_or_metal_large"
+      },
+      {
+        "component": "Flight Stick",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Mechanical Internals",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "helmFounder01",
+    "title": "Helm of the Claw",
+    "group": "shipsHelm",
+    "place": "AssemblyStation",
+    "secondsToCraft": 10,
+    "buildsPart": "helmFounder01",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 80,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Flight Stick",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Mechanical Internals",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "altimeter",
+    "title": "Altimeter",
+    "group": "flightInstruments",
+    "place": "AssemblyStation",
+    "secondsToCraft": 10,
+    "buildsPart": "altimeter",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Needles & Dials",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "fuelGauge",
+    "title": "Fuel Gauge",
+    "group": "flightInstruments",
+    "place": "AssemblyStation",
+    "secondsToCraft": 10,
+    "buildsPart": "fuelGauge",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Needles & Dials",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "headingIndicator",
+    "title": "Compass",
+    "group": "flightInstruments",
+    "place": "AssemblyStation",
+    "secondsToCraft": 10,
+    "buildsPart": "headingIndicator",
+    "requirements": [
+      {
+        "component": "Housing",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Gyro",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "artificialHorizon",
+    "title": "Artificial Horizon",
+    "group": "flightInstruments",
+    "place": "AssemblyStation",
+    "secondsToCraft": 10,
+    "buildsPart": "artificialHorizon",
+    "requirements": [
+      {
+        "component": "Housing",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Ball",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "airspeedIndicator",
+    "title": "Airspeed Indicator",
+    "group": "flightInstruments",
+    "place": "AssemblyStation",
+    "secondsToCraft": 10,
+    "buildsPart": "airspeedIndicator",
+    "requirements": [
+      {
+        "component": "Housing",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Needle",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "sail01",
+    "title": "Basic Sail",
+    "group": "sails",
+    "place": "AssemblyStation",
+    "secondsToCraft": 20,
+    "buildsPart": "sail01",
+    "requirements": [
+      {
+        "component": "Mast",
+        "material": "Wood",
+        "amount": 100,
+        "icon": "woods/Wood_Oak"
+      }
+    ]
+  },
+  {
+    "id": "sailFounder01",
+    "title": "Kusiman's Sail",
+    "group": "sails",
+    "place": "AssemblyStation",
+    "secondsToCraft": 10,
+    "buildsPart": "sailFounder01",
+    "requirements": [
+      {
+        "component": "Mast",
+        "material": "Wood",
+        "amount": 100,
+        "icon": "woods/Wood_Oak"
+      }
+    ]
+  },
+  {
+    "id": "panel01",
+    "title": "Small Panel",
+    "group": "structural",
+    "place": "AssemblyStation",
+    "secondsToCraft": 2,
+    "buildsPart": "panel01",
+    "requirements": [
+      {
+        "component": "Panel",
+        "material": "Wood/Metal",
+        "amount": 40,
+        "icon": "item_wood_or_metal_large"
+      }
+    ]
+  },
+  {
+    "id": "panel02",
+    "title": "Medium Panel",
+    "group": "structural",
+    "place": "AssemblyStation",
+    "secondsToCraft": 2,
+    "buildsPart": "panel02",
+    "requirements": [
+      {
+        "component": "Panel",
+        "material": "Wood/Metal",
+        "amount": 60,
+        "icon": "item_wood_or_metal_large"
+      }
+    ]
+  },
+  {
+    "id": "panel03",
+    "title": "Large Panel",
+    "group": "structural",
+    "place": "AssemblyStation",
+    "secondsToCraft": 3,
+    "buildsPart": "panel03",
+    "requirements": [
+      {
+        "component": "Panel",
+        "material": "Wood/Metal",
+        "amount": 80,
+        "icon": "item_wood_or_metal_large"
+      }
+    ]
+  },
+  {
+    "id": "window01",
+    "title": "Window",
+    "group": "structural",
+    "place": "AssemblyStation",
+    "secondsToCraft": 3,
+    "buildsPart": "window01",
+    "requirements": [
+      {
+        "component": "Window",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "powerGenerator01",
+    "title": "Power Generator",
+    "group": "engineParts",
+    "place": "AssemblyStation",
+    "secondsToCraft": 15,
+    "buildsPart": "powerGenerator01",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Wood/Metal",
+        "amount": 100,
+        "icon": "item_wood_or_metal_large"
+      },
+      {
+        "component": "Piping",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "respawner",
+    "title": "Personal Reviver",
+    "group": "utility",
+    "place": "AssemblyStation",
+    "secondsToCraft": 10,
+    "buildsPart": "respawner",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Respawn Tech",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "chest",
+    "title": "Barrel",
+    "group": "storage",
+    "place": "AssemblyStation",
+    "secondsToCraft": 3,
+    "buildsPart": "chest",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Wood/Metal",
+        "amount": 60,
+        "icon": "item_wood_or_metal_large"
+      },
+      {
+        "component": "Hoops",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "containerSmall",
+    "title": "Trunk",
+    "group": "storage",
+    "place": "AssemblyStation",
+    "secondsToCraft": 3,
+    "buildsPart": "containerSmall",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Wood/Metal",
+        "amount": 80,
+        "icon": "item_wood_or_metal_large"
+      },
+      {
+        "component": "Hinges",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "containerMount",
+    "title": "Mounted Box",
+    "group": "storage",
+    "place": "AssemblyStation",
+    "secondsToCraft": 3,
+    "buildsPart": "containerMount",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Wood/Metal",
+        "amount": 40,
+        "icon": "item_wood_or_metal_large"
+      },
+      {
+        "component": "Nails",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "cupboard",
+    "title": "Cupboard",
+    "group": "storage",
+    "place": "AssemblyStation",
+    "secondsToCraft": 3,
+    "buildsPart": "cupboard",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Wood/Metal",
+        "amount": 100,
+        "icon": "item_wood_or_metal_large"
+      },
+      {
+        "component": "Nails",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "containerMedium",
+    "title": "Storage Container",
+    "group": "storage",
+    "place": "AssemblyStation",
+    "secondsToCraft": 3,
+    "buildsPart": "containerMedium",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Wood/Metal",
+        "amount": 120,
+        "icon": "item_wood_or_metal_large"
+      },
+      {
+        "component": "Hinges",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "containerLarge",
+    "title": "Shipping Container",
+    "group": "storage",
+    "place": "AssemblyStation",
+    "secondsToCraft": 3,
+    "buildsPart": "containerLarge",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Wood/Metal",
+        "amount": 250,
+        "icon": "item_wood_or_metal_large"
+      },
+      {
+        "component": "Hinges",
+        "material": "Metal",
+        "amount": 50,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "horn01",
+    "title": "Horn",
+    "group": "communications",
+    "place": "AssemblyStation",
+    "secondsToCraft": 10,
+    "buildsPart": "horn01",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Horn",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "pirateFlag",
+    "title": "Pirate Flag",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "pirateFlag",
+    "requirements": [
+      {
+        "component": "Flagpole",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Clamp",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "bossaFlag",
+    "title": "Bossa Flag",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "bossaFlag",
+    "requirements": [
+      {
+        "component": "Flagpole",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Clamp",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "improbableFlag",
+    "title": "Improbable Flag",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "improbableFlag",
+    "requirements": [
+      {
+        "component": "Flagpole",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Clamp",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "flagFounder01",
+    "title": "Flag of the New Empress",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "flagFounder01",
+    "requirements": [
+      {
+        "component": "Flagpole",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Clamp",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "flagFounder02",
+    "title": "Flag of the 151st Contub of Essedari",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "flagFounder02",
+    "requirements": [
+      {
+        "component": "Flagpole",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Clamp",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "figureheadSaborian01",
+    "title": "Figurehead of the Godhand",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "figureheadSaborian01",
+    "requirements": [
+      {
+        "component": "Figurehead",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "figureheadSaborian02",
+    "title": "Figurehead of Telemon",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "figureheadSaborian02",
+    "requirements": [
+      {
+        "component": "Figurehead",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "figureheadKioki01",
+    "title": "Figurehead of the Hawk",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "figureheadKioki01",
+    "requirements": [
+      {
+        "component": "Figurehead",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "figureheadKioki02",
+    "title": "The Raptor",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "figureheadKioki02",
+    "requirements": [
+      {
+        "component": "Figurehead",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "figureheadFounder01",
+    "title": "Clawspirit of Kusiman",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "figureheadFounder01",
+    "requirements": [
+      {
+        "component": "Figurehead",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "figureheadPioneer01",
+    "title": "Figurehead of Alkabar",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "figureheadPioneer01",
+    "requirements": [
+      {
+        "component": "Figurehead",
+        "material": "Wood",
+        "amount": 70,
+        "icon": "woods/Wood_Oak"
+      },
+      {
+        "component": "Mount",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "figureheadPekoe01",
+    "title": "Figurehead of the Snake",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "figureheadPekoe01",
+    "requirements": [
+      {
+        "component": "Figurehead",
+        "material": "Wood",
+        "amount": 90,
+        "icon": "woods/Wood_Oak"
+      },
+      {
+        "component": "Mount and Details",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Decoration",
+        "material": "plantFiber",
+        "amount": 50,
+        "icon": "materials/1x2_plantFiber"
+      }
+    ]
+  },
+  {
+    "id": "lamp01",
+    "title": "Lamp",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "lamp01",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Incandescent",
+        "material": "Fuel",
+        "amount": 20,
+        "icon": "misc craft materials/2x2_Fuel_container"
+      }
+    ]
+  },
+  {
+    "id": "lampSaborian01",
+    "title": "Saborian Lamp",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "lampSaborian01",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Incandescent",
+        "material": "Fuel",
+        "amount": 20,
+        "icon": "misc craft materials/2x2_Fuel_container"
+      }
+    ]
+  },
+  {
+    "id": "lampKioki01",
+    "title": "Kioki Lamp",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "lampKioki01",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Incandescent",
+        "material": "Fuel",
+        "amount": 20,
+        "icon": "misc craft materials/2x2_Fuel_container"
+      }
+    ]
+  },
+  {
+    "id": "lanternPioneer01",
+    "title": "Lightning Bug Lamp",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "lanternPioneer01",
+    "requirements": [
+      {
+        "component": "Cage",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Incandescent",
+        "material": "Fuel",
+        "amount": 20,
+        "icon": "misc craft materials/2x2_Fuel_container"
+      }
+    ]
+  },
+  {
+    "id": "deck01",
+    "title": "Deck",
+    "group": "structural",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "deck01",
+    "requirements": [
+      {
+        "component": "Deck",
+        "material": "Wood/Metal",
+        "amount": 40,
+        "icon": "item_wood_or_metal_large"
+      }
+    ]
+  },
+  {
+    "id": "barPipe",
+    "title": "Bar Pipe",
+    "group": "structural",
+    "place": "AssemblyStation",
+    "secondsToCraft": 3,
+    "buildsPart": "barPipe",
+    "requirements": [
+      {
+        "component": "Pipe",
+        "material": "Metal",
+        "amount": 10,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "barPipeBent",
+    "title": "Bent Bar Pipe",
+    "group": "structural",
+    "place": "AssemblyStation",
+    "secondsToCraft": 3,
+    "buildsPart": "barPipeBent",
+    "requirements": [
+      {
+        "component": "Pipe",
+        "material": "Metal",
+        "amount": 10,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "railingStraight",
+    "title": "Ship Railing",
+    "group": "structural",
+    "place": "AssemblyStation",
+    "secondsToCraft": 3,
+    "buildsPart": "railingStraight",
+    "requirements": [
+      {
+        "component": "Rails",
+        "material": "Wood/Metal",
+        "amount": 20,
+        "icon": "item_wood_or_metal_large"
+      }
+    ]
+  },
+  {
+    "id": "railingCorner",
+    "title": "Railing Corner",
+    "group": "structural",
+    "place": "AssemblyStation",
+    "secondsToCraft": 3,
+    "buildsPart": "railingCorner",
+    "requirements": [
+      {
+        "component": "Rails",
+        "material": "Wood/Metal",
+        "amount": 20,
+        "icon": "item_wood_or_metal_large"
+      }
+    ]
+  },
+  {
+    "id": "crowsNest",
+    "title": "Crows Nest",
+    "group": "structural",
+    "place": "AssemblyStation",
+    "secondsToCraft": 15,
+    "buildsPart": "crowsNest",
+    "requirements": [
+      {
+        "component": "Mast",
+        "material": "Wood",
+        "amount": 100,
+        "icon": "woods/Wood_Oak"
+      },
+      {
+        "component": "Fastenings",
+        "material": "Metal",
+        "amount": 25,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Platform",
+        "material": "Wood",
+        "amount": 50,
+        "icon": "woods/Wood_Oak"
+      }
+    ]
+  },
+  {
+    "id": "plaqueFounder01",
+    "title": "Claw of Kusiman",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "plaqueFounder01",
+    "requirements": [
+      {
+        "component": "Plaque",
+        "material": "Metal",
+        "amount": 50,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "stairs1",
+    "title": "Stairs",
+    "group": "structural",
+    "place": "AssemblyStation",
+    "secondsToCraft": 10,
+    "buildsPart": "stairs1",
+    "requirements": [
+      {
+        "component": "Staircase",
+        "material": "Wood/Metal",
+        "amount": 80,
+        "icon": "item_wood_or_metal_large"
+      }
+    ]
+  },
+  {
+    "id": "stove01",
+    "title": "Stove",
+    "group": "cooking",
+    "place": "AssemblyStation",
+    "secondsToCraft": 20,
+    "buildsPart": "stove01",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "iron",
+        "amount": 120,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Filament",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Fuel",
+        "material": "Fuel",
+        "amount": 10,
+        "icon": "misc craft materials/2x2_Fuel_container"
+      }
+    ]
+  },
+  {
+    "id": "loom01",
+    "title": "Loom",
+    "group": "crafting",
+    "place": "AssemblyStation",
+    "secondsToCraft": 15,
+    "buildsPart": "loom01",
+    "requirements": [
+      {
+        "component": "Body",
+        "material": "Wood",
+        "amount": 120,
+        "icon": "woods/Wood_Oak"
+      },
+      {
+        "component": "Mechanical Aparatus",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Strings",
+        "material": "plantFiber",
+        "amount": 100,
+        "icon": "materials/1x2_plantFiber"
+      }
+    ]
+  },
+  {
+    "id": "stoolWood01",
+    "title": "Barrel Stool",
+    "group": "furniture",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "stoolWood01",
+    "requirements": [
+      {
+        "component": "Body",
+        "material": "Wood",
+        "amount": 15,
+        "icon": "woods/Wood_Oak"
+      },
+      {
+        "component": "Hoops",
+        "material": "Metal",
+        "amount": 5,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "stoolMetal01",
+    "title": "Metal Stool",
+    "group": "furniture",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "stoolMetal01",
+    "requirements": [
+      {
+        "component": "Body",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "stoolWood02",
+    "title": "Simple Stool",
+    "group": "furniture",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "stoolWood02",
+    "requirements": [
+      {
+        "component": "Body",
+        "material": "Wood",
+        "amount": 20,
+        "icon": "woods/Wood_Oak"
+      }
+    ]
+  },
+  {
+    "id": "chairMetal01",
+    "title": "Metal Chair",
+    "group": "furniture",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "chairMetal01",
+    "requirements": [
+      {
+        "component": "Body",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "tableWood01",
+    "title": "Long Wooden Table",
+    "group": "furniture",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "tableWood01",
+    "requirements": [
+      {
+        "component": "Body",
+        "material": "Wood",
+        "amount": 40,
+        "icon": "woods/Wood_Oak"
+      }
+    ]
+  },
+  {
+    "id": "tableMetal01",
+    "title": "Long Metal Table",
+    "group": "furniture",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "tableMetal01",
+    "requirements": [
+      {
+        "component": "Body",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "coreMain",
+    "title": "Atlas Sky Core",
+    "group": "skyCore",
+    "place": "AssemblyStation",
+    "secondsToCraft": 15,
+    "buildsPart": "coreMain",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 100,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Generator",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Atlas Shards",
+        "material": "Atlas",
+        "amount": 1,
+        "icon": "atlas/1x2_atlas_shard"
+      }
+    ]
+  },
+  {
+    "id": "coreAtlasEnhancer",
+    "title": "Sky Core Atlas Enhancer",
+    "group": "skyCore",
+    "place": "AssemblyStation",
+    "secondsToCraft": 15,
+    "buildsPart": "coreAtlasEnhancer",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Internals",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Atlas Shards",
+        "material": "Atlas",
+        "amount": 3,
+        "icon": "atlas/1x2_atlas_shard"
+      }
+    ]
+  },
+  {
+    "id": "coreGenerator",
+    "title": "Sky Core Generator",
+    "group": "skyCore",
+    "place": "AssemblyStation",
+    "secondsToCraft": 15,
+    "buildsPart": "coreGenerator",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Internals",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Atlas Shards",
+        "material": "Atlas",
+        "amount": 5,
+        "icon": "atlas/1x2_atlas_shard"
+      }
+    ]
+  },
+  {
+    "id": "coreAirFilter",
+    "title": "Sky Core Air Filter",
+    "group": "skyCore",
+    "place": "AssemblyStation",
+    "secondsToCraft": 15,
+    "buildsPart": "coreAirFilter",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 50,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Internals",
+        "material": "Metal",
+        "amount": 50,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Atlas Shards",
+        "material": "Atlas",
+        "amount": 4,
+        "icon": "atlas/1x2_atlas_shard"
+      }
+    ]
+  },
+  {
+    "id": "coreCoolantSystem",
+    "title": "Sky Core Coolant System",
+    "group": "skyCore",
+    "place": "AssemblyStation",
+    "secondsToCraft": 15,
+    "buildsPart": "coreCoolantSystem",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Internals",
+        "material": "Metal",
+        "amount": 50,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Atlas Shards",
+        "material": "Atlas",
+        "amount": 3,
+        "icon": "atlas/1x2_atlas_shard"
+      }
+    ]
+  },
+  {
+    "id": "coreStabiliser",
+    "title": "Sky Core Stabiliser",
+    "group": "skyCore",
+    "place": "AssemblyStation",
+    "secondsToCraft": 15,
+    "buildsPart": "coreStabiliser",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Internals",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Atlas Shards",
+        "material": "Atlas",
+        "amount": 6,
+        "icon": "atlas/1x2_atlas_shard"
+      }
+    ]
+  },
+  {
+    "id": "coreComputer",
+    "title": "Sky Core Computer",
+    "group": "skyCore",
+    "place": "AssemblyStation",
+    "secondsToCraft": 15,
+    "buildsPart": "coreComputer",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Internals",
+        "material": "Metal",
+        "amount": 50,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Atlas Shards",
+        "material": "Atlas",
+        "amount": 10,
+        "icon": "atlas/1x2_atlas_shard"
+      }
+    ]
+  },
+  {
+    "id": "coreCircuitryNetwork",
+    "title": "Sky Core Circuitry Network",
+    "group": "skyCore",
+    "place": "AssemblyStation",
+    "secondsToCraft": 15,
+    "buildsPart": "coreCircuitryNetwork",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Internals",
+        "material": "Metal",
+        "amount": 50,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Atlas Shards",
+        "material": "Atlas",
+        "amount": 8,
+        "icon": "atlas/1x2_atlas_shard"
+      }
+    ]
+  },
+  {
+    "id": "coreEfficiencyModule",
+    "title": "Sky Core Efficiency Module",
+    "group": "skyCore",
+    "place": "AssemblyStation",
+    "secondsToCraft": 15,
+    "buildsPart": "coreEfficiencyModule",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 70,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Internals",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Atlas Shards",
+        "material": "Atlas",
+        "amount": 6,
+        "icon": "atlas/1x2_atlas_shard"
+      }
+    ]
+  }
 ]

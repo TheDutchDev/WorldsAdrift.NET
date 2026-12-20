@@ -10,12 +10,18 @@ namespace WorldsAdrift.GameSchema.Crafting;
 /// The materials on a workbench in the client's format. The client looks up every slot of the schematic it shows, which can
 /// already be another one than the server knows. The list is therefore always as long as the longest schematic.
 /// </summary>
-internal sealed class SlottedMaterials(ISchematicCatalog catalog)
+internal sealed class SlottedMaterials(ISchematicCatalog catalog, IDesignCatalog designs)
 {
-    private readonly int _slotCount = catalog.Schematics.Select(schematic => schematic.Requirements.Count).DefaultIfEmpty().Max();
+    private readonly int _slotCount = catalog.Schematics.Select(schematic => schematic.Requirements.Count)
+        .Concat(designs.Recipes.Select(recipe => recipe.Requirements.Count))
+        .Max();
 
     public Improbable.Collections.List<SlottedMaterial> On(Workbench workbench) =>
         [.. Enumerable.Range(0, _slotCount).Select(slot => ToClient(slot, workbench.Materials.ElementAtOrDefault(slot)))];
+
+    /// <summary>What something is made of.</summary>
+    public static Improbable.Collections.List<SlottedMaterial> Of(IReadOnlyList<ItemStack> materials) =>
+        [.. materials.Select((material, slot) => ToClient(slot, material))];
 
     private static SlottedMaterial ToClient(int slot, ItemStack? material) => new(
         slot, ToRawMaterial(material), material?.Amount ?? 0, customizationMaterial: new Option<RawMaterial>());

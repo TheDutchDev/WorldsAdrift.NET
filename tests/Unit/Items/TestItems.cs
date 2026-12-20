@@ -19,6 +19,24 @@ internal static class TestItems
 
     public static ItemType Torch { get; } = new("torch", "Torch", "Equipment", "torch", Width: 1, Height: 4) { FitsHotBar = true, HeldPrefab = "TorchInHand" };
 
+    public static ItemType Box { get; } = new("box", "Box", "Equipment", "box", Width: 2, Height: 2)
+    {
+        FitsHotBar = true,
+        Placement = new Placement(PlacementKind.Storage, "StorageOnGround", SecondsToPlace: 2),
+    };
+
+    public static ItemType Campfire { get; } = new("campfire", "Camp Fire", "Equipment", "fire", Width: 3, Height: 3)
+    {
+        FitsHotBar = true,
+        Placement = new Placement(PlacementKind.Campfire, "FireOnGround", SecondsToPlace: 2),
+    };
+
+    public static ItemType Shipyard { get; } = new("shipyard", "Shipyard", "Equipment", "shipyard", Width: 3, Height: 3)
+    {
+        FitsHotBar = true,
+        Placement = new Placement(PlacementKind.Shipyard, "ShipyardOnGround", SecondsToPlace: 3),
+    };
+
     public static ItemType Shirt { get; } = new("shirt", "Shirt", "Clothing", "shirt", Width: 2, Height: 3) { Slot = WearableSlot.Body };
 
     public static ItemType Jacket { get; } = new("jacket", "Jacket", "Clothing", "jacket", Width: 2, Height: 3) { Slot = WearableSlot.Body };

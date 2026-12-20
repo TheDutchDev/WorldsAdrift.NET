@@ -1,0 +1,12 @@
+[
+  {"item": "Metal", "minimum": 60, "maximum": 140, "weight": 4},
+  {"item": "Wood", "minimum": 60, "maximum": 140, "weight": 4},
+  {"item": "Salvage", "minimum": 1, "maximum": 1, "weight": 6},
+  {"item": "pistolBullets", "minimum": 10, "maximum": 40, "weight": 3},
+  {"item": "cannonShell", "minimum": 5, "maximum": 20, "weight": 2},
+  {"item": "bomb", "minimum": 1, "maximum": 3, "weight": 2},
+  {"item": "atlasLifter", "minimum": 1, "maximum": 2, "weight": 2},
+  {"item": "torch", "minimum": 1, "maximum": 1, "weight": 1},
+  {"item": "campfire", "minimum": 1, "maximum": 1, "weight": 1},
+  {"item": "Clothing", "minimum": 1, "maximum": 1, "weight": 2}
+]

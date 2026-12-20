@@ -4,15 +4,26 @@ using WorldsAdrift.Application.Events;
 using WorldsAdrift.Application.World;
 using WorldsAdrift.Application.World.Crafting;
 using WorldsAdrift.Application.World.Events;
+using WorldsAdrift.Application.World.Flying;
 using WorldsAdrift.Application.World.HotBars;
 using WorldsAdrift.Application.World.Inventories;
+using WorldsAdrift.Application.World.Knowing;
 using WorldsAdrift.Application.World.Leaving;
+using WorldsAdrift.Application.World.Physics;
+using WorldsAdrift.Application.World.Placing;
 using WorldsAdrift.Application.World.Resources;
+using WorldsAdrift.Application.World.Scanning;
+using WorldsAdrift.Application.World.Shipbuilding;
 using WorldsAdrift.Domain.Characters;
+using WorldsAdrift.Domain.Crafting;
 using WorldsAdrift.Domain.Items;
+using WorldsAdrift.Domain.Ships;
 using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Islands;
+using WorldsAdrift.Domain.World.Physics;
+using WorldsAdrift.Domain.World.Placed;
 using WorldsAdrift.Domain.World.Resources;
+using WorldsAdrift.Domain.World.Ships;
 using WorldsAdrift.Unit.Items;
 
 namespace WorldsAdrift.Unit.World;
@@ -28,30 +39,60 @@ internal sealed class WorldFixture
 
     private readonly IServiceProvider _services;
 
-    public WorldFixture(WorldOptions options) => _services = new ServiceCollection()
-        .AddLogging()
-        .AddSingleton<IEventBus, InProcessEventBus>()
-        .AddWorld(options, new ResourceOptions())
-        .AddSingleton<IClientGateway>(_gateway)
-        .AddSingleton<IComponentStore>(Components)
-        .AddSingleton<IWorldEventQueue>(Queue)
-        .AddSingleton<IInventoryRepository>(Inventories)
-        .AddSingleton<IInventoryProtocol>(InventoryProtocol)
-        .AddSingleton<ICraftingProtocol>(CraftingProtocol)
-        .AddSingleton<IHotBarProtocol>(HotBarProtocol)
-        .AddSingleton<ILeaveProtocol, FakeLeaveProtocol>()
-        .AddSingleton<IPingProtocol, FakePingProtocol>()
-        .AddSingleton<IItemCatalog, FakeItemCatalog>()
-        .AddSingleton<IHeartbeat, FakeHeartbeat>()
-        .AddSingleton<IReferenceData, FakeReferenceData>()
-        .AddSingleton<ITreeCatalog, FakeTreeCatalog>()
-        .AddSingleton<IIslandLayouts>(Layouts)
-        .AddSingleton<ISalvagerProtocol>(SalvagerProtocol)
-        .AddSingleton<IInteractionProtocol>(InteractionProtocol)
-        .AddSingleton<ITreeProtocol>(TreeProtocol)
-        .AddSingleton<IMetalDepositProtocol, FakeMetalDepositProtocol>()
-        .AddSingleton<ILodgingProtocol, FakeLodgingProtocol>()
+    /// <param name="options">How the world is set up.</param>
+    /// <param name="knowledge">What was stored by a server that ran before this one.</param>
+    public WorldFixture(WorldOptions options, FakeKnowledgeRepository? knowledge = null)
+    {
+        Knowledge = knowledge ?? new FakeKnowledgeRepository();
+        _services = new ServiceCollection()
+            .AddLogging()
+            .AddSingleton<IEventBus, InProcessEventBus>()
+            .AddWorld(options, new ResourceOptions())
+            .AddSingleton<IClientGateway>(_gateway)
+            .AddSingleton<IComponentStore>(Components)
+            .AddSingleton<IWorldEventQueue>(Queue)
+            .AddSingleton<IInventoryRepository>(Inventories)
+            .AddSingleton<IInventoryProtocol>(InventoryProtocol)
+            .AddSingleton<ICraftingProtocol>(CraftingProtocol)
+            .AddSingleton<IHotBarProtocol>(HotBarProtocol)
+            .AddSingleton<ILeaveProtocol, FakeLeaveProtocol>()
+            .AddSingleton<IPingProtocol, FakePingProtocol>()
+            .AddSingleton<IItemCatalog, FakeItemCatalog>()
+            .AddSingleton<IHeartbeat, FakeHeartbeat>()
+            .AddSingleton<IReferenceData, FakeReferenceData>()
+            .AddSingleton<ITreeCatalog, FakeTreeCatalog>()
+            .AddSingleton<IIslandLayouts>(Layouts)
+            .AddSingleton<ISalvagerProtocol>(SalvagerProtocol)
+            .AddSingleton<IInteractionProtocol>(InteractionProtocol)
+            .AddSingleton<ITreeProtocol, FakeTreeProtocol>()
+            .AddSingleton<IMetalDepositProtocol, FakeMetalDepositProtocol>()
+            .AddSingleton<ILodgingProtocol, FakeLodgingProtocol>()
+            .AddSingleton<IRockCatalog, FakeRockCatalog>()
+            .AddSingleton<IBodyCatalog, FakeBodyCatalog>()
+            .AddSingleton<IPhysicsEngine>(Physics)
+            .AddSingleton<IMotionProtocol, FakeMotionProtocol>()
+            .AddSingleton<IScannerProtocol>(ScannerProtocol)
+            .AddSingleton<IPlacingProtocol>(PlacingProtocol)
+            .AddSingleton<IPlacedItemRepository>(Placed)
+            .AddSingleton<ILootCatalog, FakeLootCatalog>()
+            .AddSingleton(new Random(1))
+            .AddSingleton<IKnowledgeRepository>(Knowledge)
+            .AddSingleton<IKnowledgeProtocol>(KnowledgeProtocol)
+            .AddSingleton<IKnowledgeTree, FakeKnowledgeTree>()
+            .AddSingleton<IShipPartCatalog, FakeShipPartCatalog>()
+            .AddSingleton<ISchematicCatalog, FakeSchematicCatalog>()
+            .AddSingleton<IDesignCatalog, FakeDesignCatalog>()
+            .AddSingleton<IHullCatalog, FakeHullCatalog>()
+            .AddSingleton<IHullDesignRepository>(HullDesigns)
+            .AddSingleton<IShipRepository>(Ships)
+            .AddSingleton<IShipyardProtocol>(ShipyardProtocol)
+            .AddSingleton<IShipProtocol, FakeShipProtocol>()
+            .AddSingleton<ILiftToolProtocol>(LiftToolProtocol)
+            .AddSingleton<IFlightProtocol>(FlightProtocol)
+            .AddSingleton<IShipDeviceProtocol, FakeShipDeviceProtocol>()
+            .AddSingleton(TimeProvider.System)
         .BuildServiceProvider();
+    }
 
     public IEventBus Events => _services.GetRequiredService<IEventBus>();
 
@@ -76,12 +117,34 @@ internal sealed class WorldFixture
 
     public FakeInteractionProtocol InteractionProtocol { get; } = new();
 
-    public FakeTreeProtocol TreeProtocol { get; } = new();
+    public FakePhysicsEngine Physics { get; } = new();
+
+    public FakePlacingProtocol PlacingProtocol { get; } = new();
+
+    public FakePlacedItemRepository Placed { get; } = new();
+
+    public FakeScannerProtocol ScannerProtocol { get; } = new();
+
+    public FakeKnowledgeRepository Knowledge { get; }
+
+    public FakeKnowledgeProtocol KnowledgeProtocol { get; } = new();
+
+    public FakeHullDesignRepository HullDesigns { get; } = new();
+
+    public FakeShipRepository Ships { get; } = new();
+
+    public FakeShipyardProtocol ShipyardProtocol { get; } = new();
+
+    public FakeLiftToolProtocol LiftToolProtocol { get; } = new();
+
+    public FakeFlightProtocol FlightProtocol { get; } = new();
 
     private GameWorld World => _services.GetRequiredService<GameWorld>();
 
     public IReadOnlyList<EntityId> EntitiesOf(string prefab) =>
         [.. World.Entities.Where(entity => entity.Prefab.Name == prefab).Select(entity => entity.Id)];
+
+    public WorldEntity Find(EntityId id) => World.Find(id)!;
 
     public void Enter(ClientId client, Character character)
     {

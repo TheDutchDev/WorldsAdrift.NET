@@ -7,6 +7,9 @@ public sealed record ItemStack(ItemType Type, int Amount, IReadOnlyDictionary<st
     {
     }
 
+    /// <summary>In kilograms.</summary>
+    public float Weight => Type.Weight * Amount;
+
     public bool IsSameKindAs(ItemStack other) =>
         Type.Id == other.Type.Id
         && Quality == other.Quality

@@ -10,11 +10,7 @@ namespace WorldsAdrift.Application.World.Handlers;
 public sealed class HoldSelectedItem(WorldStage stage, IHotBarProtocol protocol)
     : IEventHandler<HotBarSlotSelected>, IEventHandler<InventoryChanged>
 {
-    public void Handle(HotBarSlotSelected @event)
-    {
-        @event.Session.Player.SelectedHotBarSlot = @event.Slot;
-        Refresh(@event.Session.Player);
-    }
+    public void Handle(HotBarSlotSelected @event) => Refresh(@event.Session.Player);
 
     /// <summary>The selected item may have been moved, dropped or used up.</summary>
     public void Handle(InventoryChanged @event) => Refresh(@event.Session.Player);

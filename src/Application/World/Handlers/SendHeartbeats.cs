@@ -8,7 +8,7 @@ public sealed class SendHeartbeats(WorldSessions sessions, IHeartbeat heartbeat,
     public void Handle(HeartbeatDue @event)
     {
         ComponentPayload beat = heartbeat.Next();
-        foreach (PlayerSession session in sessions.Players.Where(session => session.HasEntered))
+        foreach (PlayerSession session in sessions.All.Where(session => session.HasEntered))
         {
             gateway.UpdateComponent(session.Client, session.Player.Id, beat);
         }

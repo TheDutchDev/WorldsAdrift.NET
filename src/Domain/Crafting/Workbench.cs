@@ -3,7 +3,7 @@ using WorldsAdrift.Domain.Items;
 namespace WorldsAdrift.Domain.Crafting;
 
 /// <summary>Where a player crafts with materials from the inventory. A change that is not possible returns false.</summary>
-public sealed class Workbench(Inventory inventory)
+public sealed class Workbench(Inventory inventory, CraftingPlace place = CraftingPlace.Gauntlet)
 {
     private ItemStack?[] _materials = [];
 
@@ -19,7 +19,7 @@ public sealed class Workbench(Inventory inventory)
     /// <summary>Materials of the previous schematic go back to the inventory.</summary>
     public bool Select(Schematic? schematic)
     {
-        if (!ReturnAll())
+        if ((schematic is not null && schematic.Place != place) || !ReturnAll())
         {
             return false;
         }
@@ -79,7 +79,7 @@ public sealed class Workbench(Inventory inventory)
 
     public bool Start()
     {
-        if (IsCrafting || Schematic is null || !HasAllMaterials(Schematic) || !inventory.HasSpaceFor(Schematic.Product))
+        if (IsCrafting || Schematic is null || !HasAllMaterials(Schematic) || !Schematic.Product.FitsIn(inventory))
         {
             return false;
         }
@@ -88,23 +88,27 @@ public sealed class Workbench(Inventory inventory)
         return true;
     }
 
-    /// <summary>Turns the materials into the product. The player gets the materials back when the product no longer fits.</summary>
-    public bool Finish()
+    /// <summary>
+    /// Turns the materials into the product, and returns those materials. When the product no longer fits, the player gets the
+    /// materials back and the result is null.
+    /// </summary>
+    public IReadOnlyList<ItemStack>? Finish()
     {
         if (!IsCrafting)
         {
-            return false;
+            return null;
         }
 
         IsCrafting = false;
-        if (!inventory.Add(Schematic!.Product))
+        if (!Schematic!.Product.DeliverTo(inventory))
         {
             ReturnAll();
-            return false;
+            return null;
         }
 
+        ItemStack[] used = [.. _materials.OfType<ItemStack>()];
         Array.Clear(_materials);
-        return true;
+        return used;
     }
 
     /// <summary>Stops crafting and returns the materials.</summary>

@@ -1,12 +1,12 @@
 namespace WorldsAdrift.Domain.Items;
 
-/// <summary>The cells of an inventory. One unusable row separates the belt from the backpack.</summary>
-public sealed record InventoryGrid(int Width, int Height, int SeparatorRow)
+/// <summary>The cells of an inventory. What a player carries has one unusable row, between the belt and the backpack.</summary>
+public sealed record InventoryGrid(int Width, int Height, int? SeparatorRow = null)
 {
     public static InventoryGrid Personal { get; } = new(Width: 10, Height: 18, SeparatorRow: 3);
 
     public bool Contains(GridArea area) =>
-        new GridArea(0, 0, Width, Height).Contains(area) && !area.Overlaps(new GridArea(0, SeparatorRow, Width, 1));
+        new GridArea(0, 0, Width, Height).Contains(area) && (SeparatorRow is not { } row || !area.Overlaps(new GridArea(0, row, Width, 1)));
 
     /// <summary>All places for an item, in the order in which the client looks for a free one.</summary>
     public IEnumerable<GridPosition> PositionsFor(ItemType type) =>

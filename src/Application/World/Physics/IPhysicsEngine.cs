@@ -1,0 +1,27 @@
+using System.Numerics;
+using WorldsAdrift.Domain.World;
+using WorldsAdrift.Domain.World.Physics;
+
+namespace WorldsAdrift.Application.World.Physics;
+
+/// <summary>Calculates how things fall and collide on the island.</summary>
+public interface IPhysicsEngine
+{
+    /// <summary>Puts down something that does not move, or changes its shape.</summary>
+    void Place(EntityId id, BodyModel body, WorldPosition position, Quaternion rotation);
+
+    /// <summary>Lets something move from now on, or changes its shape and motion.</summary>
+    void Drop(EntityId id, BodyModel body, BodyMotion motion);
+
+    /// <summary>Keeps pushing something that moves, until told otherwise.</summary>
+    void Push(EntityId id, Push push);
+
+    /// <summary>Does nothing when it is not there.</summary>
+    void Remove(EntityId id);
+
+    /// <summary>Returns null for something that was not dropped.</summary>
+    BodyMotion? MotionOf(EntityId id);
+
+    /// <summary>Lets time pass. Returns everything that moved, and what just came to rest.</summary>
+    IReadOnlyDictionary<EntityId, BodyMotion> Advance(TimeSpan time);
+}

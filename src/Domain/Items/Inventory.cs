@@ -19,6 +19,8 @@ public sealed class Inventory(InventoryGrid grid, IEnumerable<Item> items)
 
     public IReadOnlyList<Item> Items => _items;
 
+    public bool IsEmpty => _items.Count == 0;
+
     public Item? OnHotBar(int slot) => _items.Find(item => item.HotBarSlot == slot);
 
     public Item? Find(int itemId) => _items.Find(item => item.Id == itemId);
@@ -46,6 +48,52 @@ public sealed class Inventory(InventoryGrid grid, IEnumerable<Item> items)
 
             return true;
         });
+
+    /// <summary>Puts an item, or as much of it as joins the stack in that place, in another inventory.</summary>
+    public bool MoveTo(Inventory target, int itemId, GridPosition position)
+    {
+        if (target == this)
+        {
+            return Move(itemId, position);
+        }
+
+        if (Find(itemId) is not { IsWorn: false } item || target.Receive(item.Stack, position) is not (> 0 and var received))
+        {
+            return false;
+        }
+
+        Take(itemId, received);
+        return true;
+    }
+
+    /// <summary>Puts part of a stack in another inventory.</summary>
+    public bool SplitTo(Inventory target, int itemId, int amount, GridPosition position)
+    {
+        if (target == this)
+        {
+            return Split(itemId, amount, position);
+        }
+
+        if (amount <= 0 || Find(itemId) is not { IsWorn: false } item || amount >= item.Stack.Amount)
+        {
+            return false;
+        }
+
+        int received = target.Receive(item.Stack with { Amount = amount }, position);
+        return received > 0 && Take(itemId, received) is not null;
+    }
+
+    /// <summary>Moves whatever fits. Returns whether that was anything.</summary>
+    public bool MoveAllTo(Inventory target)
+    {
+        bool isChanged = false;
+        foreach (Item item in _items.FindAll(item => !item.IsWorn))
+        {
+            isChanged |= target.Add(item.Stack) && Remove(item.Id);
+        }
+
+        return isChanged;
+    }
 
     public bool Split(int itemId, int amount, GridPosition position) =>
         amount > 0 && Find(itemId) is { IsWorn: false } item && amount < item.Stack.Amount && Change(draft =>
@@ -97,6 +145,23 @@ public sealed class Inventory(InventoryGrid grid, IEnumerable<Item> items)
         });
 
     public bool RemoveFromHotBar(int slot) => Change(draft => ClearHotBarSlot(draft, slot));
+
+    /// <summary>Returns how much of the stack fits in that place.</summary>
+    private int Receive(ItemStack stack, GridPosition position)
+    {
+        int received = 0;
+        Change(draft =>
+        {
+            received = Join(draft, stack, position);
+            if (received == 0 && Place(draft, new Item(NextId(), stack, position)))
+            {
+                received = stack.Amount;
+            }
+
+            return received > 0;
+        });
+        return received;
+    }
 
     private Item? WornIn(WearableSlot slot) => _items.Find(item => item.IsWorn && item.Stack.Type.Slot == slot);
 

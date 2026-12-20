@@ -1,0 +1,1608 @@
+[
+  {
+    "part": "modularEngine",
+    "group": "engine",
+    "secondsToCraft": 15,
+    "rarity": "Common",
+    "stats": [
+      "hpStat",
+      "power",
+      "boost",
+      "fuelEfficiency",
+      "overheatLimit"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Wood/Metal",
+        "amount": 130,
+        "icon": "item_wood_or_metal_large"
+      },
+      {
+        "component": "Mechanical Internals",
+        "material": "Metal",
+        "amount": 54,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Combustion Internals",
+        "material": "Metal",
+        "amount": 64,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Propeller",
+        "material": "Wood/Metal",
+        "amount": 90,
+        "icon": "item_wood_or_metal_large"
+      }
+    ],
+    "modules": {
+      "Body": [
+        "Engine_Body_001",
+        "Engine_Body_002",
+        "Engine_Body_003",
+        "Engine_Body_004",
+        "Engine_Body_005",
+        "Engine_Body_006",
+        "Engine_Body_007"
+      ],
+      "Head": [
+        "Engine_Head_001",
+        "Engine_Head_002",
+        "Engine_Head_003"
+      ],
+      "Prop": [
+        "Engine_Propeller_001",
+        "Engine_Propeller_002"
+      ]
+    },
+    "firstNames": [
+      "Piped",
+      "Squareframe",
+      "Scrapheap",
+      "Boxpile"
+    ],
+    "lastNames": [
+      "Rustbucket",
+      "Crudbait",
+      "Smokie",
+      "Steamer",
+      "Populus"
+    ]
+  },
+  {
+    "part": "modularWing",
+    "group": "wing",
+    "secondsToCraft": 10,
+    "rarity": "Common",
+    "stats": [
+      "hpStat",
+      "power",
+      "airBrake"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Wood/Metal",
+        "amount": 100,
+        "icon": "item_wood_or_metal_large"
+      },
+      {
+        "component": "Aileron",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Mechanical Internals",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Connector": [
+        "Wing_Connector_001",
+        "Wing_Connector_002",
+        "Wing_Connector_003",
+        "Wing_Connector_004",
+        "Wing_Connector_005",
+        "Wing_Connector_006"
+      ],
+      "Body": [
+        "Wing_Body_001",
+        "Wing_Body_002",
+        "Wing_Body_003",
+        "Wing_Body_004"
+      ],
+      "Tip": [
+        "Wing_Tip_001",
+        "Wing_Tip_002",
+        "Wing_Tip_003",
+        "Wing_Tip_004",
+        "Wing_Tip_005",
+        "Wing_Tip_006",
+        "Wing_Tip_007",
+        "Wing_Tip_008"
+      ],
+      "Aileron": [
+        "Wing_Airleon_001",
+        "Wing_Airleon_002",
+        "Wing_Airleon_003",
+        "Wing_Airleon_004",
+        "Wing_Airleon_005",
+        "Wing_Airleon_006",
+        "Wing_Airleon_007",
+        "Wing_Airleon_008"
+      ]
+    },
+    "firstNames": [
+      "Strapped",
+      "Barndoor",
+      "Hatchflap"
+    ],
+    "lastNames": [
+      "Fin",
+      "Board"
+    ]
+  },
+  {
+    "part": "modularCannon",
+    "group": "cannon",
+    "secondsToCraft": 15,
+    "rarity": "Common",
+    "stats": [
+      "hpStat",
+      "range",
+      "rateOfFire",
+      "overheatLimit"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 120,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Barrel",
+        "material": "Metal",
+        "amount": 80,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Ammo Loader",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Firing Mechanism",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Mount": [
+        "Cannon_Mount_001",
+        "Cannon_Mount_002",
+        "Cannon_Mount_003",
+        "Cannon_Mount_004",
+        "Cannon_Mount_005",
+        "Cannon_Mount_006",
+        "Cannon_Mount_007",
+        "Cannon_Mount_008"
+      ],
+      "Body": [
+        "Cannon_Body_001",
+        "Cannon_Body_002",
+        "Cannon_Body_003"
+      ],
+      "Barrel": [
+        "Cannon_Barrel_001",
+        "Cannon_Barrel_002",
+        "Cannon_Barrel_003",
+        "Cannon_Barrel_004",
+        "Cannon_Barrel_005",
+        "Cannon_Barrel_006",
+        "Cannon_Barrel_007",
+        "Cannon_Barrel_008"
+      ],
+      "AmmoBox": [
+        "Cannon_Ammo_Box_001",
+        "Cannon_Ammo_Box_002",
+        "Cannon_Ammo_Box_003",
+        "Cannon_Ammo_Box_004",
+        "Cannon_Ammo_Box_005",
+        "Cannon_Ammo_Box_006",
+        "Cannon_Ammo_Box_007",
+        "Cannon_Ammo_Box_008",
+        "Cannon_Ammo_Box_009",
+        "Cannon_Ammo_Box_010",
+        "Cannon_Ammo_Box_011"
+      ]
+    },
+    "firstNames": [
+      "Makeshift",
+      "Patched",
+      "Rusty"
+    ],
+    "lastNames": [
+      "Mortar",
+      "Howitzer",
+      "Bombard"
+    ]
+  },
+  {
+    "part": "modularSwivelGun",
+    "group": "swivelGun",
+    "secondsToCraft": 10,
+    "rarity": "Common",
+    "stats": [
+      "hpStat",
+      "range",
+      "choke",
+      "rateOfFire",
+      "overheatLimit"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Barrel",
+        "material": "Metal",
+        "amount": 50,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Ammo Loader",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Firing Mechanism",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Mount": [
+        "Swivel_Gun_Mount_001",
+        "Swivel_Gun_Mount_002",
+        "Swivel_Gun_Mount_003",
+        "Swivel_Gun_Mount_004",
+        "Swivel_Gun_Mount_005"
+      ],
+      "Body": [
+        "Swivel_Gun_Body_001",
+        "Swivel_Gun_Body_002",
+        "Swivel_Gun_Body_003",
+        "Swivel_Gun_Body_004",
+        "Swivel_Gun_Body_005",
+        "Swivel_Gun_Body_006"
+      ],
+      "Barrel": [
+        "Swivel_Gun_Barrel_001",
+        "Swivel_Gun_Barrel_002",
+        "Swivel_Gun_Barrel_003",
+        "Swivel_Gun_Barrel_004",
+        "Swivel_Gun_Barrel_005",
+        "Swivel_Gun_Barrel_006",
+        "Swivel_Gun_Barrel_007",
+        "Swivel_Gun_Barrel_008"
+      ],
+      "AmmoBox": [
+        "Swivel_Gun_Ammo_Box_001",
+        "Swivel_Gun_Ammo_Box_002",
+        "Swivel_Gun_Ammo_Box_003",
+        "Swivel_Gun_Ammo_Box_004",
+        "Swivel_Gun_Ammo_Box_005",
+        "Swivel_Gun_Ammo_Box_006"
+      ]
+    },
+    "firstNames": [
+      "Makeshift",
+      "Patched",
+      "Rusty"
+    ],
+    "lastNames": [
+      "Repeater",
+      "Scattergun",
+      "Rotary"
+    ]
+  },
+  {
+    "part": "modularEngine",
+    "group": "engine",
+    "secondsToCraft": 15,
+    "rarity": "Uncommon",
+    "stats": [
+      "hpStat",
+      "power",
+      "boost",
+      "fuelEfficiency",
+      "overheatLimit"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Wood/Metal",
+        "amount": 130,
+        "icon": "item_wood_or_metal_large"
+      },
+      {
+        "component": "Mechanical Internals",
+        "material": "Metal",
+        "amount": 54,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Combustion Internals",
+        "material": "Metal",
+        "amount": 64,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Propeller",
+        "material": "Wood/Metal",
+        "amount": 90,
+        "icon": "item_wood_or_metal_large"
+      }
+    ],
+    "modules": {
+      "Body": [
+        "Engine_Body_008",
+        "Engine_Body_009",
+        "Engine_Body_011",
+        "Engine_Body_012",
+        "Engine_Body_013",
+        "Engine_Body_014",
+        "Engine_Body_015",
+        "Engine_Body_016"
+      ],
+      "Head": [
+        "Engine_Head_004",
+        "Engine_Head_005",
+        "Engine_Head_006",
+        "Engine_Head_007"
+      ],
+      "Prop": [
+        "Engine_Propeller_003",
+        "Engine_Propeller_004",
+        "Engine_Propeller_005"
+      ]
+    },
+    "firstNames": [
+      "Spinshaft",
+      "Trishell",
+      "Reliant",
+      "Ventilated",
+      "Spark"
+    ],
+    "lastNames": [
+      "Smokie",
+      "Cranker",
+      "Workhorse",
+      "Populus",
+      "Rival"
+    ]
+  },
+  {
+    "part": "modularWing",
+    "group": "wing",
+    "secondsToCraft": 10,
+    "rarity": "Uncommon",
+    "stats": [
+      "hpStat",
+      "power",
+      "airBrake"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Wood/Metal",
+        "amount": 100,
+        "icon": "item_wood_or_metal_large"
+      },
+      {
+        "component": "Aileron",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Mechanical Internals",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Connector": [
+        "Wing_Connector_001",
+        "Wing_Connector_002",
+        "Wing_Connector_003",
+        "Wing_Connector_004",
+        "Wing_Connector_005",
+        "Wing_Connector_006"
+      ],
+      "Body": [
+        "Wing_Body_005",
+        "Wing_Body_006",
+        "Wing_Body_007",
+        "Wing_Body_008"
+      ],
+      "Tip": [
+        "Wing_Tip_001",
+        "Wing_Tip_002",
+        "Wing_Tip_003",
+        "Wing_Tip_004",
+        "Wing_Tip_005",
+        "Wing_Tip_006",
+        "Wing_Tip_007",
+        "Wing_Tip_008"
+      ],
+      "Aileron": [
+        "Wing_Airleon_001",
+        "Wing_Airleon_002",
+        "Wing_Airleon_003",
+        "Wing_Airleon_004",
+        "Wing_Airleon_005",
+        "Wing_Airleon_006",
+        "Wing_Airleon_007",
+        "Wing_Airleon_008"
+      ]
+    },
+    "firstNames": [
+      "Streamlined",
+      "Rotator"
+    ],
+    "lastNames": [
+      "Drifter",
+      "Fin"
+    ]
+  },
+  {
+    "part": "modularCannon",
+    "group": "cannon",
+    "secondsToCraft": 15,
+    "rarity": "Uncommon",
+    "stats": [
+      "hpStat",
+      "range",
+      "rateOfFire",
+      "overheatLimit"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 120,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Barrel",
+        "material": "Metal",
+        "amount": 80,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Ammo Loader",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Firing Mechanism",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Mount": [
+        "Cannon_Mount_001",
+        "Cannon_Mount_002",
+        "Cannon_Mount_003",
+        "Cannon_Mount_004",
+        "Cannon_Mount_005",
+        "Cannon_Mount_006",
+        "Cannon_Mount_007",
+        "Cannon_Mount_008"
+      ],
+      "Body": [
+        "Cannon_Body_004",
+        "Cannon_Body_005",
+        "Cannon_Body_006",
+        "Cannon_Body_007"
+      ],
+      "Barrel": [
+        "Cannon_Barrel_001",
+        "Cannon_Barrel_002",
+        "Cannon_Barrel_003",
+        "Cannon_Barrel_004",
+        "Cannon_Barrel_005",
+        "Cannon_Barrel_006",
+        "Cannon_Barrel_007",
+        "Cannon_Barrel_008"
+      ],
+      "AmmoBox": [
+        "Cannon_Ammo_Box_001",
+        "Cannon_Ammo_Box_002",
+        "Cannon_Ammo_Box_003",
+        "Cannon_Ammo_Box_004",
+        "Cannon_Ammo_Box_005",
+        "Cannon_Ammo_Box_006",
+        "Cannon_Ammo_Box_007",
+        "Cannon_Ammo_Box_008",
+        "Cannon_Ammo_Box_009",
+        "Cannon_Ammo_Box_010",
+        "Cannon_Ammo_Box_011"
+      ]
+    },
+    "firstNames": [
+      "Sturdy",
+      "Tempered"
+    ],
+    "lastNames": [
+      "Mortar",
+      "Howitzer",
+      "Bombard"
+    ]
+  },
+  {
+    "part": "modularSwivelGun",
+    "group": "swivelGun",
+    "secondsToCraft": 10,
+    "rarity": "Uncommon",
+    "stats": [
+      "hpStat",
+      "range",
+      "choke",
+      "rateOfFire",
+      "overheatLimit"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Barrel",
+        "material": "Metal",
+        "amount": 50,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Ammo Loader",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Firing Mechanism",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Mount": [
+        "Swivel_Gun_Mount_001",
+        "Swivel_Gun_Mount_002",
+        "Swivel_Gun_Mount_003",
+        "Swivel_Gun_Mount_004",
+        "Swivel_Gun_Mount_005"
+      ],
+      "Body": [
+        "Swivel_Gun_Body_001",
+        "Swivel_Gun_Body_002",
+        "Swivel_Gun_Body_003",
+        "Swivel_Gun_Body_004",
+        "Swivel_Gun_Body_005",
+        "Swivel_Gun_Body_006"
+      ],
+      "Barrel": [
+        "Swivel_Gun_Barrel_001",
+        "Swivel_Gun_Barrel_002",
+        "Swivel_Gun_Barrel_003",
+        "Swivel_Gun_Barrel_004",
+        "Swivel_Gun_Barrel_005",
+        "Swivel_Gun_Barrel_006",
+        "Swivel_Gun_Barrel_007",
+        "Swivel_Gun_Barrel_008"
+      ],
+      "AmmoBox": [
+        "Swivel_Gun_Ammo_Box_001",
+        "Swivel_Gun_Ammo_Box_002",
+        "Swivel_Gun_Ammo_Box_003",
+        "Swivel_Gun_Ammo_Box_004",
+        "Swivel_Gun_Ammo_Box_005",
+        "Swivel_Gun_Ammo_Box_006"
+      ]
+    },
+    "firstNames": [
+      "Sturdy",
+      "Tempered"
+    ],
+    "lastNames": [
+      "Repeater",
+      "Scattergun",
+      "Rotary"
+    ]
+  },
+  {
+    "part": "modularEngine",
+    "group": "engine",
+    "secondsToCraft": 15,
+    "rarity": "Rare",
+    "stats": [
+      "hpStat",
+      "power",
+      "boost",
+      "fuelEfficiency",
+      "overheatLimit"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 130,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Mechanical Internals",
+        "material": "Metal",
+        "amount": 54,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Combustion Internals",
+        "material": "Metal",
+        "amount": 64,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Propeller",
+        "material": "Metal",
+        "amount": 90,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Body": [
+        "Engine_Body_017",
+        "Engine_Body_018",
+        "Engine_Body_019",
+        "Engine_Body_020",
+        "Engine_Body_021",
+        "Engine_Body_022",
+        "Engine_Body_023"
+      ],
+      "Head": [
+        "Engine_Head_008",
+        "Engine_Head_009",
+        "Engine_Head_010",
+        "Engine_Head_011"
+      ],
+      "Prop": [
+        "Engine_Propeller_006",
+        "Engine_Propeller_007"
+      ]
+    },
+    "firstNames": [
+      "Dervish",
+      "Pinnacle",
+      "Iceberg",
+      "Stallion"
+    ],
+    "lastNames": [
+      "Pacesetter",
+      "Cyclone",
+      "Tornado"
+    ]
+  },
+  {
+    "part": "modularWing",
+    "group": "wing",
+    "secondsToCraft": 10,
+    "rarity": "Rare",
+    "stats": [
+      "hpStat",
+      "power",
+      "airBrake"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 100,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Aileron",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Mechanical Internals",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Connector": [
+        "Wing_Connector_001",
+        "Wing_Connector_002",
+        "Wing_Connector_003",
+        "Wing_Connector_004",
+        "Wing_Connector_005",
+        "Wing_Connector_006"
+      ],
+      "Body": [
+        "Wing_Body_009",
+        "Wing_Body_010",
+        "Wing_Body_011",
+        "Wing_Body_012"
+      ],
+      "Tip": [
+        "Wing_Tip_001",
+        "Wing_Tip_002",
+        "Wing_Tip_003",
+        "Wing_Tip_004",
+        "Wing_Tip_005",
+        "Wing_Tip_006",
+        "Wing_Tip_007",
+        "Wing_Tip_008"
+      ],
+      "Aileron": [
+        "Wing_Airleon_001",
+        "Wing_Airleon_002",
+        "Wing_Airleon_003",
+        "Wing_Airleon_004",
+        "Wing_Airleon_005",
+        "Wing_Airleon_006",
+        "Wing_Airleon_007",
+        "Wing_Airleon_008"
+      ]
+    },
+    "firstNames": [
+      "Dynamo",
+      "Condor",
+      "Comet"
+    ],
+    "lastNames": [
+      "Traveller",
+      "Navigator"
+    ]
+  },
+  {
+    "part": "modularCannon",
+    "group": "cannon",
+    "secondsToCraft": 15,
+    "rarity": "Rare",
+    "stats": [
+      "hpStat",
+      "range",
+      "rateOfFire",
+      "overheatLimit"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 120,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Barrel",
+        "material": "Metal",
+        "amount": 80,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Ammo Loader",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Firing Mechanism",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Mount": [
+        "Cannon_Mount_001",
+        "Cannon_Mount_002",
+        "Cannon_Mount_003",
+        "Cannon_Mount_004",
+        "Cannon_Mount_005",
+        "Cannon_Mount_006",
+        "Cannon_Mount_007",
+        "Cannon_Mount_008"
+      ],
+      "Body": [
+        "Cannon_Body_008",
+        "Cannon_Body_009",
+        "Cannon_Body_010"
+      ],
+      "Barrel": [
+        "Cannon_Barrel_001",
+        "Cannon_Barrel_002",
+        "Cannon_Barrel_003",
+        "Cannon_Barrel_004",
+        "Cannon_Barrel_005",
+        "Cannon_Barrel_006",
+        "Cannon_Barrel_007",
+        "Cannon_Barrel_008"
+      ],
+      "AmmoBox": [
+        "Cannon_Ammo_Box_001",
+        "Cannon_Ammo_Box_002",
+        "Cannon_Ammo_Box_003",
+        "Cannon_Ammo_Box_004",
+        "Cannon_Ammo_Box_005",
+        "Cannon_Ammo_Box_006",
+        "Cannon_Ammo_Box_007",
+        "Cannon_Ammo_Box_008",
+        "Cannon_Ammo_Box_009",
+        "Cannon_Ammo_Box_010",
+        "Cannon_Ammo_Box_011"
+      ]
+    },
+    "firstNames": [
+      "Thunder",
+      "Iron"
+    ],
+    "lastNames": [
+      "Mortar",
+      "Howitzer",
+      "Bombard"
+    ]
+  },
+  {
+    "part": "modularSwivelGun",
+    "group": "swivelGun",
+    "secondsToCraft": 10,
+    "rarity": "Rare",
+    "stats": [
+      "hpStat",
+      "range",
+      "choke",
+      "rateOfFire",
+      "overheatLimit"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Barrel",
+        "material": "Metal",
+        "amount": 50,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Ammo Loader",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Firing Mechanism",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Mount": [
+        "Swivel_Gun_Mount_001",
+        "Swivel_Gun_Mount_002",
+        "Swivel_Gun_Mount_003",
+        "Swivel_Gun_Mount_004",
+        "Swivel_Gun_Mount_005"
+      ],
+      "Body": [
+        "Swivel_Gun_Body_001",
+        "Swivel_Gun_Body_002",
+        "Swivel_Gun_Body_003",
+        "Swivel_Gun_Body_004",
+        "Swivel_Gun_Body_005",
+        "Swivel_Gun_Body_006"
+      ],
+      "Barrel": [
+        "Swivel_Gun_Barrel_001",
+        "Swivel_Gun_Barrel_002",
+        "Swivel_Gun_Barrel_003",
+        "Swivel_Gun_Barrel_004",
+        "Swivel_Gun_Barrel_005",
+        "Swivel_Gun_Barrel_006",
+        "Swivel_Gun_Barrel_007",
+        "Swivel_Gun_Barrel_008"
+      ],
+      "AmmoBox": [
+        "Swivel_Gun_Ammo_Box_001",
+        "Swivel_Gun_Ammo_Box_002",
+        "Swivel_Gun_Ammo_Box_003",
+        "Swivel_Gun_Ammo_Box_004",
+        "Swivel_Gun_Ammo_Box_005",
+        "Swivel_Gun_Ammo_Box_006"
+      ]
+    },
+    "firstNames": [
+      "Thunder",
+      "Iron"
+    ],
+    "lastNames": [
+      "Repeater",
+      "Scattergun",
+      "Rotary"
+    ]
+  },
+  {
+    "part": "modularEngine",
+    "group": "engine",
+    "secondsToCraft": 15,
+    "rarity": "Exotic",
+    "stats": [
+      "hpStat",
+      "power",
+      "boost",
+      "fuelEfficiency",
+      "overheatLimit"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 130,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Mechanical Internals",
+        "material": "Metal",
+        "amount": 54,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Combustion Internals",
+        "material": "Metal",
+        "amount": 64,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Propeller",
+        "material": "Metal",
+        "amount": 90,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Body": [
+        "Engine_Body_024",
+        "Engine_Body_025",
+        "Engine_Body_026",
+        "Engine_Body_027",
+        "Engine_Body_028",
+        "Engine_Body_029",
+        "Engine_Body_030",
+        "Engine_Body_031"
+      ],
+      "Head": [
+        "Engine_Head_012",
+        "Engine_Head_013",
+        "Engine_Head_014",
+        "Engine_Head_015"
+      ],
+      "Prop": [
+        "Engine_Propeller_008",
+        "Engine_Propeller_009",
+        "Engine_Propeller_010"
+      ]
+    },
+    "firstNames": [
+      "Godfellow",
+      "Apotheus",
+      "Sunstream",
+      "Ironforge"
+    ],
+    "lastNames": [
+      "Tornado",
+      "Hurricane",
+      "Elite",
+      "Supreme"
+    ]
+  },
+  {
+    "part": "modularWing",
+    "group": "wing",
+    "secondsToCraft": 10,
+    "rarity": "Exotic",
+    "stats": [
+      "hpStat",
+      "power",
+      "airBrake"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 100,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Aileron",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Mechanical Internals",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Connector": [
+        "Wing_Connector_001",
+        "Wing_Connector_002",
+        "Wing_Connector_003",
+        "Wing_Connector_004",
+        "Wing_Connector_005",
+        "Wing_Connector_006"
+      ],
+      "Body": [
+        "Wing_Body_013",
+        "Wing_Body_014",
+        "Wing_Body_015",
+        "Wing_Body_016"
+      ],
+      "Tip": [
+        "Wing_Tip_001",
+        "Wing_Tip_002",
+        "Wing_Tip_003",
+        "Wing_Tip_004",
+        "Wing_Tip_005",
+        "Wing_Tip_006",
+        "Wing_Tip_007",
+        "Wing_Tip_008"
+      ],
+      "Aileron": [
+        "Wing_Airleon_001",
+        "Wing_Airleon_002",
+        "Wing_Airleon_003",
+        "Wing_Airleon_004",
+        "Wing_Airleon_005",
+        "Wing_Airleon_006",
+        "Wing_Airleon_007",
+        "Wing_Airleon_008"
+      ]
+    },
+    "firstNames": [
+      "Roc",
+      "Aether"
+    ],
+    "lastNames": [
+      "Aviator",
+      "Navigator"
+    ]
+  },
+  {
+    "part": "modularCannon",
+    "group": "cannon",
+    "secondsToCraft": 15,
+    "rarity": "Exotic",
+    "stats": [
+      "hpStat",
+      "range",
+      "rateOfFire",
+      "overheatLimit"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 120,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Barrel",
+        "material": "Metal",
+        "amount": 80,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Ammo Loader",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Firing Mechanism",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Mount": [
+        "Cannon_Mount_001",
+        "Cannon_Mount_002",
+        "Cannon_Mount_003",
+        "Cannon_Mount_004",
+        "Cannon_Mount_005",
+        "Cannon_Mount_006",
+        "Cannon_Mount_007",
+        "Cannon_Mount_008"
+      ],
+      "Body": [
+        "Cannon_Body_011",
+        "Cannon_Body_012",
+        "Cannon_Body_013",
+        "Cannon_Body_014"
+      ],
+      "Barrel": [
+        "Cannon_Barrel_001",
+        "Cannon_Barrel_002",
+        "Cannon_Barrel_003",
+        "Cannon_Barrel_004",
+        "Cannon_Barrel_005",
+        "Cannon_Barrel_006",
+        "Cannon_Barrel_007",
+        "Cannon_Barrel_008"
+      ],
+      "AmmoBox": [
+        "Cannon_Ammo_Box_001",
+        "Cannon_Ammo_Box_002",
+        "Cannon_Ammo_Box_003",
+        "Cannon_Ammo_Box_004",
+        "Cannon_Ammo_Box_005",
+        "Cannon_Ammo_Box_006",
+        "Cannon_Ammo_Box_007",
+        "Cannon_Ammo_Box_008",
+        "Cannon_Ammo_Box_009",
+        "Cannon_Ammo_Box_010",
+        "Cannon_Ammo_Box_011"
+      ]
+    },
+    "firstNames": [
+      "Tempest",
+      "Dread"
+    ],
+    "lastNames": [
+      "Mortar",
+      "Howitzer",
+      "Bombard"
+    ]
+  },
+  {
+    "part": "modularSwivelGun",
+    "group": "swivelGun",
+    "secondsToCraft": 10,
+    "rarity": "Exotic",
+    "stats": [
+      "hpStat",
+      "range",
+      "choke",
+      "rateOfFire",
+      "overheatLimit"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Barrel",
+        "material": "Metal",
+        "amount": 50,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Ammo Loader",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Firing Mechanism",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Mount": [
+        "Swivel_Gun_Mount_001",
+        "Swivel_Gun_Mount_002",
+        "Swivel_Gun_Mount_003",
+        "Swivel_Gun_Mount_004",
+        "Swivel_Gun_Mount_005"
+      ],
+      "Body": [
+        "Swivel_Gun_Body_001",
+        "Swivel_Gun_Body_002",
+        "Swivel_Gun_Body_003",
+        "Swivel_Gun_Body_004",
+        "Swivel_Gun_Body_005",
+        "Swivel_Gun_Body_006"
+      ],
+      "Barrel": [
+        "Swivel_Gun_Barrel_001",
+        "Swivel_Gun_Barrel_002",
+        "Swivel_Gun_Barrel_003",
+        "Swivel_Gun_Barrel_004",
+        "Swivel_Gun_Barrel_005",
+        "Swivel_Gun_Barrel_006",
+        "Swivel_Gun_Barrel_007",
+        "Swivel_Gun_Barrel_008"
+      ],
+      "AmmoBox": [
+        "Swivel_Gun_Ammo_Box_001",
+        "Swivel_Gun_Ammo_Box_002",
+        "Swivel_Gun_Ammo_Box_003",
+        "Swivel_Gun_Ammo_Box_004",
+        "Swivel_Gun_Ammo_Box_005",
+        "Swivel_Gun_Ammo_Box_006"
+      ]
+    },
+    "firstNames": [
+      "Tempest",
+      "Dread"
+    ],
+    "lastNames": [
+      "Repeater",
+      "Scattergun",
+      "Rotary"
+    ]
+  },
+  {
+    "part": "modularEngine",
+    "group": "engine",
+    "secondsToCraft": 15,
+    "rarity": "Legendary",
+    "stats": [
+      "hpStat",
+      "power",
+      "boost",
+      "fuelEfficiency",
+      "overheatLimit"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 130,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Mechanical Internals",
+        "material": "Metal",
+        "amount": 54,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Combustion Internals",
+        "material": "Metal",
+        "amount": 64,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Propeller",
+        "material": "Metal",
+        "amount": 90,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Body": [
+        "Engine_Body_032",
+        "Engine_Body_033",
+        "Engine_Body_034",
+        "Engine_Body_035",
+        "Engine_Body_036",
+        "Engine_Body_037",
+        "Engine_Body_038",
+        "Engine_Body_039"
+      ],
+      "Head": [
+        "Engine_Head_Turbine_001",
+        "Engine_Head_Turbine_002",
+        "Engine_Head_Turbine_003"
+      ],
+      "Prop": [
+        "Engine_Propeller_Turbine_001",
+        "Engine_Propeller_Turbine_002",
+        "Engine_Propeller_Turbine_003",
+        "Engine_Propeller_Turbine_004",
+        "Engine_Propeller_Turbine_005",
+        "Engine_Propeller_Turbine_006",
+        "Engine_Propeller_Turbine_007",
+        "Engine_Propeller_Turbine_008",
+        "Engine_Propeller_Turbine_009",
+        "Engine_Propeller_Turbine_010",
+        "Engine_Propeller_Turbine_011",
+        "Engine_Propeller_Turbine_012"
+      ]
+    },
+    "firstNames": [
+      "Godfellow",
+      "Apotheus",
+      "Sunstream",
+      "Ironforge"
+    ],
+    "lastNames": [
+      "Cloudchaser",
+      "Starcaster"
+    ]
+  },
+  {
+    "part": "modularWing",
+    "group": "wing",
+    "secondsToCraft": 10,
+    "rarity": "Legendary",
+    "stats": [
+      "hpStat",
+      "power",
+      "airBrake"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 100,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Aileron",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Mechanical Internals",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Connector": [
+        "Wing_Connector_001",
+        "Wing_Connector_002",
+        "Wing_Connector_003",
+        "Wing_Connector_004",
+        "Wing_Connector_005",
+        "Wing_Connector_006"
+      ],
+      "Body": [
+        "Wing_Body_017",
+        "Wing_Body_018",
+        "Wing_Body_019",
+        "Wing_Body_020",
+        "Wing_Body_021"
+      ],
+      "Tip": [
+        "Wing_Tip_001",
+        "Wing_Tip_002",
+        "Wing_Tip_003",
+        "Wing_Tip_004",
+        "Wing_Tip_005",
+        "Wing_Tip_006",
+        "Wing_Tip_007",
+        "Wing_Tip_008"
+      ],
+      "Aileron": [
+        "Wing_Airleon_001",
+        "Wing_Airleon_002",
+        "Wing_Airleon_003",
+        "Wing_Airleon_004",
+        "Wing_Airleon_005",
+        "Wing_Airleon_006",
+        "Wing_Airleon_007",
+        "Wing_Airleon_008"
+      ]
+    },
+    "firstNames": [
+      "Roc",
+      "Aether"
+    ],
+    "lastNames": [
+      "Aviator",
+      "Navigator"
+    ]
+  },
+  {
+    "part": "modularCannon",
+    "group": "cannon",
+    "secondsToCraft": 15,
+    "rarity": "Legendary",
+    "stats": [
+      "hpStat",
+      "range",
+      "rateOfFire",
+      "overheatLimit"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 120,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Barrel",
+        "material": "Metal",
+        "amount": 80,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Ammo Loader",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Firing Mechanism",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Mount": [
+        "Cannon_Mount_001",
+        "Cannon_Mount_002",
+        "Cannon_Mount_003",
+        "Cannon_Mount_004",
+        "Cannon_Mount_005",
+        "Cannon_Mount_006",
+        "Cannon_Mount_007",
+        "Cannon_Mount_008"
+      ],
+      "Body": [
+        "Cannon_Body_015",
+        "Cannon_Body_016",
+        "Cannon_Body_017",
+        "Cannon_Body_018"
+      ],
+      "Barrel": [
+        "Cannon_Barrel_001",
+        "Cannon_Barrel_002",
+        "Cannon_Barrel_003",
+        "Cannon_Barrel_004",
+        "Cannon_Barrel_005",
+        "Cannon_Barrel_006",
+        "Cannon_Barrel_007",
+        "Cannon_Barrel_008"
+      ],
+      "AmmoBox": [
+        "Cannon_Ammo_Box_001",
+        "Cannon_Ammo_Box_002",
+        "Cannon_Ammo_Box_003",
+        "Cannon_Ammo_Box_004",
+        "Cannon_Ammo_Box_005",
+        "Cannon_Ammo_Box_006",
+        "Cannon_Ammo_Box_007",
+        "Cannon_Ammo_Box_008",
+        "Cannon_Ammo_Box_009",
+        "Cannon_Ammo_Box_010",
+        "Cannon_Ammo_Box_011"
+      ]
+    },
+    "firstNames": [
+      "Tempest",
+      "Dread"
+    ],
+    "lastNames": [
+      "Mortar",
+      "Howitzer",
+      "Bombard"
+    ]
+  },
+  {
+    "part": "modularSwivelGun",
+    "group": "swivelGun",
+    "secondsToCraft": 10,
+    "rarity": "Legendary",
+    "stats": [
+      "hpStat",
+      "range",
+      "choke",
+      "rateOfFire",
+      "overheatLimit"
+    ],
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Barrel",
+        "material": "Metal",
+        "amount": 50,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Ammo Loader",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Firing Mechanism",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      }
+    ],
+    "modules": {
+      "Mount": [
+        "Swivel_Gun_Mount_001",
+        "Swivel_Gun_Mount_002",
+        "Swivel_Gun_Mount_003",
+        "Swivel_Gun_Mount_004",
+        "Swivel_Gun_Mount_005"
+      ],
+      "Body": [
+        "Swivel_Gun_Body_001",
+        "Swivel_Gun_Body_002",
+        "Swivel_Gun_Body_003",
+        "Swivel_Gun_Body_004",
+        "Swivel_Gun_Body_005",
+        "Swivel_Gun_Body_006"
+      ],
+      "Barrel": [
+        "Swivel_Gun_Barrel_001",
+        "Swivel_Gun_Barrel_002",
+        "Swivel_Gun_Barrel_003",
+        "Swivel_Gun_Barrel_004",
+        "Swivel_Gun_Barrel_005",
+        "Swivel_Gun_Barrel_006",
+        "Swivel_Gun_Barrel_007",
+        "Swivel_Gun_Barrel_008"
+      ],
+      "AmmoBox": [
+        "Swivel_Gun_Ammo_Box_001",
+        "Swivel_Gun_Ammo_Box_002",
+        "Swivel_Gun_Ammo_Box_003",
+        "Swivel_Gun_Ammo_Box_004",
+        "Swivel_Gun_Ammo_Box_005",
+        "Swivel_Gun_Ammo_Box_006"
+      ]
+    },
+    "firstNames": [
+      "Tempest",
+      "Dread"
+    ],
+    "lastNames": [
+      "Repeater",
+      "Scattergun",
+      "Rotary"
+    ]
+  }
+]
