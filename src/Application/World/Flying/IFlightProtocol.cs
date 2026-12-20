@@ -20,7 +20,7 @@ public interface IFlightProtocol
     ComponentPayload DescribeLevers(Steering steering);
 
     /// <summary>Where the ship is and where it is going.</summary>
-    IReadOnlyList<ComponentPayload> DescribeMotion(ShipEntity ship, BodyMotion motion);
+    IReadOnlyList<ComponentPayload> DescribeMotion(ShipEntity ship, BodyMotion motion, DateTimeOffset moment);
 
     /// <summary>What a part that takes part in the flight is doing. Empty for other parts.</summary>
     IReadOnlyList<ComponentPayload> DescribeWork(ShipPartEntity part);

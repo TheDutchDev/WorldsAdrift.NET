@@ -21,6 +21,14 @@ public sealed class PlayerEntity(EntityId id, Character character, WorldPosition
 
     public HullDesigns HullDesigns { get; } = hullDesigns;
 
+    public Health Health { get; } = new();
+
+    /// <summary>
+    /// Whether the player was revived, but is not yet at the place where that happens. Until then, the client still tells
+    /// where the player died.
+    /// </summary>
+    public bool IsComingBack { get; set; }
+
     /// <summary>The crafting function of the gauntlet.</summary>
     public Workbench Workbench { get; } = new(inventory);
 
@@ -37,6 +45,9 @@ public sealed class PlayerEntity(EntityId id, Character character, WorldPosition
     public ShipPartEntity? Lifting { get; set; }
 
     public int SelectedHotBarSlot { get; set; }
+
+    /// <summary>How often the firearm in the player's hand can shoot, or null when there is none.</summary>
+    public int? Ammunition { get; set; }
 
     /// <summary>Which part of which tree the salvage tool points at.</summary>
     public TreeAim TreeAim { get; set; } = TreeAim.None;

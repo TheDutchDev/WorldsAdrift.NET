@@ -28,7 +28,9 @@ internal sealed class SocialTemplates : IComponentTemplates
         catalog.Add((PlayerEntity player) => new ChatListener.Data(owner: player.Character.Uid.Value));
         catalog.AddForClient((PlayerEntity _) => new ChatSpeaker.Data());
         catalog.AddForClient((PlayerEntity _) => new NewChatListener.Data());
-        catalog.Add((PlayerEntity _) => new NewChatSpeaker.Data(relayId: new Option<GameEntityId>()));
+
+        // The server passes messages on itself. The client only needs an entity to address them to.
+        catalog.Add((PlayerEntity player) => new NewChatSpeaker.Data(relayId: player.Id.ToGame()));
         catalog.Add((PlayerEntity player) => new PlayerOnlineList.Data(onlinePlayerUids: [player.Character.Uid.Value]));
     }
 

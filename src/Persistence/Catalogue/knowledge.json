@@ -427,6 +427,9 @@
     "usesToUnlock": 1,
     "parents": [
       "Thuntomite Steak"
+    ],
+    "teaches": [
+      "mantaSteak"
     ]
   },
   {
@@ -697,6 +700,9 @@
     "usesToUnlock": 1,
     "parents": [
       "Campfire"
+    ],
+    "teaches": [
+      "thuntomiteSteak"
     ]
   },
   {

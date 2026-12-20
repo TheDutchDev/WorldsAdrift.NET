@@ -44,6 +44,8 @@ public sealed class RunningServer : WebApplicationFactory<Program>
         .UseSetting("Storage:ShipFile", Path.Combine(_dataDirectory, ShipFile))
         .UseSetting("Storage:HullDesignFile", Path.Combine(_dataDirectory, "hull-designs.json"))
         .UseSetting("World:StartingItems:torch", "1")
+        .UseSetting("World:StartingItems:pistol", "1")
+        .UseSetting("World:StartingItems:pistolBullets", "5")
         .UseSetting("World:StartingItems:makeshiftStorage", "1")
         .UseSetting("World:StartingItems:campfire", "1")
         .UseSetting("World:StartingItems:craftingStation", "1")

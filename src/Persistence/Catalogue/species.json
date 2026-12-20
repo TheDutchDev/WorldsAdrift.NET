@@ -1,0 +1,36 @@
+[
+  {
+    "id": "mantaRay",
+    "name": "Manta Ray",
+    "description": "Flies in small groups and does not like visitors.",
+    "prefab": "MantaRay",
+    "body": "mantaRay",
+    "habitat": "Sky",
+    "herds": 2,
+    "herdSize": 3,
+    "health": 150,
+    "cruisingSpeed": 6,
+    "topSpeed": 12,
+    "agility": 9,
+    "territoryRadius": 10,
+    "retreatDistance": 25,
+    "meat": "mantaMeat"
+  },
+  {
+    "id": "thuntomite",
+    "name": "Thuntomite",
+    "description": "Lives in trees. Peaceful, as long as nobody cuts those.",
+    "prefab": "Beetle",
+    "body": "thuntomite",
+    "habitat": "Trees",
+    "herds": 5,
+    "herdSize": 2,
+    "health": 80,
+    "cruisingSpeed": 3,
+    "topSpeed": 8,
+    "agility": 8,
+    "territoryRadius": 0,
+    "retreatDistance": 12,
+    "meat": "thuntomiteMeat"
+  }
+]

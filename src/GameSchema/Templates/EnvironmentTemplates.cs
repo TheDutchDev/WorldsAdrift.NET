@@ -7,6 +7,7 @@ using Bossa.Travellers.World;
 using Improbable.Math;
 using Improbable.Worker;
 using WorldsAdrift.Domain.World;
+using WorldsAdrift.Domain.World.Weather;
 
 namespace WorldsAdrift.GameSchema.Templates;
 
@@ -19,6 +20,7 @@ internal sealed class EnvironmentTemplates : IComponentTemplates
     {
         AddToPlayersAndIslands(catalog, _ => new WorldData.Data(NoEntity.Id, time: 0.15f, timeRate: 1, days: 1));
         AddToPlayersAndIslands(catalog, _ => new FSimTimeState.Data(fsimTime: 0.15f, ServerName, epochTime: 0));
+        catalog.Add((WeatherCellEntity cell) => WeatherProtocol.StateOf(cell.Breeze));
         AddToPlayersAndIslands(catalog, _ => new RadialStormState.Data(weight: 0));
         AddToPlayersAndIslands(catalog, _ => new GamePropertiesState.Data(properties: []));
         AddToPlayersAndIslands(catalog, _ => new GsimEventAuditState.Data(auditEventCounts: []));

@@ -1,5 +1,5 @@
 using System.Numerics;
-using WorldsAdrift.Domain.World.Ships;
+using WorldsAdrift.Domain.World;
 
 namespace WorldsAdrift.Persistence;
 

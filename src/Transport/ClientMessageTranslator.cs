@@ -30,6 +30,12 @@ internal sealed class ClientMessageTranslator(IWorldEventQueue events, ILogger<C
             events.Enqueue(new ComponentUpdateReceived(client, new EntityId(update.EntityId), payload));
         }
 
+        if (message.BeginCommand is { Request.EntityCommandRequest: { Endpoint: { } endpoint } request } command)
+        {
+            ComponentPayload payload = new(new ComponentId(endpoint.ComponentId), request.Payload.ToByteArray());
+            events.Enqueue(new CommandReceived(client, command.RequestId, new EntityId(endpoint.EntityId), payload));
+        }
+
         if (message.WorkerLogMessage is { } log)
         {
             logger.LogDebug("Client {Client} reports: {Message}", client.Value, log.RenderedMessage);

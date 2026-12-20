@@ -3,6 +3,7 @@ using WorldsAdrift.Application;
 using WorldsAdrift.Application.Characters;
 using WorldsAdrift.Application.Events;
 using WorldsAdrift.Application.World;
+using WorldsAdrift.Application.World.Creatures;
 using WorldsAdrift.Application.World.Inventories;
 using WorldsAdrift.Application.World.Physics;
 using WorldsAdrift.Application.World.Resources;
@@ -11,6 +12,7 @@ using WorldsAdrift.Domain.Characters;
 using WorldsAdrift.Domain.Crafting;
 using WorldsAdrift.Domain.Items;
 using WorldsAdrift.Domain.Ships;
+using WorldsAdrift.Domain.World.Creatures;
 using WorldsAdrift.Domain.World.Islands;
 using WorldsAdrift.Domain.World.Physics;
 using WorldsAdrift.Domain.World.Placed;
@@ -40,7 +42,8 @@ internal static class ServiceRegistration
     public static IServiceCollection AddWorldServer(this IServiceCollection services, IConfiguration configuration) => services
         .AddWorld(
             configuration.GetSection("World").Get<WorldOptions>() ?? new WorldOptions(),
-            configuration.GetSection("Resources").Get<ResourceOptions>() ?? new ResourceOptions())
+            configuration.GetSection("Resources").Get<ResourceOptions>() ?? new ResourceOptions(),
+            configuration.GetSection("Creatures").Get<CreatureOptions>() ?? new CreatureOptions())
         .AddGameSchema()
         .AddSingleton<IItemCatalog, ItemCatalog>()
         .AddSingleton<IShipPartCatalog, ShipPartCatalog>()
@@ -50,6 +53,7 @@ internal static class ServiceRegistration
         .AddSingleton<ITreeCatalog, TreeCatalog>()
         .AddSingleton<IRockCatalog, RockCatalog>()
         .AddSingleton<IBodyCatalog, BodyCatalog>()
+        .AddSingleton<ISpeciesCatalog, SpeciesCatalog>()
         .AddSingleton<IIslandLayouts, IslandLayouts>()
         .AddSingleton<IIslandTerrain>(_ => new IslandTerrain(GameDirectory.Find(configuration)))
         .AddSingleton<IPhysicsEngine, BepuPhysicsEngine>()

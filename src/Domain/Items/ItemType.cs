@@ -25,6 +25,12 @@ public sealed record ItemType(string Id, string Name, string Category, string Ic
     /// <summary>How the item can be put down, or null when it cannot.</summary>
     public Placement? Placement { get; init; }
 
+    /// <summary>What it does as a weapon, or null when it is none.</summary>
+    public Firearm? Firearm { get; init; }
+
+    /// <summary>What it does when it is used up, or null when it cannot be.</summary>
+    public Meal? Meal { get; init; }
+
     public string Description { get; init; } = string.Empty;
 
     public int Rarity { get; init; }

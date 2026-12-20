@@ -69,14 +69,15 @@ public sealed class CraftingTests : IAsyncLifetime
             events.AddRange(update.craftingStarted.Select(started => $"started {started.schematicId} {started.readyInSeconds}"));
             events.AddRange(update.craftingCompleted.Select(completed => $"completed {completed.schematicId}"));
         });
+        int before = AmountOf(Bullets);
         Choose(Bullets);
         AddIron();
 
         Ask(new PlayerCraftingInteractionState.Update().AddStartPlayerCrafting(new StartPlayerCrafting()));
         Assert.Equal([$"started {Bullets} 3"], events);
-        Assert.Equal(0, AmountOf(Bullets));
+        Assert.Equal(before, AmountOf(Bullets));
 
-        _client.WaitUntil(() => AmountOf(Bullets) > 0, "the crafted bullets");
+        _client.WaitUntil(() => AmountOf(Bullets) > before, "the crafted bullets");
         Assert.Equal([$"started {Bullets} 3", $"completed {Bullets}"], events);
         Assert.Equal(0, Workbench.slottedMaterials[0].amount);
     }

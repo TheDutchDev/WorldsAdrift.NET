@@ -29,7 +29,7 @@ internal sealed class FakeFlightProtocol : IFlightProtocol
 
     public ComponentPayload DescribeLevers(Steering steering) => new(new ComponentId(1111), []);
 
-    public IReadOnlyList<ComponentPayload> DescribeMotion(ShipEntity ship, BodyMotion motion) => [new(Motion, [])];
+    public IReadOnlyList<ComponentPayload> DescribeMotion(ShipEntity ship, BodyMotion motion, DateTimeOffset moment) => [new(Motion, [])];
 
     public IReadOnlyList<ComponentPayload> DescribeWork(ShipPartEntity part) => [];
 }

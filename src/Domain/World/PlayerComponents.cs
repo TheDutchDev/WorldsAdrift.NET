@@ -24,6 +24,12 @@ public static class PlayerComponents
     /// <summary>MultitoolSalvagerState: what the player hits with the salvage tool.</summary>
     public static ComponentId Salvager { get; } = new(2106);
 
+    /// <summary>PistolState: whether the player fires.</summary>
+    public static ComponentId Firing { get; } = new(1096);
+
+    /// <summary>ShotValidationRequestState: what the player's bullets hit.</summary>
+    public static ComponentId BulletImpact { get; } = new(1247);
+
     /// <summary>TreeCutterState: which part of a tree the salvage tool points at.</summary>
     public static ComponentId TreeAim { get; } = new(1037);
 
@@ -50,6 +56,15 @@ public static class PlayerComponents
 
     /// <summary>ShipControlInput: how the player moves the levers of the helm.</summary>
     public static ComponentId Steering { get; } = new(1111);
+
+    /// <summary>TransformState: where the player is.</summary>
+    public static ComponentId Movement { get; } = new(190602);
+
+    /// <summary>ImpactState: how hard the player falls or is hit.</summary>
+    public static ComponentId Impact { get; } = new(1078);
+
+    /// <summary>RespawnClientState: where a dead player wants to come back.</summary>
+    public static ComponentId Revival { get; } = new(1093);
 
     /// <summary>LogoutState: the client asks to leave the world through it.</summary>
     public static ComponentId LogoutRequest { get; } = new(1145);

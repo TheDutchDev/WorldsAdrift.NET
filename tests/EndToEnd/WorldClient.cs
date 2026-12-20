@@ -89,6 +89,15 @@ public sealed class WorldClient : IDisposable
     public void Send<TComponent>(EntityId entity, IComponentUpdate<TComponent> update, bool legacyCallbacks = true)
         where TComponent : IComponentMetaclass => _connection.SendComponentUpdate(entity, update, legacyCallbacks);
 
+    public void Command<TCommand>(EntityId target, ICommandRequest<TCommand> command) where TCommand : ICommandMetaclass, new() =>
+        _connection.SendCommandRequest(target, command, (uint)Patience.TotalMilliseconds);
+
+    public void OnAnswer<TCommand>(Action handle) where TCommand : ICommandMetaclass, new() =>
+        _view.OnCommandResponse<TCommand>(answer => Assert.Equal(StatusCode.Success, Answered(answer.StatusCode, handle)));
+
+    public void OnCommand<TCommand>(Action<ICommandRequest<TCommand>> handle) where TCommand : ICommandMetaclass, new() =>
+        _view.OnCommandRequest<TCommand>(command => handle(command.Request));
+
     public void WaitUntil(Func<bool> condition, string what)
     {
         Stopwatch waited = Stopwatch.StartNew();
@@ -112,6 +121,12 @@ public sealed class WorldClient : IDisposable
     {
         _view.Dispose();
         _connection.Dispose();
+    }
+
+    private static StatusCode Answered(StatusCode status, Action handle)
+    {
+        handle();
+        return status;
     }
 
     private static ConnectionParameters Parameters(string workerType, byte streamCount, Dictionary<string, string> metadata) => new()

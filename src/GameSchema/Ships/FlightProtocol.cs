@@ -11,7 +11,7 @@ using WorldsAdrift.Domain.World.Ships.Flight;
 
 namespace WorldsAdrift.GameSchema.Ships;
 
-internal sealed class FlightProtocol(ControlPoints points) : IFlightProtocol
+internal sealed class FlightProtocol : IFlightProtocol
 {
     /// <summary>The client shows the engines at their best when this is 1.</summary>
     private const float Unchanged = 1;
@@ -85,9 +85,9 @@ internal sealed class FlightProtocol(ControlPoints points) : IFlightProtocol
 
     public ComponentPayload DescribeLevers(Steering steering) => Payload.Of(LeversOf(steering).ToUpdate());
 
-    public IReadOnlyList<ComponentPayload> DescribeMotion(ShipEntity ship, BodyMotion motion) =>
+    public IReadOnlyList<ComponentPayload> DescribeMotion(ShipEntity ship, BodyMotion motion, DateTimeOffset moment) =>
     [
-        Payload.Of(new SSPPredictedMotionState.Update().SetLatestControlPoint(points.For(motion))),
+        Payload.Of(new SSPPredictedMotionState.Update().SetLatestControlPoint(ControlPoints.For(motion, moment))),
         Payload.Of(Transforms.ChangeOf(ship, isAtRest: ship.Dock is not null)),
         Payload.Of(TankOf(ship).ToUpdate()),
     ];

@@ -4,6 +4,7 @@ using Bossa.Travellers.Items;
 using Bossa.Travellers.Player;
 using Improbable;
 using Improbable.Corelib.Math;
+using Improbable.Corelibrary.Transforms;
 using Improbable.Math;
 
 namespace WorldsAdrift.EndToEnd;
@@ -41,6 +42,20 @@ public sealed class Islander
         _client.WaitUntil(() => EntitiesOf(prefab).Except(before).Any(), "the placed item");
         _client.WaitUntil(() => ItemsIn(Entity).All(carried => carried.itemId != item), "the item to leave the inventory");
         return EntitiesOf(prefab).Except(before).Single();
+    }
+
+    public void Hold(string itemType)
+    {
+        int item = ItemsIn(Entity).Single(item => item.itemTypeId == itemType).itemId;
+        _client.Send(Entity, new InventoryModificationState.Update().AddAssignToHotBar(new AssignToHotBar(item, HotBarSlot, false)));
+        _client.Send(Entity, new InteractAgentState.Update().SetSelectedHotbar(HotBarSlot));
+    }
+
+    public void StandBy(EntityId entity)
+    {
+        _client.WaitForAuthority<TransformState>(Entity);
+        _client.Send(Entity, new TransformState.Update().SetLocalPosition(
+            ((TransformState.Data)_client.WaitForComponent<TransformState>(entity)).Value.localPosition));
     }
 
     public void Open(EntityId place)

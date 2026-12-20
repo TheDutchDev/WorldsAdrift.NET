@@ -3,6 +3,7 @@ using Bossa.Travellers.Interact;
 using Bossa.Travellers.Inventory;
 using Bossa.Travellers.Items;
 using Bossa.Travellers.Player;
+using Bossa.Travellers.Salvaging;
 using Improbable;
 
 namespace WorldsAdrift.EndToEnd;
@@ -43,6 +44,17 @@ public sealed class PlacingTests : IAsyncLifetime
 
         _client.Send(_islander.Entity, new InteractAgentState.Update().AddReleaseInteraction(new ReleaseInteraction(box)));
         _client.WaitUntil(() => !_islander.UseOf(box).inUseBy.IsValid(), "the box to be closed");
+    }
+
+    /// <summary>The client fails at salvaging something that is made of nothing.</summary>
+    [Fact]
+    public void A_placed_item_is_made_of_itself()
+    {
+        EntityId box = _islander.Place("makeshiftStorage", "MakeshiftStorage");
+
+        SalvageAndRepairStateData condition = ((SalvageAndRepairState.Data)_client.WaitForComponent<SalvageAndRepairState>(box)).Value;
+
+        Assert.Equal("makeshiftStorage", Assert.Single(condition.originalMaterials).rawMaterial.materialTypeId);
     }
 
     [Theory]

@@ -9,14 +9,12 @@ namespace WorldsAdrift.GameSchema.Templates;
 /// <summary>Health, dying and leaving, and the activation state that ends the loading screen.</summary>
 internal sealed class LifecycleTemplates : IComponentTemplates
 {
-    private const int MaxHealth = 200;
-
     public void AddTo(ComponentTemplateCatalog catalog)
     {
-        catalog.Add((PlayerEntity _) => new HealthState.Data(
-            health: MaxHealth,
-            maxHealth: MaxHealth,
-            alive: true,
+        catalog.Add((PlayerEntity player) => new HealthState.Data(
+            health: player.Health.Points,
+            maxHealth: Health.Full,
+            alive: player.Health.IsAlive,
             invulnerableTime: 0,
             autoRecover: true,
             entitiesToNotifyOfDeath: [],

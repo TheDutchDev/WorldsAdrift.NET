@@ -37,6 +37,21 @@ internal static class TestItems
         Placement = new Placement(PlacementKind.Shipyard, "ShipyardOnGround", SecondsToPlace: 3),
     };
 
+    public static ItemType Pistol { get; } = new("pistol", "Pistol", "Equipment", "pistol", Width: 3, Height: 2)
+    {
+        FitsHotBar = true,
+        Firearm = new Firearm("bullets", Damage: 23, Range: 30),
+    };
+
+    public static ItemType Bullets { get; } = new("bullets", "Bullets", "Equipment", "bullets", Width: 1, Height: 1, StackLimit: 20);
+
+    public static ItemType Steak { get; } = new("steak", "Steak", "Food", "steak", Width: 2, Height: 2, StackLimit: 10)
+    {
+        FitsHotBar = true,
+        HeldPrefab = "Food",
+        Meal = new Meal(Health: 40, SecondsToEat: 3),
+    };
+
     public static ItemType Shirt { get; } = new("shirt", "Shirt", "Clothing", "shirt", Width: 2, Height: 3) { Slot = WearableSlot.Body };
 
     public static ItemType Jacket { get; } = new("jacket", "Jacket", "Clothing", "jacket", Width: 2, Height: 3) { Slot = WearableSlot.Body };

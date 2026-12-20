@@ -2023,5 +2023,39 @@
         "icon": "atlas/1x2_atlas_shard"
       }
     ]
+  },
+  {
+    "id": "thuntomiteSteak",
+    "title": "Thuntomite Steak",
+    "group": "cooking",
+    "place": "Fire",
+    "secondsToCraft": 10,
+    "produces": "thuntomiteSteak",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Meat",
+        "material": "thuntomiteMeat",
+        "amount": 1,
+        "icon": "foods/2x2_beetle_steak_raw"
+      }
+    ]
+  },
+  {
+    "id": "mantaSteak",
+    "title": "Manta Steak",
+    "group": "cooking",
+    "place": "Fire",
+    "secondsToCraft": 10,
+    "produces": "mantaSteak",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Meat",
+        "material": "mantaMeat",
+        "amount": 1,
+        "icon": "foods/2x2_manta_steak_raw"
+      }
+    ]
   }
 ]

@@ -7,15 +7,17 @@ namespace WorldsAdrift.Domain.World;
 /// <summary>Everything that exists. The client treats ids below 1 as invalid, so the island starts at 1.</summary>
 public sealed class GameWorld
 {
-    private readonly WorldPosition _spawnPoint;
     private readonly Dictionary<EntityId, WorldEntity> _entities = [];
     private long _lastId;
 
     public GameWorld(Prefab islandPrefab, WorldPosition spawnPoint)
     {
-        _spawnPoint = spawnPoint;
+        SpawnPoint = spawnPoint;
         Island = Add(id => new IslandEntity(id, islandPrefab, WorldPosition.Origin));
     }
+
+    /// <summary>Where players begin, and where they come back after dying.</summary>
+    public WorldPosition SpawnPoint { get; }
 
     public IslandEntity Island { get; }
 
@@ -23,7 +25,7 @@ public sealed class GameWorld
 
     public PlayerEntity CreatePlayer(
         EntityId id, Character character, Inventory inventory, Knowledge knowledge, HullDesigns hullDesigns) =>
-        new(id, character, _spawnPoint, inventory, knowledge, hullDesigns);
+        new(id, character, SpawnPoint, inventory, knowledge, hullDesigns);
 
     public TEntity Add<TEntity>(Func<EntityId, TEntity> create) where TEntity : WorldEntity
     {

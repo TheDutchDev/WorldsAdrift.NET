@@ -18,6 +18,7 @@ internal sealed class ToolTemplates : IComponentTemplates
 {
     private const int SalvagerDamage = 10;
     private const float SalvagerReachInMetres = 15;
+    private const float PistolRangeInMetres = 30;
 
     public void AddTo(ComponentTemplateCatalog catalog)
     {
@@ -56,7 +57,7 @@ internal sealed class ToolTemplates : IComponentTemplates
 
     private static void AddWeapons(ComponentTemplateCatalog catalog)
     {
-        catalog.AddForClient((PlayerEntity _) => new PistolState.Data(isVisible: false, range: 0));
+        catalog.AddForClient((PlayerEntity _) => new PistolState.Data(isVisible: false, range: PistolRangeInMetres));
         catalog.Add((PlayerEntity _) => new PlayerPistolState.Data(RangedWeaponTypes.Undefined, ammo: 0));
         catalog.AddForClient((PlayerEntity _) => new ShotValidationRequestState.Data());
         catalog.Add((PlayerEntity _) => new ShotValidationResponseState.Data());

@@ -8,7 +8,7 @@ namespace WorldsAdrift.GameSchema.Ships;
 /// The points through which the client moves a ship. Each says where the ship is going to be a moment later, so that the client
 /// already knows where to go when that moment comes.
 /// </summary>
-internal sealed class ControlPoints(TimeProvider time)
+internal static class ControlPoints
 {
     /// <summary>The client ignores points for a while when the server that sends them seems to change. There is only one.</summary>
     private const int Server = 2;
@@ -18,11 +18,11 @@ internal sealed class ControlPoints(TimeProvider time)
     /// <summary>The client counts milliseconds from here.</summary>
     private static readonly DateTimeOffset Epoch = new(2018, 3, 1, 0, 0, 0, TimeSpan.Zero);
 
-    public ShipControlPoint For(BodyMotion motion)
+    public static ShipControlPoint For(BodyMotion motion, DateTimeOffset moment)
     {
         WorldPosition position = motion.Position + (motion.Velocity * (float)Ahead.TotalSeconds);
         return new ShipControlPoint(
-            (long)(time.GetUtcNow() + Ahead - Epoch).TotalMilliseconds,
+            (long)(moment + Ahead - Epoch).TotalMilliseconds,
             position.ToCoordinates(),
             motion.Rotation.ToPacked(),
             motion.Velocity.ToGame(),

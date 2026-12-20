@@ -1,10 +1,7 @@
 using Bossa.Travellers.Blight;
-using Bossa.Travellers.Craftingstation;
 using Bossa.Travellers.Interact;
 using Bossa.Travellers.Items;
 using Bossa.Travellers.Materials;
-using Bossa.Travellers.Salvaging;
-using Improbable.Collections;
 using WorldsAdrift.Domain.World.Resources;
 
 namespace WorldsAdrift.GameSchema.Templates;
@@ -22,21 +19,9 @@ internal sealed class ResourceTemplates : IComponentTemplates
 
     private static void AddMaterials(ComponentTemplateCatalog catalog)
     {
-        catalog.Add((ResourceEntity resource) => new SalvageAndRepairState.Data(
-            itemTypeId: resource.Material.Type.Id,
-            salvageDamagePerPeriod: 1,
-            repairAmountPerPeriod: 0,
-            repairToSalvageRatio: 0,
-            period: 1,
-            isRepairable: false,
-            isSalvageable: true,
-            isSalvageableStatus: string.Empty,
-            originalMaterials: [new SlottedMaterial(0, ToGame(resource.Material), amount: 1, new Option<RawMaterial>())],
-            destroyOnSalvageComplete: true,
-            salvageRatio: 1,
-            casingQuality: new Option<float>()));
+        catalog.Add((ResourceEntity resource) => ConditionStates.Salvageable(resource.Material.Amount(1)));
         catalog.Add((ResourceEntity resource) => HealthOf(resource));
-        catalog.Add((ResourceEntity _) => new TrackedEntityLoadState.Data(timeOfDeath: new Option<long>()));
+        catalog.Add((ResourceEntity _) => ConditionStates.Lasting);
         catalog.Add((ResourceEntity resource) => new InteractiveState.Data(
             available: resource is IPickUp,
             inUseBy: NoEntity.Id,
@@ -78,6 +63,4 @@ internal sealed class ResourceTemplates : IComponentTemplates
         int maxHealth = resource is MetalDepositEntity ? MetalDepositEntity.MaxHealth : 1;
         return new ItemHealthState.Data(health, maxHealth, VulnerabilityState.Vulnerable, disableRepair: true);
     }
-
-    private static RawMaterial ToGame(Material material) => new(material.Type.Id, material.Quality, material.Type.Category, meta: []);
 }

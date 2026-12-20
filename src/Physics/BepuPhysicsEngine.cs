@@ -90,6 +90,13 @@ public sealed class BepuPhysicsEngine : IPhysicsEngine, IDisposable
 
     public BodyMotion? MotionOf(EntityId id) => _moving.TryGetValue(id, out MovingBody? body) ? MotionOf(body) : null;
 
+    public bool IsBlocked(WorldPosition from, WorldPosition to)
+    {
+        ObstacleSearch search = default;
+        _simulation.RayCast(from - WorldPosition.Origin, to - from, maximumT: 1, ref search);
+        return search.IsBlocked;
+    }
+
     public IReadOnlyDictionary<EntityId, BodyMotion> Advance(TimeSpan time)
     {
         _ahead += time < LongestAdvance ? time : LongestAdvance;

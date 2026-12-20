@@ -11,6 +11,8 @@ internal sealed class FakePhysicsEngine : IPhysicsEngine
 
     public Dictionary<EntityId, BodyModel> Falling { get; } = [];
 
+    public bool IsEverythingBlocked { get; set; }
+
     /// <summary>What the next step moves.</summary>
     public Dictionary<EntityId, BodyMotion> Moved { get; } = [];
 
@@ -27,6 +29,8 @@ internal sealed class FakePhysicsEngine : IPhysicsEngine
     public Dictionary<EntityId, Push> Pushed { get; } = [];
 
     public void Push(EntityId id, Push push) => Pushed[id] = push;
+
+    public bool IsBlocked(WorldPosition from, WorldPosition to) => IsEverythingBlocked;
 
     public BodyMotion? MotionOf(EntityId id) => Moved.TryGetValue(id, out BodyMotion? motion) ? motion : null;
 

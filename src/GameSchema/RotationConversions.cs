@@ -34,7 +34,25 @@ internal static class RotationConversions
         return new Quaternion32(packed);
     }
 
+    public static Rotation ToRotation(this Quaternion32 rotation)
+    {
+        uint packed = rotation.quaternion;
+        if (packed == Identity)
+        {
+            return Rotation.Identity;
+        }
+
+        float[] others = [.. Enumerable.Range(0, 3).Reverse().Select(index => Unpack(packed >> (index * BitsPerComponent)))];
+        float largest = MathF.Sqrt(Math.Max(0, 1 - others.Sum(component => component * component)));
+        var position = (int)(packed >> (3 * BitsPerComponent));
+        float[] components = [.. others[..position], largest, .. others[position..]];
+        return new Rotation(components[1], components[2], components[3], components[0]);
+    }
+
     /// <summary>No component but the largest can exceed the square root of one half. Values are even; an odd one means identity.</summary>
     private static uint Pack(float component) =>
         (uint)MathF.Round(Math.Clamp((component * MathF.Sqrt(2)) + 1, 0, 2) / 2 * (LargestValue / 2)) * 2;
+
+    private static float Unpack(uint packed) =>
+        (((packed & ((1 << BitsPerComponent) - 1)) / (float)LargestValue * 2) - 1) / MathF.Sqrt(2);
 }

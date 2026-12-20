@@ -17,7 +17,7 @@ using WorldsAdrift.GameSchema.Ships;
 namespace WorldsAdrift.GameSchema.Templates;
 
 /// <summary>Ship frames, and what they have in common with ship parts.</summary>
-internal sealed class ShipTemplates(ControlPoints points) : IComponentTemplates
+internal sealed class ShipTemplates(TimeProvider time) : IComponentTemplates
 {
     private const int FrameHealth = 2000;
 
@@ -37,7 +37,7 @@ internal sealed class ShipTemplates(ControlPoints points) : IComponentTemplates
     private void AddFlight(ComponentTemplateCatalog catalog)
     {
         catalog.Add((ShipEntity ship) => new SSPPredictedMotionState.Data(
-            extrapolate: true, points.For(BodyMotion.Still(ship.Position, ship.Rotation))));
+            extrapolate: true, ControlPoints.For(BodyMotion.Still(ship.Position, ship.Rotation), time.GetUtcNow())));
         catalog.Add((ShipEntity ship) => FlightProtocol.LeversOf(ship.Steering));
         catalog.Add((ShipEntity ship) => FlightProtocol.ControlsOf(ship));
         catalog.Add((ShipEntity ship) => new DockableState.Data(
@@ -61,35 +61,14 @@ internal sealed class ShipTemplates(ControlPoints points) : IComponentTemplates
         catalog.Add((TEntity entity) => new ItemHealthState.Data(
             describe(entity).Health, describe(entity).Health, VulnerabilityState.Vulnerable, disableRepair: false));
         catalog.Add((TEntity _) => new ItemHealthNormalizedState.Data(healthNormalized: 1));
-        catalog.Add((TEntity entity) => new SalvageAndRepairState.Data(
-            itemTypeId: entity.Prefab.Name,
-            salvageDamagePerPeriod: 1,
-            repairAmountPerPeriod: 0,
-            repairToSalvageRatio: 0,
-            period: 1,
-            isRepairable: true,
-            isSalvageable: entity is ShipPartEntity,
-            isSalvageableStatus: string.Empty,
-            originalMaterials: SlottedMaterials.Of(describe(entity).Materials),
-            destroyOnSalvageComplete: true,
-            salvageRatio: 1,
-            casingQuality: new Option<float>()));
+        catalog.Add((TEntity entity) => ConditionStates.Salvageable(
+            entity.Prefab.Name, SlottedMaterials.Of(describe(entity).Materials), isSalvageable: entity is ShipPartEntity, isRepairable: true));
         catalog.Add((TEntity entity) => new OriginalMassState.Data(describe(entity).Mass));
         catalog.Add((TEntity entity) => new ParentingMassAdderState.Data(describe(entity).Mass, reliable: true));
         catalog.Add((TEntity _) => new LightningStrikableState.Data());
         catalog.Add((TEntity _) => new Bossa.Travellers.Physical.RigidbodyCollisionReporterState.Data(
             new Bossa.Travellers.Physical.RollAndDragData(string.Empty, string.Empty, 0, 0, new Vector3f(0, 0, 0), 0, isRoll: false)));
-        catalog.Add((TEntity _) => new DeteriorateState.Data(
-            timeBecameAtRest: new Option<long>(),
-            isDeteriorating: false,
-            timeBeganDeterioration: new Option<long>(),
-            timeBeganSinking: new Option<long>(),
-            deteriorationRatio: 0,
-            sunkRatio: 0,
-            secondsToMaxDeteriorate: new Option<int>(),
-            isParentSinking: false,
-            sinkBeforeCleanup: false,
-            secondsToStartDeteriorate: new Option<int>()));
-        catalog.Add((TEntity _) => new TrackedEntityLoadState.Data(timeOfDeath: new Option<long>()));
+        catalog.Add((TEntity _) => ConditionStates.New);
+        catalog.Add((TEntity _) => ConditionStates.Lasting);
     }
 }

@@ -24,8 +24,8 @@ internal sealed class ComponentTemplateCatalog
         where TEntity : WorldEntity =>
         _templates.Add(new TypedComponentTemplate<TComponent, TEntity>(create, belongsToClient: false));
 
-    /// <summary>Adds a component that the controlling player's client decides about.</summary>
-    public void AddForClient<TComponent, TEntity>(Func<TEntity, IComponentData<TComponent>> create)
+    /// <summary>Adds a component that the controlling player's client decides about, under the same condition.</summary>
+    public void AddForClient<TComponent, TEntity>(Func<TEntity, IComponentData<TComponent>?> create)
         where TComponent : IComponentMetaclass
         where TEntity : WorldEntity =>
         _templates.Add(new TypedComponentTemplate<TComponent, TEntity>(create, belongsToClient: true));

@@ -2,23 +2,30 @@ using Microsoft.Extensions.DependencyInjection;
 using WorldsAdrift.Application;
 using WorldsAdrift.Application.Events;
 using WorldsAdrift.Application.World;
+using WorldsAdrift.Application.World.Chatting;
 using WorldsAdrift.Application.World.Crafting;
+using WorldsAdrift.Application.World.Creatures;
 using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Application.World.Flying;
 using WorldsAdrift.Application.World.HotBars;
 using WorldsAdrift.Application.World.Inventories;
 using WorldsAdrift.Application.World.Knowing;
 using WorldsAdrift.Application.World.Leaving;
+using WorldsAdrift.Application.World.Moving;
 using WorldsAdrift.Application.World.Physics;
 using WorldsAdrift.Application.World.Placing;
 using WorldsAdrift.Application.World.Resources;
 using WorldsAdrift.Application.World.Scanning;
 using WorldsAdrift.Application.World.Shipbuilding;
+using WorldsAdrift.Application.World.Shooting;
+using WorldsAdrift.Application.World.Surviving;
+using WorldsAdrift.Application.World.Weather;
 using WorldsAdrift.Domain.Characters;
 using WorldsAdrift.Domain.Crafting;
 using WorldsAdrift.Domain.Items;
 using WorldsAdrift.Domain.Ships;
 using WorldsAdrift.Domain.World;
+using WorldsAdrift.Domain.World.Creatures;
 using WorldsAdrift.Domain.World.Islands;
 using WorldsAdrift.Domain.World.Physics;
 using WorldsAdrift.Domain.World.Placed;
@@ -47,7 +54,7 @@ internal sealed class WorldFixture
         _services = new ServiceCollection()
             .AddLogging()
             .AddSingleton<IEventBus, InProcessEventBus>()
-            .AddWorld(options, new ResourceOptions())
+            .AddWorld(options, new ResourceOptions(), new CreatureOptions())
             .AddSingleton<IClientGateway>(_gateway)
             .AddSingleton<IComponentStore>(Components)
             .AddSingleton<IWorldEventQueue>(Queue)
@@ -90,6 +97,14 @@ internal sealed class WorldFixture
             .AddSingleton<ILiftToolProtocol>(LiftToolProtocol)
             .AddSingleton<IFlightProtocol>(FlightProtocol)
             .AddSingleton<IShipDeviceProtocol, FakeShipDeviceProtocol>()
+            .AddSingleton<IMovementProtocol>(MovementProtocol)
+            .AddSingleton<IHealthProtocol>(HealthProtocol)
+            .AddSingleton<IChatProtocol>(ChatProtocol)
+            .AddSingleton<IMealProtocol, FakeMealProtocol>()
+            .AddSingleton<IFirearmProtocol>(FirearmProtocol)
+            .AddSingleton<ISpeciesCatalog>(SpeciesCatalog)
+            .AddSingleton<ICreatureProtocol, FakeCreatureProtocol>()
+            .AddSingleton<IWeatherProtocol, FakeWeatherProtocol>()
             .AddSingleton(TimeProvider.System)
         .BuildServiceProvider();
     }
@@ -139,12 +154,26 @@ internal sealed class WorldFixture
 
     public FakeFlightProtocol FlightProtocol { get; } = new();
 
+    public FakeMovementProtocol MovementProtocol { get; } = new();
+
+    public FakeHealthProtocol HealthProtocol { get; } = new();
+
+    public FakeChatProtocol ChatProtocol { get; } = new();
+
+    public FakeFirearmProtocol FirearmProtocol { get; } = new();
+
+    public FakeSpeciesCatalog SpeciesCatalog { get; } = new();
+
     private GameWorld World => _services.GetRequiredService<GameWorld>();
 
     public IReadOnlyList<EntityId> EntitiesOf(string prefab) =>
         [.. World.Entities.Where(entity => entity.Prefab.Name == prefab).Select(entity => entity.Id)];
 
     public WorldEntity Find(EntityId id) => World.Find(id)!;
+
+    public IEnumerable<TEntity> Find<TEntity>() where TEntity : WorldEntity => World.Entities.OfType<TEntity>();
+
+    public PlayerSession SessionOf(ClientId client) => _services.GetRequiredService<WorldSessions>().Find(client)!;
 
     public void Enter(ClientId client, Character character)
     {

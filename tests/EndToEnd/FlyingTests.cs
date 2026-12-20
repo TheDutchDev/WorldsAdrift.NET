@@ -52,7 +52,7 @@ public sealed class FlyingTests : IAsyncLifetime
 
         _client.Send(_islander.Entity, new ShipControlInput.Update().SetShipAxes(new Vector3f(0, 0, 0)).SetVertical(0));
         _client.Send(_islander.Entity, new InteractAgentState.Update().AddInteractWithObject(
-            new InteractWithObject(EntityId.InvalidEntityId, InteractVerb.Default)));
+            new InteractWithObject(new EntityId(-1), InteractVerb.Default)));
         _client.WaitUntil(() => !Pilot.drivingEntityId.IsValid(), "the player to leave the helm");
         _client.WaitUntil(() => Dock(ship).docked, "the ship to return");
     }

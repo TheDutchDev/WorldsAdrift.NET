@@ -11,6 +11,10 @@ internal static unsafe class ComponentCodec
 
     public static byte[] SerializeUpdate(uint component, object update) => Serialize(component, ClientObjectType.Update, update);
 
+    public static byte[] SerializeRequest(uint component, object command) => Serialize(component, ClientObjectType.Request, command);
+
+    public static byte[] SerializeResponse(uint component, object command) => Serialize(component, ClientObjectType.Response, command);
+
     private static byte[] Serialize(uint component, ClientObjectType type, object value)
     {
         var serialize = Marshal.GetDelegateForFunctionPointer<ClientSerialize>(VtableOf(component).Serialize);
@@ -37,6 +41,8 @@ internal static unsafe class ComponentCodec
     public static object DeserializeUpdate(uint component, byte[] bytes) => Deserialize(component, ClientObjectType.Update, bytes);
 
     public static object DeserializeSnapshot(uint component, byte[] bytes) => Deserialize(component, ClientObjectType.Snapshot, bytes);
+
+    public static object DeserializeRequest(uint component, byte[] bytes) => Deserialize(component, ClientObjectType.Request, bytes);
 
     private static object Deserialize(uint component, ClientObjectType type, byte[] bytes)
     {

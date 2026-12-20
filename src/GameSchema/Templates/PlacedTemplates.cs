@@ -47,20 +47,8 @@ internal sealed class PlacedTemplates(SlottedMaterials materials) : IComponentTe
     {
         catalog.Add((PlacedEntity _) => new ItemHealthState.Data(Health, Health, VulnerabilityState.Vulnerable, disableRepair: false));
         catalog.Add((PlacedEntity _) => new ItemHealthNormalizedState.Data(healthNormalized: 1));
-        catalog.Add((PlacedEntity _) => new TrackedEntityLoadState.Data(timeOfDeath: new Option<long>()));
-        catalog.Add((PlacedEntity placed) => new SalvageAndRepairState.Data(
-            itemTypeId: placed.Item.Type.Id,
-            salvageDamagePerPeriod: 1,
-            repairAmountPerPeriod: 0,
-            repairToSalvageRatio: 0,
-            period: 1,
-            isRepairable: false,
-            isSalvageable: true,
-            isSalvageableStatus: string.Empty,
-            originalMaterials: [],
-            destroyOnSalvageComplete: true,
-            salvageRatio: 1,
-            casingQuality: new Option<float>()));
+        catalog.Add((PlacedEntity _) => ConditionStates.Lasting);
+        catalog.Add((PlacedEntity placed) => ConditionStates.Salvageable(placed.Item));
     }
 
     private void AddStations(ComponentTemplateCatalog catalog)

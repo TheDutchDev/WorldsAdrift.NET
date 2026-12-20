@@ -22,7 +22,7 @@ public sealed class MovingTests
         EntityId pod = ShootPod();
         _world.Physics.Moved[pod] = new BodyMotion(Below, Quaternion.Identity, Vector3.Zero, Vector3.Zero, IsAtRest: false);
 
-        _world.Events.Publish(new PhysicsDue(TimeSpan.FromSeconds(0.05)));
+        _world.Events.Publish(new PhysicsDue(TimeSpan.FromSeconds(0.05), DateTimeOffset.UnixEpoch));
 
         Assert.Equal([$"update {pod.Value}: {FakeMotionProtocol.Transform.Value}"], _world.Drain());
         WorldEntity entity = _world.Find(pod);

@@ -32,18 +32,18 @@ public sealed class ShowFlight(GameWorld world, WorldStage stage, IPhysicsEngine
             if (physics.MotionOf(ship.Id) is { } motion)
             {
                 _flying.Add(ship.Id);
-                Show(ship, motion);
+                Show(ship, motion, @event.Moment);
             }
             else if (_flying.Remove(ship.Id))
             {
-                Show(ship, BodyMotion.Still(ship.Position, ship.Rotation));
+                Show(ship, BodyMotion.Still(ship.Position, ship.Rotation), @event.Moment);
             }
         }
     }
 
-    private void Show(ShipEntity ship, BodyMotion motion)
+    private void Show(ShipEntity ship, BodyMotion motion, DateTimeOffset moment)
     {
-        stage.Update(ship, protocol.DescribeMotion(ship, motion));
+        stage.Update(ship, protocol.DescribeMotion(ship, motion, moment));
         foreach (ShipPartEntity part in ship.Parts)
         {
             stage.Update(part, protocol.DescribeWork(part));

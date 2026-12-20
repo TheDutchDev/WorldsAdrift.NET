@@ -22,6 +22,9 @@ public interface IPhysicsEngine
     /// <summary>Returns null for something that was not dropped.</summary>
     BodyMotion? MotionOf(EntityId id);
 
+    /// <summary>Whether something stands between two places.</summary>
+    bool IsBlocked(WorldPosition from, WorldPosition to);
+
     /// <summary>Lets time pass. Returns everything that moved, and what just came to rest.</summary>
     IReadOnlyDictionary<EntityId, BodyMotion> Advance(TimeSpan time);
 }

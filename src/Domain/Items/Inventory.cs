@@ -23,6 +23,9 @@ public sealed class Inventory(InventoryGrid grid, IEnumerable<Item> items)
 
     public Item? OnHotBar(int slot) => _items.Find(item => item.HotBarSlot == slot);
 
+    /// <summary>How many there are of an item, in all stacks together.</summary>
+    public int Count(string itemType) => _items.Where(item => item.Stack.Type.Id == itemType).Sum(item => item.Stack.Amount);
+
     public Item? Find(int itemId) => _items.Find(item => item.Id == itemId);
 
     /// <summary>Fills up existing stacks first, and puts the rest in free places.</summary>
