@@ -11,10 +11,13 @@ public interface IHealthProtocol
 
     ComponentPayload Describe(Health health);
 
-    ComponentPayload ShowDeathScreen(Health health);
+    ComponentPayload ShowDeathScreen(PlayerEntity player, RevivalOptions options);
 
     /// <summary>Takes the player to its new position, and waits there until the client has loaded the ground.</summary>
     IReadOnlyList<ComponentPayload> Carry(PlayerEntity player, WorldEntity ground);
 
     ComponentPayload Welcome();
+
+    /// <summary>Lets the player walk again on the ship that carried the player so far.</summary>
+    ComponentPayload SetFree(PlayerEntity player);
 }

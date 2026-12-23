@@ -25,11 +25,6 @@ public sealed class PlaceShipPart(
                 shipwright.Drop(part, request.Position, request.Rotation);
             }
         }
-
-        if (protocol.ReadCancelled(update))
-        {
-            tool.Release(player);
-        }
     }
 
     private void Attach(PlayerEntity player, AttachRequest request)
@@ -37,7 +32,7 @@ public sealed class PlaceShipPart(
         WorldEntity? parent = world.Find(request.Parent);
         ShipEntity? ship = parent as ShipEntity ?? (parent as ShipPartEntity)?.Attachment?.Ship;
         if (tool.Release(player) is not { CanBeMoved: true } part
-            || ship?.Dock is not { } shipyard || !shipyard.IsMember(player) || parent == part || HasCore(ship, part))
+            || ship is not { Dock: { } shipyard, IsDissolving: false } || !shipyard.IsMember(player) || parent == part || HasCore(ship, part))
         {
             return;
         }

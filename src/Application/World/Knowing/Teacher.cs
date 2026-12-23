@@ -2,12 +2,13 @@ using WorldsAdrift.Application.World.Scanning;
 using WorldsAdrift.Domain.Characters;
 using WorldsAdrift.Domain.Crafting;
 using WorldsAdrift.Domain.World;
+using WorldsAdrift.Domain.World.Lore;
 
 namespace WorldsAdrift.Application.World.Knowing;
 
 /// <summary>Teaches players schematics, and keeps what they know.</summary>
 public sealed class Teacher(
-    IKnowledgeTree tree, ISchematicCatalog schematics, Designer designer, IKnowledgeRepository repository)
+    IKnowledgeTree tree, ISchematicCatalog schematics, Designer designer, ILoreLibrary library, IKnowledgeRepository repository)
 {
     public SpendingOutcome Spend(PlayerEntity player, string nodeId)
     {
@@ -26,12 +27,10 @@ public sealed class Teacher(
     }
 
     /// <summary>Returns false when the player already knows it, or cannot remember any more.</summary>
-    public bool Teach(PlayerEntity player, string schematicId)
+    public bool Teach(PlayerEntity player, Schematic schematic)
     {
         SchematicMemory memory = player.Knowledge.Memory;
-        if (schematics.Find(schematicId) is not { IsCommon: false } schematic
-            || memory.Find(schematicId) is not null
-            || !memory.HasRoomFor([schematic]))
+        if (schematic.IsCommon || memory.Find(schematic.Id) is not null || !memory.HasRoomFor([schematic]))
         {
             return false;
         }
@@ -41,12 +40,36 @@ public sealed class Teacher(
         return true;
     }
 
+    /// <summary>Lets a player collect a piece of writing. Returns null when there is nothing new in it.</summary>
+    public LorePiece? Tell(PlayerEntity player, LoreId id)
+    {
+        if (library.Find(id) is not { } piece || !player.Knowledge.Collect(piece))
+        {
+            return null;
+        }
+
+        Save(player);
+        return piece;
+    }
+
     public void MakeForget(PlayerEntity player, string schematicId)
     {
         if (player.Knowledge.Memory.Forget(schematicId))
         {
             Save(player);
         }
+    }
+
+    /// <summary>Fills or, with null, clears a slot of a schematic. Returns the changed schematic, or null when that is not possible.</summary>
+    public Schematic? PutCipher(PlayerEntity player, string schematicId, int slot, Cipher? cipher)
+    {
+        Schematic? changed = player.Knowledge.Memory.PutCipher(schematicId, slot, cipher);
+        if (changed is not null)
+        {
+            Save(player);
+        }
+
+        return changed;
     }
 
     private IReadOnlyCollection<Schematic> SchematicsOf(KnowledgeNode node)

@@ -2,6 +2,7 @@ using System.Numerics;
 using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Islands;
 using WorldsAdrift.Domain.World.Resources;
+using WorldsAdrift.Domain.World.Turrets;
 
 namespace WorldsAdrift.Application.World.Islands;
 
@@ -9,7 +10,7 @@ namespace WorldsAdrift.Application.World.Islands;
 /// Chooses places for everything on an island. The original server did so as well, with a bit of luck, so nobody can tell where
 /// things were. The random numbers depend on the island only.
 /// </summary>
-public sealed class LayoutPlanner(ITreeCatalog trees) : IIslandLayouts
+public sealed class LayoutPlanner(ITreeCatalog trees, ITurretCatalog turrets) : IIslandLayouts
 {
     private const int Rocks = 3;
     private const int DatabankLooks = 3;
@@ -51,7 +52,26 @@ public sealed class LayoutPlanner(ITreeCatalog trees) : IIslandLayouts
         {
             Landing = landing,
             RevivalChamber = chamber,
+            Turrets = island.HasTurrets ? TurretsOn(island, survey, random, Amount(hectares, 0.6f, 3, 10), chamber is null ? [landing] : [landing, chamber]) : [],
+            Treasure = survey.Take(1, 10, 3, plot => plot.IsFlat)
+                .Select(plot => new Spot(Sunk(plot, 0), Upright(random))).FirstOrDefault(landing),
         };
+    }
+
+    /// <summary>They cannot see the places where players arrive.</summary>
+    private PrefabSpot[] TurretsOn(Island island, Survey survey, Random random, int count, Spot[] arrivals)
+    {
+        const float Margin = 10;
+        TurretType[] types = [.. turrets.All.Where(type => type.LowestTier <= island.Tier && island.Tier <= type.HighestTier)];
+        return types.Length == 0 ? [] :
+        [
+            .. from index in Enumerable.Range(0, count)
+               let type = types[index % types.Length]
+               from plot in survey.Take(1, 15, 3, plot => plot.IsFlat && arrivals.All(arrival =>
+                   (WorldPosition.Origin + plot.Position - arrival.Position).Length() > type.SeenRange + Margin))
+               select new PrefabSpot(
+                   island.Culture == Culture.Kioki ? type.KiokiPrefab ?? type.Prefab : type.Prefab, Sunk(plot, 0), Upright(random)),
+        ];
     }
 
     /// <summary>

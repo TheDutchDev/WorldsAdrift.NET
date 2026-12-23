@@ -1,0 +1,139 @@
+[
+  {
+    "prefab": "TurretLight",
+    "kiokiPrefab": null,
+    "lowestTier": 1,
+    "highestTier": 4,
+    "resilience": 150,
+    "seenRange": 30,
+    "lostRange": 50,
+    "timeToDeploy": 0.6,
+    "timeBetweenShots": 2,
+    "timeToGuess": 6,
+    "timeToClose": 8,
+    "agility": 15,
+    "projectiles": 3,
+    "spread": 1.5,
+    "projectileDelay": 0,
+    "projectile": {
+      "prefab": "TurretLightProjectile",
+      "falls": false,
+      "reachToPlayers": 2,
+      "reachToOthers": 1
+    },
+    "projectileSpeed": 45,
+    "damage": 15,
+    "pivot": {"x": 0, "y": 1.58, "z": 0.11},
+    "barrelLength": 0.93,
+    "joints": [
+      {
+        "parent": {"x": 0, "y": 0, "z": 0, "w": 1},
+        "rest": {"x": 0.49842, "y": -0.50157, "z": -0.49842, "w": 0.50157},
+        "turn": "Yaw"
+      },
+      {
+        "parent": {"x": 0, "y": 0, "z": 0, "w": 1},
+        "rest": {"x": 0.16307, "y": -0.68805, "z": -0.16307, "w": 0.68805},
+        "turn": "None"
+      },
+      {
+        "parent": {"x": 0.49574, "y": -0.50422, "z": -0.49574, "w": 0.50422},
+        "rest": {"x": 0.87915, "y": -0.47655, "z": 0, "w": 0},
+        "turn": "None"
+      },
+      {
+        "parent": {"x": -0.49469, "y": 0.50526, "z": 0.49469, "w": -0.50526},
+        "rest": {"x": -0.69959, "y": 0.71454, "z": 0, "w": 0},
+        "turn": "Pitch"
+      }
+    ]
+  },
+  {
+    "prefab": "TurretHeavy",
+    "kiokiPrefab": "TurretHeavyKioki",
+    "lowestTier": 3,
+    "highestTier": 4,
+    "resilience": 500,
+    "seenRange": 80,
+    "lostRange": 100,
+    "timeToDeploy": 1,
+    "timeBetweenShots": 4,
+    "timeToGuess": 8,
+    "timeToClose": 8,
+    "agility": 25,
+    "projectiles": 3,
+    "spread": 0,
+    "projectileDelay": 0.4,
+    "projectile": {
+      "prefab": "TurretHeavyProjectile",
+      "falls": false,
+      "reachToPlayers": 6,
+      "reachToOthers": 4
+    },
+    "projectileSpeed": 60,
+    "damage": 35,
+    "pivot": {"x": 0, "y": 3, "z": 0},
+    "barrelLength": 1.87,
+    "joints": [
+      {
+        "parent": {"x": 0, "y": 0, "z": -0.70711, "w": 0.70711},
+        "rest": {"x": 0, "y": 0, "z": 0, "w": 1},
+        "turn": "Yaw"
+      },
+      {
+        "parent": {"x": 0, "y": 0, "z": -0.70711, "w": 0.70711},
+        "rest": {"x": -0.49767, "y": 0.50232, "z": 0.50232, "w": 0.49767},
+        "turn": "Pitch"
+      },
+      {
+        "parent": {"x": 0, "y": 0.70711, "z": 0, "w": 0.70711},
+        "rest": {"x": 0, "y": -0.70711, "z": 0, "w": 0.70711},
+        "turn": "None"
+      }
+    ]
+  },
+  {
+    "prefab": "TurretExplosive",
+    "kiokiPrefab": "TurretExplosiveKioki",
+    "lowestTier": 4,
+    "highestTier": 4,
+    "resilience": 500,
+    "seenRange": 80,
+    "lostRange": 100,
+    "timeToDeploy": 1,
+    "timeBetweenShots": 8,
+    "timeToGuess": 12,
+    "timeToClose": 5,
+    "agility": 25,
+    "projectiles": 1,
+    "spread": 0,
+    "projectileDelay": 0,
+    "projectile": {
+      "prefab": "TurretExplosiveProjectile",
+      "falls": false,
+      "reachToPlayers": 12,
+      "reachToOthers": 6
+    },
+    "projectileSpeed": 35,
+    "damage": 70,
+    "pivot": {"x": 0, "y": 3, "z": 0},
+    "barrelLength": 1.87,
+    "joints": [
+      {
+        "parent": {"x": 0, "y": 0, "z": -0.70711, "w": 0.70711},
+        "rest": {"x": 0, "y": 0, "z": 0, "w": 1},
+        "turn": "Yaw"
+      },
+      {
+        "parent": {"x": 0, "y": 0, "z": -0.70711, "w": 0.70711},
+        "rest": {"x": -0.49767, "y": 0.50232, "z": 0.50232, "w": 0.49767},
+        "turn": "Pitch"
+      },
+      {
+        "parent": {"x": 0, "y": 0.70711, "z": 0, "w": 0.70711},
+        "rest": {"x": 0, "y": -0.70711, "z": 0, "w": 0.70711},
+        "turn": "None"
+      }
+    ]
+  }
+]

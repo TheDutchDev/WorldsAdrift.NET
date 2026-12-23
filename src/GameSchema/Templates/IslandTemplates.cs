@@ -3,13 +3,13 @@ using Bossa.Travellers.World;
 using Improbable.Collections;
 using Improbable.Math;
 using WorldsAdrift.Domain.World;
-using GameEntityId = Improbable.EntityId;
+using WorldsAdrift.GameSchema.Social;
 
 namespace WorldsAdrift.GameSchema.Templates;
 
 internal sealed class IslandTemplates : IComponentTemplates
 {
-    private const int MillisecondsUntilLightning = 50_000;
+    private const int FarAway = 3_600_000;
 
     public void AddTo(ComponentTemplateCatalog catalog)
     {
@@ -27,19 +27,19 @@ internal sealed class IslandTemplates : IComponentTemplates
             respawnersRequired: 0,
             lastFlagValue: 0,
             ancientRespawnerEntityIds: IslandProtocol.ChambersOf(island),
-            currentTcbEntity: new Option<GameEntityId>(),
-            currentTcbAllianceId: new Option<string>(),
+            currentTcbEntity: IslandProtocol.TowerOn(island),
+            currentTcbAllianceId: SocialProtocol.Optional(island.Tower?.Claim.Alliance),
             GlobalTemplates.BiomeOf(island.Island.Tier),
-            tcEnabled: false,
+            tcEnabled: island.IsContested,
             originalPosition: new Option<Coordinates>(),
             endOfWorldDurationMultiplier: new Option<double>(),
             endOfWorldOutroOffset: new Option<double>()));
-        catalog.Add((IslandEntity _) => new IslandLightningTimerState.Data(
-            estimatedMilliTillNextLightning: MillisecondsUntilLightning,
-            estimatedMilliTillLightningEnd: 0,
+        catalog.Add((IslandEntity island) => new IslandLightningTimerState.Data(
+            estimatedMilliTillNextLightning: (int?)island.Storm?.UntilStart.TotalMilliseconds ?? FarAway,
+            estimatedMilliTillLightningEnd: (int?)island.Storm?.UntilEnd.TotalMilliseconds ?? 0,
             nextLightningTimestamp: 0,
             lightningEndTimestamp: 0,
-            isLightningActive: false,
+            isLightningActive: island.Storm is { IsRaging: true },
             generation: 1,
             entitiesToInformOfStormStart: []));
     }

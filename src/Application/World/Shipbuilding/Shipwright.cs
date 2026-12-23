@@ -11,7 +11,7 @@ namespace WorldsAdrift.Application.World.Shipbuilding;
 
 /// <summary>Puts ships together and takes them apart, and shows the result.</summary>
 public sealed class Shipwright(
-    WorldStage stage, IShipProtocol protocol, IShipyardProtocol shipyards, IShipPartCatalog catalog, IEventBus events)
+    WorldStage stage, Occupancy occupancy, IShipProtocol protocol, IShipyardProtocol shipyards, IShipPartCatalog catalog, IEventBus events)
 {
     /// <summary>Builds a ship that is nothing but a frame and its decks.</summary>
     public void Build(ShipyardEntity shipyard, ShipFrame frame, ItemStack decking)
@@ -29,6 +29,28 @@ public sealed class Shipwright(
 
         Show(ship);
         events.Publish(new ShipsChanged());
+    }
+
+    /// <summary>Builds a ship like one that existed before.</summary>
+    public void Rebuild(ShipyardEntity shipyard, StoredShip stored)
+    {
+        ShipEntity ship = Launch(stored.Frame, shipyard.BerthOf(stored.Frame.Hull), shipyard.Rotation);
+        Dock(ship, shipyard);
+        Furnish(ship, stored.Parts);
+        events.Publish(new ShipsChanged());
+    }
+
+    /// <summary>Puts all parts on a new ship.</summary>
+    public void Furnish(ShipEntity ship, IReadOnlyList<StoredAttachment> parts)
+    {
+        List<WorldEntity> installed = [];
+        foreach (StoredAttachment part in parts)
+        {
+            WorldEntity parent = part.Parent is { } index ? installed[index] : ship;
+            installed.Add(Install(ship, part.Part, parent, part.OnParent, part.OnShip));
+        }
+
+        Show(ship);
     }
 
     public ShipEntity Launch(ShipFrame frame, WorldPosition position, Quaternion rotation)
@@ -54,6 +76,18 @@ public sealed class Shipwright(
             stage.Update(shipyard, shipyards.Describe(shipyard));
             stage.Update(ship, protocol.Describe(ship));
         }
+    }
+
+    /// <summary>Removes a shipyard. The ship in it stays where it is.</summary>
+    public void Close(ShipyardEntity shipyard)
+    {
+        if (shipyard.DockedShip is { } ship)
+        {
+            Undock(ship);
+        }
+
+        occupancy.Clear(shipyard);
+        stage.Remove(shipyard);
     }
 
     /// <summary>Adds a new part to a ship. Show the ship when everything is in place.</summary>
@@ -90,6 +124,7 @@ public sealed class Shipwright(
     /// <summary>Makes a part loose. It falls from where it is put.</summary>
     public void Drop(ShipPartEntity part, WorldPosition position, Quaternion rotation)
     {
+        occupancy.Clear(part);
         Attachment? previous = part.Attachment;
         if (previous is null)
         {
@@ -122,12 +157,32 @@ public sealed class Shipwright(
         Refresh(previous);
     }
 
+    /// <summary>Removes a part. What stands on it falls down.</summary>
+    public void Destroy(ShipPartEntity part)
+    {
+        DropLoadOf(part);
+        occupancy.Clear(part);
+        stage.Remove(part);
+    }
+
+    /// <summary>Removes a frame. Everything on it falls down.</summary>
+    public void Wreck(ShipEntity ship)
+    {
+        foreach (ShipPartEntity part in ship.Parts.ToArray())
+        {
+            Drop(part, part.Position, part.Rotation);
+        }
+
+        Dismantle(ship);
+    }
+
     public void Dismantle(ShipEntity ship)
     {
         ShipyardEntity? shipyard = ship.Dock;
         shipyard?.ReleaseShip();
         foreach (ShipPartEntity part in ship.Parts.ToArray())
         {
+            occupancy.Clear(part);
             stage.Remove(part);
         }
 
@@ -138,6 +193,15 @@ public sealed class Shipwright(
         }
 
         events.Publish(new ShipsChanged());
+    }
+
+    private void DropLoadOf(ShipPartEntity part)
+    {
+        foreach (ShipPartEntity load in part.Attachment?.Ship.PartsOn(part).ToArray() ?? [])
+        {
+            DropLoadOf(load);
+            Drop(load, load.Position, load.Rotation);
+        }
     }
 
     private ShipPartType DeckType => catalog.Parts.First(part => part.Kind == ShipPartKind.Deck);

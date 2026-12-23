@@ -9,7 +9,7 @@ namespace WorldsAdrift.GameSchema.Templates;
 /// <summary>Health, dying and leaving, and the activation state that ends the loading screen.</summary>
 internal sealed class LifecycleTemplates : IComponentTemplates
 {
-    /// <summary>The original gave two every day. Here they do not run out.</summary>
+    /// <summary>What the client shows until the player dies for the first time.</summary>
     private const int RandomRevivals = 2;
 
     public void AddTo(ComponentTemplateCatalog catalog)
@@ -24,10 +24,10 @@ internal sealed class LifecycleTemplates : IComponentTemplates
             impactDamageMultiplier: 1,
             totalDamageMultiplier: 1));
         catalog.Add((PlayerEntity _) => new PlayerBuffState.Data(buffList: []));
-        catalog.Add((PlayerEntity _) => new Activated.Data(isActive: true, activateRequested: true, activationCallbacksPending: 0));
+        catalog.Add((PlayerEntity player) => new Activated.Data(isActive: player.IsActive, activateRequested: true, activationCallbacksPending: 0));
         catalog.Add((PlayerEntity _) => new PlayerActivationState.Data(playerActive: true, lastActiveTime: 0, lastDeactiveTime: 0));
-        catalog.Add((PlayerEntity _) => new EntityLoadingControl.Data(
-            EntityLoadingControlData.EntityLoadingStates.Idle,
+        catalog.Add((PlayerEntity player) => new EntityLoadingControl.Data(
+            player.IsActive ? EntityLoadingControlData.EntityLoadingStates.Loaded : EntityLoadingControlData.EntityLoadingStates.Requested,
             tries: 0,
             maxTries: 5,
             retryWait: 100,

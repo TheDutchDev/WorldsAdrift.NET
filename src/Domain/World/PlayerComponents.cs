@@ -30,6 +30,12 @@ public static class PlayerComponents
     /// <summary>ShotValidationRequestState: what the player's bullets hit.</summary>
     public static ComponentId BulletImpact { get; } = new(1247);
 
+    /// <summary>TurretControlInput: where the player behind a gun looks, and when that player fires.</summary>
+    public static ComponentId Aiming { get; } = new(1112);
+
+    /// <summary>MountedGunShotState: what the pellets of the player's swivel gun hit.</summary>
+    public static ComponentId Pellets { get; } = new(4444);
+
     /// <summary>TreeCutterState: which part of a tree the salvage tool points at.</summary>
     public static ComponentId TreeAim { get; } = new(1037);
 
@@ -48,6 +54,15 @@ public static class PlayerComponents
     /// <summary>ShipHullAgentClientState: which hulls the player loads, draws and saves.</summary>
     public static ComponentId HullRequest { get; } = new(1208);
 
+    /// <summary>PlayerShipBlueprintInteractionState: what the player does with the blueprints of whole ships.</summary>
+    public static ComponentId BlueprintRequest { get; } = new(1270);
+
+    /// <summary>EntityLoadingResponse: whether the client has put the player together.</summary>
+    public static ComponentId LoadingResponse { get; } = new(190001);
+
+    /// <summary>LorePiecesCollectorClientState: the client asks for the texts of old writings through it.</summary>
+    public static ComponentId LoreRequest { get; } = new(1241);
+
     /// <summary>PlacementToolPlayerState: which ship part the player begins to move.</summary>
     public static ComponentId Lifting { get; } = new(1239);
 
@@ -60,11 +75,26 @@ public static class PlayerComponents
     /// <summary>TransformState: where the player is.</summary>
     public static ComponentId Movement { get; } = new(190602);
 
+    /// <summary>RopeControlPoints: where the rope of the player's grappling hook runs.</summary>
+    public static ComponentId Rope { get; } = new(1098);
+
+    /// <summary>PlayerPushingState: what the player walks into.</summary>
+    public static ComponentId Shoving { get; } = new(1141);
+
+    /// <summary>UtilitySlotActivatedState: which of the worn gear is turned on.</summary>
+    public static ComponentId Gear { get; } = new(6910);
+
     /// <summary>ImpactState: how hard the player falls or is hit.</summary>
     public static ComponentId Impact { get; } = new(1078);
 
     /// <summary>RespawnClientState: where a dead player wants to come back.</summary>
     public static ComponentId Revival { get; } = new(1093);
+
+    /// <summary>PlayerQuestState: how far the player is with the tutorial and other quests.</summary>
+    public static ComponentId Quests { get; } = new(8053);
+
+    /// <summary>PlayerPropertiesClientState: what the client wants to remember about the player.</summary>
+    public static ComponentId Notes { get; } = new(6909);
 
     /// <summary>LogoutState: the client asks to leave the world through it.</summary>
     public static ComponentId LogoutRequest { get; } = new(1145);

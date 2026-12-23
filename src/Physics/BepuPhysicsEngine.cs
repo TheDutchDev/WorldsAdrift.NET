@@ -80,6 +80,16 @@ public sealed class BepuPhysicsEngine : IPhysicsEngine, IDisposable
         }
     }
 
+    public void Kick(EntityId id, Vector3 impulse, WorldPosition place)
+    {
+        if (_moving.TryGetValue(id, out MovingBody? body) && impulse != Vector3.Zero)
+        {
+            _simulation.Awakener.AwakenBody(body.Handle);
+            BodyReference reference = _simulation.Bodies[body.Handle];
+            reference.ApplyImpulse(impulse, place - WorldPosition.Origin - reference.Pose.Position);
+        }
+    }
+
     public void Remove(EntityId id)
     {
         if (_moving.Remove(id, out MovingBody? moving))
@@ -103,6 +113,18 @@ public sealed class BepuPhysicsEngine : IPhysicsEngine, IDisposable
         return search.IsBlocked;
     }
 
+    public Obstacle? FindObstacle(WorldPosition from, WorldPosition to, EntityId ignored)
+    {
+        if (from == to)
+        {
+            return null;
+        }
+
+        FirstHitSearch search = new(CollidableOf(ignored));
+        _simulation.RayCast(from - WorldPosition.Origin, to - from, maximumT: 1, ref search);
+        return search.Hit is { } hit ? new Obstacle(OwnerOf(hit), from + ((to - from) * search.Share)) : null;
+    }
+
     public IReadOnlyDictionary<EntityId, BodyMotion> Advance(TimeSpan time)
     {
         _ahead += time < LongestAdvance ? time : LongestAdvance;
@@ -119,6 +141,24 @@ public sealed class BepuPhysicsEngine : IPhysicsEngine, IDisposable
         _simulation.Dispose();
         _pool.Clear();
     }
+
+    private CollidableReference? CollidableOf(EntityId id)
+    {
+        if (_moving.TryGetValue(id, out MovingBody? moving))
+        {
+            return new CollidableReference(CollidableMobility.Dynamic, moving.Handle);
+        }
+
+        return _standing.TryGetValue(id, out StandingBody? standing) ? new CollidableReference(standing.Handle) : null;
+    }
+
+    /// <summary>Returns null for ground.</summary>
+    private EntityId? OwnerOf(CollidableReference collidable) => collidable.Mobility == CollidableMobility.Static
+        ? IdOf(_standing, body => body.Handle == collidable.StaticHandle)
+        : IdOf(_moving, body => body.Handle == collidable.BodyHandle);
+
+    private static EntityId? IdOf<TBody>(Dictionary<EntityId, TBody> bodies, Func<TBody, bool> isMeant) =>
+        bodies.Where(body => isMeant(body.Value)).Select(body => (EntityId?)body.Key).FirstOrDefault();
 
     private StaticHandle AddStatic(WorldPosition position, Quaternion rotation, TypedIndex shape, float friction)
     {

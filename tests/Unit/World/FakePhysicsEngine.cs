@@ -13,6 +13,9 @@ internal sealed class FakePhysicsEngine : IPhysicsEngine
 
     public bool IsEverythingBlocked { get; set; }
 
+    /// <summary>What a projectile meets.</summary>
+    public Obstacle? Obstacle { get; set; }
+
     /// <summary>What the next step moves.</summary>
     public Dictionary<EntityId, BodyMotion> Moved { get; } = [];
 
@@ -34,7 +37,13 @@ internal sealed class FakePhysicsEngine : IPhysicsEngine
 
     public void Push(EntityId id, Push push) => Pushed[id] = push;
 
+    public Dictionary<EntityId, Vector3> Kicked { get; } = [];
+
+    public void Kick(EntityId id, Vector3 impulse, WorldPosition place) => Kicked[id] = impulse;
+
     public bool IsBlocked(WorldPosition from, WorldPosition to) => IsEverythingBlocked;
+
+    public Obstacle? FindObstacle(WorldPosition from, WorldPosition to, EntityId ignored) => Obstacle;
 
     public BodyMotion? MotionOf(EntityId id) => Moved.TryGetValue(id, out BodyMotion? motion) ? motion : null;
 

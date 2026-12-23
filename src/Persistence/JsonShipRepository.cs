@@ -1,11 +1,10 @@
-using WorldsAdrift.Domain.Items;
 using WorldsAdrift.Domain.Ships;
 using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Ships;
 
 namespace WorldsAdrift.Persistence;
 
-public sealed class JsonShipRepository(string file, IItemCatalog items, IShipPartCatalog parts) : IShipRepository
+public sealed class JsonShipRepository(string file, ItemReader items, IShipPartCatalog parts) : IShipRepository
 {
     /// <summary>The only key in the file.</summary>
     private const string World = "world";

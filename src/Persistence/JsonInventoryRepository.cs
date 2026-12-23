@@ -4,7 +4,7 @@ using WorldsAdrift.Domain.Items;
 
 namespace WorldsAdrift.Persistence;
 
-public sealed class JsonInventoryRepository(string file, IItemCatalog catalog) : IInventoryRepository
+public sealed class JsonInventoryRepository(string file, ItemReader reader) : IInventoryRepository
 {
     private readonly JsonFile<IReadOnlyList<ItemRecord>> _file = new(file);
     private readonly Lock _gate = new();
@@ -14,7 +14,7 @@ public sealed class JsonInventoryRepository(string file, IItemCatalog catalog) :
         lock (_gate)
         {
             return _file.Records.TryGetValue(character.Value, out IReadOnlyList<ItemRecord>? items)
-                ? new Inventory(InventoryGrid.Personal, items.Select(item => item.ToItem(catalog)).ToList())
+                ? new Inventory(InventoryGrid.Personal, reader.Read(items))
                 : null;
         }
     }

@@ -213,7 +213,7 @@ public sealed class PlacingTests
         Release(Client);
 
         Assert.Empty(_world.EntitiesOf("chest"));
-        _world.Events.Publish((ChestDue)Assert.Single(_world.Queue.Delayed).Event);
+        _world.Events.Publish(new IslandStruck(_world.Find<IslandEntity>().First()));
         Assert.Single(_world.EntitiesOf("chest"));
     }
 
@@ -246,7 +246,7 @@ public sealed class PlacingTests
 
     private void Ask(int item)
     {
-        _world.PlacingProtocol.Request = new PlaceRequest(item, Spot, Quaternion.Identity);
+        _world.PlacingProtocol.Request = new PlaceRequest(item, Spot, Quaternion.Identity, Parent: null, new LocalPlace(Vector3.Zero, Quaternion.Identity));
         _world.Update(Client, Player, PlayerComponents.Placing);
     }
 

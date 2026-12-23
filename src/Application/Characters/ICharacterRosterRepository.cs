@@ -8,5 +8,7 @@ public interface ICharacterRosterRepository
 
     CharacterUid? FindOwnerOfName(string name);
 
+    string? FindName(CharacterUid character);
+
     void Save(CharacterRoster roster);
 }

@@ -35,8 +35,8 @@ public sealed class RelayChat(WorldSessions sessions, IChatProtocol protocol, IC
         {
             ChatChannel.Local => distance <= VoiceRange,
             ChatChannel.Shout => distance <= ShoutRange,
-
-            // Nobody is in a crew or alliance yet.
+            ChatChannel.Crew => speaker.Affiliation.SharesCrewWith(listener.Affiliation),
+            ChatChannel.Alliance => speaker.Affiliation.SharesAllianceWith(listener.Affiliation),
             _ => false,
         };
     }

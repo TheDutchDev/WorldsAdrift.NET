@@ -27,6 +27,8 @@ internal sealed class GameComponentStore(ComponentTemplateCatalog templates) : I
         }
     }
 
+    public TData ValueOf<TData>(WorldEntity entity, ComponentId component) => (TData)ValuesOf(entity)[component].Data;
+
     public void Forget(EntityId entity) => _values.Remove(entity);
 
     private Dictionary<ComponentId, ComponentValue> ValuesOf(WorldEntity entity)

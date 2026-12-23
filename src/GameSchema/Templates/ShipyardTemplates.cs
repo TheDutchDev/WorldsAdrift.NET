@@ -11,12 +11,6 @@ internal sealed class ShipyardTemplates : IComponentTemplates
     {
         catalog.Add((ShipyardEntity shipyard) => ShipyardProtocol.StateOf(shipyard));
         catalog.Add((ShipyardEntity shipyard) => ShipyardProtocol.EditorOf(shipyard));
-        catalog.Add((ShipyardEntity _) => new ShipBlueprintCraftingState.Data(
-            blueprintPrefix: new Option<string>(),
-            blueprintId: new Option<string>(),
-            schematics: [],
-            craftingTime: 0,
-            characterSchematics: [],
-            isCrafting: false));
+        catalog.Add((ShipyardEntity shipyard) => BlueprintProtocol.StateOf(shipyard));
     }
 }

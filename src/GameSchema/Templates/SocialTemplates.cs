@@ -4,7 +4,9 @@ using Bossa.Travellers.Player;
 using Bossa.Travellers.Social;
 using Bossa.Travellers.World;
 using Improbable.Collections;
+using WorldsAdrift.Domain.Social;
 using WorldsAdrift.Domain.World;
+using WorldsAdrift.GameSchema.Social;
 using GameEntityId = Improbable.EntityId;
 
 namespace WorldsAdrift.GameSchema.Templates;
@@ -12,13 +14,11 @@ namespace WorldsAdrift.GameSchema.Templates;
 /// <summary>Chat, crews, alliances and quests.</summary>
 internal sealed class SocialTemplates : IComponentTemplates
 {
-    private const int CrewSize = 8;
-
     public void AddTo(ComponentTemplateCatalog catalog)
     {
         AddChat(catalog);
         AddCrew(catalog);
-        catalog.AddForClient((PlayerEntity _) => new PlayerQuestState.Data(runningQuests: [], completedQuests: []));
+        catalog.AddForClient((PlayerEntity player) => QuestProtocol.StateOf(player.Quests));
         catalog.Add((PlayerEntity _) => new PlayerQuestRequestState.Data());
         catalog.AddForClient((PlayerEntity _) => new PlayerFeedbackState.Data());
     }
@@ -39,13 +39,13 @@ internal sealed class SocialTemplates : IComponentTemplates
         catalog.Add((PlayerEntity player) => new CrewMembershipState.Data(
             playerId: player.Character.Uid.Value,
             name: player.Character.Name ?? string.Empty,
-            currentCrewLeaderId: player.Character.Uid.Value,
+            currentCrewLeaderId: player.Affiliation.CrewLeader ?? player.Character.Uid.Value,
             crewMembers: [],
             invitesReceived: [],
-            numSlots: CrewSize,
+            numSlots: Crew.Capacity,
             beaconCoolDown: 0));
         catalog.AddForClient((PlayerEntity _) => new CrewClientInterfaceState.Data());
-        catalog.Add((PlayerEntity _) => new CrewBeaconNotifier.Data(cooldownStartTime: 0));
+        catalog.Add((PlayerEntity player) => new CrewBeaconNotifier.Data(SocialProtocol.StartOf(player.LastBeacon)));
         catalog.AddForClient((PlayerEntity player) => new AllianceClientState.Data(MemberOf(player), new Option<AllianceDetails>()));
         catalog.AddForClient((PlayerEntity player) => new CrewClientState.Data(MemberOf(player), new Option<CrewDetails>()));
     }

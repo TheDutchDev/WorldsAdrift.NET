@@ -18,6 +18,12 @@ public sealed record IslandLayout(
     /// <summary>Null on islands where nobody is revived.</summary>
     public Spot? RevivalChamber { get; init; }
 
+    /// <summary>Where the Marauders buried something.</summary>
+    public Spot? Treasure { get; init; }
+
+    /// <summary>What shoots at visitors.</summary>
+    public IReadOnlyList<PrefabSpot> Turrets { get; init; } = [];
+
     /// <summary>Translates a layout that is seen from the island to one in the world.</summary>
     public IslandLayout At(WorldPosition island)
     {
@@ -29,8 +35,10 @@ public sealed record IslandLayout(
             Move(Chests, distance),
             Move(Databanks, distance))
         {
+            Turrets = Move(Turrets, distance),
             Landing = Move(Landing, distance),
             RevivalChamber = RevivalChamber is { } chamber ? Move(chamber, distance) : null,
+            Treasure = Treasure is { } treasure ? Move(treasure, distance) : null,
         };
     }
 

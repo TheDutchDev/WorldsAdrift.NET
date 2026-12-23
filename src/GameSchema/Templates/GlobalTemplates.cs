@@ -3,13 +3,15 @@ using Bossa.Travellers.Debugging;
 using Bossa.Travellers.Gamedb;
 using Bossa.Travellers.Globaldata;
 using Bossa.Travellers.World;
+using Improbable.Collections;
+using WorldsAdrift.Domain.Characters;
 using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Islands;
 
 namespace WorldsAdrift.GameSchema.Templates;
 
-/// <summary>The size of the world and the climate of its regions.</summary>
-internal sealed class GlobalTemplates(IWorldAtlas atlas, GameWorld world) : IComponentTemplates
+/// <summary>The size of the world, the climate of its regions, and the prices in the knowledge tree.</summary>
+internal sealed class GlobalTemplates(IWorldAtlas atlas, GameWorld world, IKnowledgeTree knowledge) : IComponentTemplates
 {
     private const int LowestPlace = -1_000;
     private const int HighestPlace = 2_000;
@@ -24,10 +26,10 @@ internal sealed class GlobalTemplates(IWorldAtlas atlas, GameWorld world) : ICom
                 (float)region.Centre.X, (float)region.Centre.Z, BiomeOf(region.Tier), CivilizationOf(region.Culture)))],
             respawnerCounts: [.. atlas.Regions.Select(CountRevivalChambers)]));
         catalog.Add((GlobalEntity _) => new DevBiome.Data(devBiomePveOverrides: []));
-        catalog.Add((GlobalEntity _) => new GlobalWallDataState.Data(floatValues: []));
+        catalog.Add((GlobalEntity _) => new GlobalWallDataState.Data(new Map<string, float>(WallStrengths.All)));
         catalog.Add((GlobalEntity _) => new BugFixState.Data(disabledFixes: []));
         catalog.Add((GlobalEntity _) => new GameDBState.Data(clientGamedbVersion: 1, fsimGamedbVersion: 1));
-        catalog.Add((GlobalEntity _) => new GlobalKnowledgeGraphDataState.Data(graphJson: "{}"));
+        catalog.Add((GlobalEntity _) => new GlobalKnowledgeGraphDataState.Data(KnowledgeGraph.Of(knowledge)));
     }
 
     private static CivilizationType CivilizationOf(Culture culture) =>

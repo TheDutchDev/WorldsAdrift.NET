@@ -1,4 +1,6 @@
 using WorldsAdrift.Domain.World.Islands;
+using WorldsAdrift.Domain.World.Placed;
+using WorldsAdrift.Domain.World.Weather;
 
 namespace WorldsAdrift.Domain.World;
 
@@ -13,6 +15,15 @@ public sealed class IslandEntity(EntityId id, Island island) : WorldEntity(id, i
 
     /// <summary>Where players appear, if there is something for that.</summary>
     public ShelterEntity? Shelter { get; set; }
+
+    /// <summary>Whether an alliance can claim it.</summary>
+    public bool IsContested { get; set; }
+
+    /// <summary>The tower of the alliance that has it, if any.</summary>
+    public TowerEntity? Tower { get; set; }
+
+    /// <summary>What happens below it. Null until somebody came near for the first time.</summary>
+    public Understorm? Storm { get; set; }
 
     /// <summary>Where players appear. Only for an explored island.</summary>
     public WorldPosition Arrival =>

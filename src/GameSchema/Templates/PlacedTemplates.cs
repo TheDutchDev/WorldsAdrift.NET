@@ -15,8 +15,8 @@ using WorldsAdrift.GameSchema.Items;
 
 namespace WorldsAdrift.GameSchema.Templates;
 
-/// <summary>What players put down, and chests.</summary>
-internal sealed class PlacedTemplates(SlottedMaterials materials) : IComponentTemplates
+/// <summary>What players put down or lose, and chests.</summary>
+internal sealed class PlacedTemplates : IComponentTemplates
 {
     private const int Health = 100;
 
@@ -35,34 +35,27 @@ internal sealed class PlacedTemplates(SlottedMaterials materials) : IComponentTe
     {
         catalog.Add((PlacedEntity placed) => Interactions.Of(placed));
         catalog.Add((ChestEntity chest) => Interactions.Of(chest));
+        catalog.Add((BagEntity bag) => Interactions.Of(bag));
     }
 
     private static void AddContents(ComponentTemplateCatalog catalog)
     {
         catalog.Add((StorageEntity storage) => ContainerContents.Of(storage));
         catalog.Add((ChestEntity chest) => ContainerContents.Of(chest));
+        catalog.Add((BagEntity bag) => ContainerContents.Of(bag));
     }
 
     private static void AddCondition(ComponentTemplateCatalog catalog)
     {
-        catalog.Add((PlacedEntity _) => new ItemHealthState.Data(Health, Health, VulnerabilityState.Vulnerable, disableRepair: false));
-        catalog.Add((PlacedEntity _) => new ItemHealthNormalizedState.Data(healthNormalized: 1));
+        catalog.Add((PlacedEntity placed) => new ItemHealthState.Data(
+            placed.Condition?.Left ?? Health, placed.Condition?.Most ?? Health, TowerProtocol.VulnerabilityOf(placed), disableRepair: false));
+        catalog.Add((PlacedEntity placed) => new ItemHealthNormalizedState.Data(placed.Condition?.Share ?? 1));
         catalog.Add((PlacedEntity _) => ConditionStates.Lasting);
-        catalog.Add((PlacedEntity placed) => ConditionStates.Salvageable(placed.Item));
+        catalog.Add((PlacedEntity placed) => ConditionStates.Salvageable(placed.Item, isRepairable: placed.Condition is not null));
     }
 
-    private void AddStations(ComponentTemplateCatalog catalog)
+    private static void AddStations(ComponentTemplateCatalog catalog)
     {
-        catalog.Add((StationEntity _) => new CraftingStationGSimState.Data(
-            gsimSchematicId: string.Empty, lastCreatedEntityId: NoEntity.Id));
-        catalog.Add((StationEntity station) => new CraftingStationClientState.Data(
-            clientSchematicId: ClientSchematics.ReferenceTo(station.Workbench?.Schematic),
-            schematicOwner: string.Empty,
-            slottedMaterials: station.Workbench is { } workbench ? materials.On(workbench) : [],
-            ciphers: [],
-            itemReadyInSeconds: 0,
-            currentWeight: 0,
-            predictedStats: new Option<PredictedStatDataExtra>()));
         catalog.Add((CraftingStationEntity _) => new EmptySpaceQueryState.Data(pendingQuery: new Option<EmptySpaceQuery>()));
         catalog.AddForClient((CraftingStationEntity _) => new EmptySpaceReplyState.Data());
     }

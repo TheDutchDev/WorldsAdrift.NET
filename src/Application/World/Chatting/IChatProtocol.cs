@@ -12,4 +12,8 @@ public interface IChatProtocol
 
     /// <summary>The command that makes a client show the message.</summary>
     ComponentPayload Deliver(ChatMessage message, PlayerEntity speaker);
+
+    /// <param name="message">The message.</param>
+    /// <param name="speaker">The name of what speaks, which is not a player.</param>
+    ComponentPayload Deliver(ChatMessage message, string speaker);
 }

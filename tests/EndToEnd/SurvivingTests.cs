@@ -1,6 +1,7 @@
 using Bossa.Travellers.Creatures;
 using Bossa.Travellers.Player;
 using Improbable.Corelib.Math;
+using Improbable.Corelibrary.Activation;
 using Improbable.Corelibrary.Math;
 using Improbable.Corelibrary.Transforms;
 using Improbable.Corelibrary.Transforms.Teleport;
@@ -38,9 +39,11 @@ public sealed class SurvivingTests : IDisposable
         WorldPosition arrival = _server.Services.GetRequiredService<GameWorld>().StartingIsland.Arrival;
         Assert.Equal((1, new Vector3d(arrival.X, arrival.Y, arrival.Z)), (journey.request, journey.localPosition.Value));
         Assert.True(RevivalOf(client, player).waitingRespawn);
+        Assert.False(IsActive(client, player));
 
         client.Send(player, new RespawnClientState.Update().AddRespawnDone(new RespawnDone(client.WaitForEntity("949069116@Island"))));
         client.WaitUntil(() => !RevivalOf(client, player).waitingRespawn, "the player to wake up");
+        client.WaitUntil(() => IsActive(client, player), "the loading screen to end");
     }
 
     [Fact]
@@ -60,6 +63,9 @@ public sealed class SurvivingTests : IDisposable
     }
 
     public void Dispose() => _server.Dispose();
+
+    private static bool IsActive(WorldClient client, EntityId player) =>
+        ((Activated.Data)client.WaitForComponent<Activated>(player)).Value.isActive;
 
     private static HealthStateData HealthOf(WorldClient client, EntityId player) =>
         ((HealthState.Data)client.WaitForComponent<HealthState>(player)).Value;

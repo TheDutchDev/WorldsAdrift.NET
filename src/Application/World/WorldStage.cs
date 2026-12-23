@@ -1,6 +1,7 @@
 using WorldsAdrift.Application.Events;
 using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Domain.World;
+using WorldsAdrift.Domain.World.Ships;
 
 namespace WorldsAdrift.Application.World;
 
@@ -16,7 +17,8 @@ public sealed class WorldStage(GameWorld world, WorldSessions sessions, ICompone
         sessions.Open(session);
         IslandEntity island = world.NearestIsland(session.Player.Position);
         IEnumerable<WorldEntity?> ground = IsInSight(session, island) ? [island, island.Shelter] : [];
-        foreach (WorldEntity entity in ground.OfType<WorldEntity>().Append(session.Player))
+        IEnumerable<WorldEntity> deck = world.ShipAt(session.Player.Position) is { } ship ? [ship, .. ship.Parts] : [];
+        foreach (WorldEntity entity in ground.OfType<WorldEntity>().Concat(deck).Append(session.Player))
         {
             Show(session, entity);
         }
@@ -96,7 +98,7 @@ public sealed class WorldStage(GameWorld world, WorldSessions sessions, ICompone
         }
     }
 
-    /// <summary>What belongs to something else is in sight together with it.</summary>
+    /// <summary>What belongs to something else is in sight together with it. Heights do not matter, so nothing vanishes above or below.</summary>
     private static bool IsInSight(PlayerSession session, WorldEntity entity)
     {
         WorldEntity whole = entity;
@@ -106,7 +108,7 @@ public sealed class WorldStage(GameWorld world, WorldSessions sessions, ICompone
         }
 
         float limit = whole.ViewDistance * (session.Knows(whole) ? Persistence : 1);
-        return float.IsPositiveInfinity(limit) || (whole.Position - session.Player.Position).Length() <= limit;
+        return float.IsPositiveInfinity(limit) || whole.Position.HorizontalDistanceTo(session.Player.Position) <= limit;
     }
 
     private void Show(PlayerSession session, WorldEntity entity)

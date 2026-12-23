@@ -7,7 +7,10 @@ internal sealed class FakeDesignCatalog : IDesignCatalog
     public IReadOnlyCollection<DesignRecipe> Recipes { get; } =
     [
         new DesignRecipe(
-            "engine", Rarity.Common, "engines", SecondsToCraft: 5, Stats: ["power"], [new Requirement("Casing", "Metal", 30, "iron")],
-            new Dictionary<string, IReadOnlyList<string>> { ["Body"] = ["A", "B"] }, FirstNames: ["Old"], LastNames: ["Smokie"]),
+            "engine", Rarity.Common, "engine", SecondsToCraft: 5, Points: 20, Stats: ["power"],
+            [new DesignRequirement("Casing", "Metal", "iron") { Amount = 30 }],
+            new Dictionary<string, IReadOnlyList<string>> { ["Body"] = ["A", "B"] }, FirstNames: [new CasingName("Old")], "{casing} Smokie {number}"),
     ];
+
+    public IReadOnlyDictionary<string, IReadOnlyList<GradeName>> Grades { get; } = new Dictionary<string, IReadOnlyList<GradeName>>();
 }

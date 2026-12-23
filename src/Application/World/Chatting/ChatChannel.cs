@@ -7,4 +7,7 @@ public enum ChatChannel
     Shout,
     Crew,
     Alliance,
+
+    /// <summary>Everyone around a tower.</summary>
+    Territory,
 }

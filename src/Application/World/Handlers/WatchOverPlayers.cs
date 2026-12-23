@@ -9,15 +9,12 @@ namespace WorldsAdrift.Application.World.Handlers;
 public sealed class WatchOverPlayers(WorldSessions sessions, WorldStage stage, IHealthProtocol protocol, Infirmary infirmary)
     : IEventHandler<PhysicsDue>
 {
-    /// <summary>In metres. Far below the lowest island. A guess.</summary>
-    private const double LowestFall = -1_000;
-
     public void Handle(PhysicsDue @event)
     {
         foreach (PlayerSession session in sessions.All)
         {
             Heal(session.Player, @event.Elapsed);
-            if (session.Player.Position.Y < LowestFall)
+            if (session.Player.Position.Y < GameWorld.LowestPlace)
             {
                 infirmary.Harm(session, Health.Full);
             }

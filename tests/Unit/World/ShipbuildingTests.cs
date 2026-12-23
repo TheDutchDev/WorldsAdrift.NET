@@ -40,7 +40,7 @@ public sealed class ShipbuildingTests
         _world.HotBarProtocol.SelectedSlot = 4;
         Update(PlayerComponents.Interaction);
         _world.HotBarProtocol.SelectedSlot = null;
-        _world.PlacingProtocol.Request = new PlaceRequest(Yard, Spot, Quaternion.Identity);
+        _world.PlacingProtocol.Request = new PlaceRequest(Yard, Spot, Quaternion.Identity, Parent: null, new LocalPlace(Vector3.Zero, Quaternion.Identity));
         Update(PlayerComponents.Placing);
         _world.Events.Publish(new PrefabLoaded(Client, Shipyard.Prefab));
         Use(Shipyard.Id);
@@ -91,13 +91,57 @@ public sealed class ShipbuildingTests
     }
 
     [Fact]
+    public void A_drawing_stays_until_it_is_saved_or_reset()
+    {
+        Draw();
+
+        Assert.True(Ask((player, shipyard) => shipyard.Load(player, slot: 0)));
+        Assert.Equal(Wide, Shipyard.Draft!.Hull);
+
+        Assert.True(Ask((player, shipyard) => shipyard.Reset(player, slot: 0)));
+        Assert.NotEqual(Wide, Shipyard.Draft!.Hull);
+        Assert.False(Shipyard.Draft!.IsModified);
+    }
+
+    [Fact]
+    public void Someone_who_let_go_of_the_shipyard_cannot_save()
+    {
+        Draw();
+        _world.InteractionProtocol.IsReleased = true;
+        Update(PlayerComponents.Interaction);
+
+        Assert.False(Ask((player, shipyard) => shipyard.Save(player, slot: 0)));
+
+        Assert.Empty(_world.HullDesigns.Saved);
+    }
+
+    /// <summary>The client closes the window while it shows the drawing.</summary>
+    [Fact]
+    public void The_window_opens_again_when_a_player_is_done_drawing()
+    {
+        Ask((player, shipyard) => shipyard.Load(player, slot: 0));
+        Ask((player, shipyard) => shipyard.BeginEditing(player));
+        _world.Drain();
+
+        Ask((player, shipyard) => shipyard.Redraw(player, Wide));
+        Assert.DoesNotContain(_world.Drain(), IsWindow);
+
+        Ask((player, shipyard) => shipyard.StopEditing(player));
+        Assert.Contains(_world.Drain(), IsWindow);
+
+        static bool IsWindow(string message) => message.EndsWith(": 4", StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Hulls_can_be_renamed()
     {
+        Ask((player, shipyard) => shipyard.Load(player, slot: 0));
         _world.ShipyardProtocol.Renaming = new HullRenaming(Slot: 0, "Ark", Number: 1);
         Update(PlayerComponents.HullRequest);
 
         Assert.Equal("Ark", _world.HullDesigns.Saved[Ayla.Uid].Slots[0].Name);
-        Assert.True(Assert.Single(_world.ShipyardProtocol.Answers));
+        Assert.Equal("Ark", Shipyard.Workbench!.Schematic!.Title);
+        Assert.True(_world.ShipyardProtocol.Answers[^1]);
     }
 
     [Fact]
@@ -140,6 +184,43 @@ public sealed class ShipbuildingTests
         Assert.Equal(Spot, helm.Position);
         Assert.Contains(helm.Id, _world.Physics.Falling);
         Assert.True(deck.CanBeMoved);
+    }
+
+    [Fact]
+    public void Somebody_who_changes_their_mind_can_take_another_part()
+    {
+        Build();
+        ShipPartEntity helm = DeliverHelm();
+        Lift(helm);
+        Cancel();
+        Assert.Null(Player.Lifting);
+        Assert.Null(helm.Carrier);
+
+        Lift(Ship.Parts[0]);
+
+        Assert.Same(Ship.Parts[0], Player.Lifting);
+        Assert.Same(Player, Ship.Parts[0].Carrier);
+    }
+
+    /// <summary>The client's lift tool breaks when it hears that it carries nothing: it keeps showing the part, and cannot let go of it.</summary>
+    [Fact]
+    public void The_client_never_hears_that_it_carries_nothing()
+    {
+        Build();
+        ShipPartEntity helm = DeliverHelm();
+        ShipPartEntity deck = Ship.Parts[0];
+
+        Lift(helm);
+        Lift(deck);
+        Lift(helm);
+        Cancel();
+        Lift(helm);
+        Put(new AttachRequest(deck.Id, OnDeck, OnDeck, []));
+        Lift(deck);
+
+        Assert.Null(Player.Lifting);
+        Assert.DoesNotContain(null, _world.LiftToolProtocol.Told);
+        Assert.Equal([helm, deck, helm, helm], _world.LiftToolProtocol.Told);
     }
 
     [Fact]
@@ -202,17 +283,61 @@ public sealed class ShipbuildingTests
         Put(new AttachRequest(Ship.Parts[0].Id, OnDeck, OnDeck, []));
 
         Reclaim();
-        Assert.Single(_world.EntitiesOf("ShipFrame"));
+        Assert.False(Ship.IsDissolving);
 
         Lift(helm);
         Drop(Spot);
         int before = CountIron();
         Reclaim();
+        Assert.True(Ship.IsDissolving);
+        Assert.Equal(before, CountIron());
+        _world.Queue.RunAll<FrameDissolved>(_world.Events);
 
         Assert.Empty(_world.EntitiesOf("ShipFrame"));
         Assert.Empty(_world.EntitiesOf("DeckPrefab"));
         Assert.Null(Shipyard.DockedShip);
         Assert.Equal(before + iron, CountIron());
+    }
+
+    [Fact]
+    public void Nothing_can_be_put_on_a_frame_that_dissolves()
+    {
+        Build();
+        ShipPartEntity helm = DeliverHelm();
+        Reclaim();
+        Lift(helm);
+        Put(new AttachRequest(Ship.Parts[0].Id, OnDeck, OnDeck, []));
+
+        Assert.Null(helm.Attachment);
+        Assert.All(Ship.Parts, deck => Assert.False(deck.CanBeMoved));
+        _world.Queue.RunAll<FrameDissolved>(_world.Events);
+        Assert.Empty(_world.EntitiesOf("ShipFrame"));
+    }
+
+    [Fact]
+    public void A_frame_stays_when_the_player_leaves_while_it_dissolves()
+    {
+        Build();
+        Reclaim();
+        _world.Events.Publish(new ClientDisconnected(Client));
+
+        _world.Queue.RunAll<FrameDissolved>(_world.Events);
+
+        Assert.Single(_world.EntitiesOf("ShipFrame"));
+        Assert.False(Ship.IsDissolving);
+    }
+
+    [Fact]
+    public void A_frame_that_is_lost_while_it_dissolves_returns_nothing()
+    {
+        Build();
+        Reclaim();
+        _world.Shipwright.Dismantle(Ship);
+        int before = CountIron();
+
+        _world.Queue.RunAll<FrameDissolved>(_world.Events);
+
+        Assert.Equal(before, CountIron());
     }
 
     [Fact]
@@ -230,6 +355,14 @@ public sealed class ShipbuildingTests
     }
 
     private int CountIron() => _world.PlayerInventory.Items.Where(item => item.Stack.Type.Id == "iron").Sum(item => item.Stack.Amount);
+
+    private void Draw()
+    {
+        Ask((player, shipyard) => shipyard.Load(player, slot: 0));
+        Ask((player, shipyard) => shipyard.BeginEditing(player));
+        Ask((player, shipyard) => shipyard.Redraw(player, Wide));
+        Ask((player, shipyard) => shipyard.StopEditing(player));
+    }
 
     private void Build()
     {
@@ -275,6 +408,14 @@ public sealed class ShipbuildingTests
     {
         _world.LiftToolProtocol.Lifted = part.Id;
         Update(PlayerComponents.Lifting);
+    }
+
+    private void Cancel()
+    {
+        _world.LiftToolProtocol.Lifted = null;
+        _world.LiftToolProtocol.IsCancelled = true;
+        Update(PlayerComponents.Lifting);
+        _world.LiftToolProtocol.IsCancelled = false;
     }
 
     private void Put(AttachRequest request)

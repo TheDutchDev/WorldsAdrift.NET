@@ -5,6 +5,7 @@ using Bossa.Travellers.Player;
 using Bossa.Travellers.Refdata;
 using Bossa.Travellers.Weather;
 using Bossa.Travellers.World;
+using Improbable.Corelib.Worker.Checkout;
 using Improbable.Corelibrary.Activation;
 using Improbable.Corelibrary.Transforms;
 using Microsoft.Extensions.DependencyInjection;
@@ -67,15 +68,22 @@ public sealed class EnteringTheWorldTests : IDisposable
     }
 
     [Fact]
-    public async Task The_player_is_active_which_ends_the_loading_screen()
+    public async Task The_player_becomes_active_once_the_client_is_ready_which_ends_the_loading_screen()
     {
         using WorldClient client = _server.EnterWorld(await _server.VisitLobby("Ayla"));
         EntityId player = client.WaitForEntity(Traveller);
 
         client.Want(player, [190002, 190000, 1150]);
 
-        Assert.True(((Activated.Data)client.WaitForComponent<Activated>(player)).Value.isActive);
+        Assert.False(((Activated.Data)client.WaitForComponent<Activated>(player)).Value.isActive);
         client.WaitForAuthority<InventoryModificationState>(player);
+        Assert.Equal(
+            EntityLoadingControlData.EntityLoadingStates.Requested,
+            ((EntityLoadingControl.Data)client.WaitForComponent<EntityLoadingControl>(player)).Value.loadedState);
+
+        client.Send(player, new EntityLoadingResponse.Update().SetLoaded(true));
+
+        client.WaitUntil(() => ((Activated.Data)client.WaitForComponent<Activated>(player)).Value.isActive, "the player to be active");
     }
 
     [Fact]

@@ -12,4 +12,6 @@ internal sealed class FakeShipProtocol : IShipProtocol
     public IReadOnlyList<ComponentPayload> Describe(ShipPartEntity part) => [new(new ComponentId(1120), [])];
 
     public ComponentPayload DescribeLoad(IEnumerable<ShipPartEntity> parts) => new(new ComponentId(190601), []);
+
+    public ComponentPayload DescribeDissolving(ShipEntity ship) => new(new ComponentId(ship.IsDissolving ? 1u : 0u), []);
 }

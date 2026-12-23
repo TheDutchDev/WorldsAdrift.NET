@@ -1,12 +1,11 @@
 using WorldsAdrift.Application.World.Shipbuilding;
-using WorldsAdrift.Application.World.Travelling;
 using WorldsAdrift.Domain.World;
 
 namespace WorldsAdrift.Application.World.Surviving;
 
-/// <summary>Hurts and revives players. Who dies keeps everything. In the original, part of it stayed behind in a bag.</summary>
+/// <summary>Hurts players. Who dies loses the backpack.</summary>
 public sealed class Infirmary(
-    WorldStage stage, Occupancy occupancy, LiftTool liftTool, Arrivals arrivals, Ferry ferry, IHealthProtocol protocol)
+    WorldStage stage, Occupancy occupancy, LiftTool liftTool, Bags bags, Resurrection resurrection, IHealthProtocol protocol)
 {
     public void Harm(PlayerSession session, int damage)
     {
@@ -22,20 +21,8 @@ public sealed class Infirmary(
         {
             occupancy.End(session);
             liftTool.Release(player);
-            stage.Update(player, protocol.ShowDeathScreen(player.Health));
-        }
-    }
-
-    public void Revive(PlayerSession session, bool isNearby)
-    {
-        PlayerEntity player = session.Player;
-        if (!player.Health.IsAlive)
-        {
-            player.Health.Restore();
-            ferry.Take(session, isNearby
-                ? arrivals.Near(player.Position, player.HasLeftHaven)
-                : arrivals.Far(player.Position, player.HasLeftHaven));
-            stage.Update(player, protocol.Describe(player.Health));
+            bags.Drop(session, withBelt: false);
+            stage.Update(player, protocol.ShowDeathScreen(player, resurrection.OptionsOf(player.Character.Uid)));
         }
     }
 }

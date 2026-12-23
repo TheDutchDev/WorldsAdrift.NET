@@ -12,6 +12,7 @@ public sealed class JsonShipRepositoryTests : IDisposable
 {
     private static readonly ItemCatalog Items = new();
     private static readonly ShipPartCatalog Parts = new();
+    private static readonly ItemReader Reader = new(Items, new SchematicCatalog(Items, Parts), Parts);
 
     private readonly string _file = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.json");
 
@@ -29,8 +30,8 @@ public sealed class JsonShipRepositoryTests : IDisposable
         StoredShip ship = new(frame, new WorldPosition(4, 5, 6), Quaternion.Identity,
             [new StoredAttachment(deck, Parent: null, place, place), new StoredAttachment(chest, Parent: 0, place, place)]);
 
-        new JsonShipRepository(_file, Items, Parts).Save(new StoredShips([ship], [new StoredPart(chest, ship.Position, ship.Rotation)]));
-        StoredShips loaded = new JsonShipRepository(_file, Items, Parts).Load();
+        new JsonShipRepository(_file, Reader, Parts).Save(new StoredShips([ship], [new StoredPart(chest, ship.Position, ship.Rotation)]));
+        StoredShips loaded = new JsonShipRepository(_file, Reader, Parts).Load();
 
         StoredShip restored = Assert.Single(loaded.Ships);
         Assert.Equal((ship.Frame.Name, ship.Position, ship.Rotation), (restored.Frame.Name, restored.Position, restored.Rotation));
@@ -43,7 +44,7 @@ public sealed class JsonShipRepositoryTests : IDisposable
 
     [Fact]
     public void There_are_no_ships_at_first() =>
-        Assert.Empty(new JsonShipRepository(_file, Items, Parts).Load().Ships);
+        Assert.Empty(new JsonShipRepository(_file, Reader, Parts).Load().Ships);
 
     public void Dispose() => File.Delete(_file);
 }

@@ -32,7 +32,7 @@ public sealed class GatheringTests
             amounts.Add(Carried(TestItems.Fuel));
         }
 
-        Assert.Equal([8, 16, 25], amounts);
+        Assert.Equal([32, 64, 100], amounts);
         IReadOnlyList<string> sent = _world.Drain();
         Assert.Contains($"update {pod.Value}: {FakeLodgingProtocol.Loose.Value}", sent);
         Assert.Contains($"remove {pod.Value}", sent);
@@ -48,10 +48,8 @@ public sealed class GatheringTests
         }
 
         _world.Drain();
-        (TimeSpan delay, object due) = Assert.Single(_world.Queue.Delayed, delayed => delayed.Event is RegrowthDue);
-        _world.Events.Publish((RegrowthDue)due);
+        _world.Events.Publish(new IslandStruck(_world.Find<IslandEntity>().First()));
 
-        Assert.Equal(TimeSpan.FromMinutes(90), delay);
         Assert.Equal(["remove", "entity", "entity"], _world.Drain().Select(sent => sent.Split(' ')[0]));
         Assert.NotEqual(pod, _world.EntitiesOf("Egg").Single());
     }
@@ -78,8 +76,8 @@ public sealed class GatheringTests
 
         Shoot(scraps[0]);
 
-        Assert.Equal(5, scraps.Count);
-        Assert.Equal(50, Carried(TestItems.Iron));
+        Assert.Equal(3, scraps.Count);
+        Assert.Equal(130, Carried(TestItems.Iron));
         Assert.Contains($"remove {scraps[0].Value}", _world.Drain());
     }
 
@@ -99,8 +97,10 @@ public sealed class GatheringTests
         Shoot(deposit);
 
         IEnumerable<string> released = _world.Drain().Where(sent => sent.EndsWith(": 2102", StringComparison.Ordinal));
-        Assert.Equal(5, released.Count());
-        Assert.Contains(_world.Queue.Delayed, delayed => delayed.Event is RegrowthDue { Previous: MetalDepositEntity });
+        Assert.Equal(3, released.Count());
+
+        _world.Events.Publish(new IslandStruck(_world.Find<IslandEntity>().First()));
+        Assert.NotEqual(deposit, _world.EntitiesOf("metal_deposit_entity").Single());
     }
 
     [Fact]
@@ -158,7 +158,7 @@ public sealed class GatheringTests
 
         Cut(piece, section: 4);
 
-        Assert.Equal(45, Carried(TestItems.Oak));
+        Assert.Equal((120, 30), (Carried(TestItems.Oak), Carried(TestItems.PlantFiber)));
         Assert.DoesNotContain(piece, _world.EntitiesOf(Palm));
     }
 

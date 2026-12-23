@@ -5,7 +5,8 @@ namespace WorldsAdrift.Unit.Items;
 
 public sealed class InventoryTests
 {
-    private const int BelowBelt = 4;
+    private const int LastOfBackpack = 13;
+    private const int OnBelt = 15;
 
     private readonly Inventory _inventory = new();
 
@@ -25,9 +26,29 @@ public sealed class InventoryTests
     {
         Item torch = Add(Torch);
 
-        Assert.Equal(new GridPosition(0, 0, IsRotated: true), Place(torch, 0, 0, isRotated: true).Position);
-        Assert.False(_inventory.Move(torch.Id, new GridPosition(0, 0)));
-        Assert.Equal(new GridPosition(0, BelowBelt), Place(torch, 0, BelowBelt).Position);
+        Assert.Equal(new GridPosition(0, OnBelt, IsRotated: true), Place(torch, 0, OnBelt, isRotated: true).Position);
+        Assert.False(_inventory.Move(torch.Id, new GridPosition(0, LastOfBackpack)));
+        Assert.Equal(new GridPosition(0, LastOfBackpack, IsRotated: true), Place(torch, 0, LastOfBackpack, isRotated: true).Position);
+    }
+
+    [Fact]
+    public void Every_row_of_the_backpack_can_be_used()
+    {
+        Item iron = Add(Iron, 10);
+
+        Assert.All(Enumerable.Range(0, LastOfBackpack), row => Assert.Equal(new GridPosition(0, row), Place(iron, 0, row).Position));
+    }
+
+    [Theory]
+    [InlineData(false, 0)]
+    [InlineData(true, 0, 14)]
+    public void Unpacking_leaves_the_belt_or_moves_it_up_to_the_backpack(bool withBelt, params int[] rows)
+    {
+        Add(Iron);
+        Place(Add(Oak), 0, OnBelt);
+
+        Assert.Equal(rows, _inventory.Unpack(withBelt).Select(item => item.Position!.Value.Y));
+        Assert.Equal(withBelt, _inventory.IsEmpty);
     }
 
     [Fact]
@@ -63,7 +84,7 @@ public sealed class InventoryTests
     [InlineData(-1, 0)]
     [InlineData(8, 0)]
     [InlineData(0, 17)]
-    [InlineData(0, 2)]
+    [InlineData(0, LastOfBackpack)]
     public void An_item_cannot_leave_the_grid_or_cover_the_separator(int x, int y)
     {
         Item iron = Add(Iron, 10);
@@ -126,7 +147,7 @@ public sealed class InventoryTests
     {
         Item iron = Add(Iron, 60);
 
-        Assert.False(_inventory.Split(iron.Id, amount, new GridPosition(0, BelowBelt)));
+        Assert.False(_inventory.Split(iron.Id, amount, new GridPosition(0, OnBelt)));
 
         Assert.Equal(iron, Assert.Single(_inventory.Items));
     }
@@ -230,7 +251,7 @@ public sealed class InventoryTests
 
     private Item SplitOff(Item item, int amount)
     {
-        Assert.True(_inventory.Split(item.Id, amount, new GridPosition(0, BelowBelt)));
+        Assert.True(_inventory.Split(item.Id, amount, new GridPosition(0, OnBelt)));
         return _inventory.Items[^1];
     }
 }

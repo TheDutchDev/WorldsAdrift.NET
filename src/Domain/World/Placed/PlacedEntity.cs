@@ -11,7 +11,7 @@ public abstract class PlacedEntity(EntityId id, PlacedItem origin)
 
     public PlayerEntity? User { get; set; }
 
-    public ItemStack? Yield => IsInUse ? null : Item;
+    public virtual ItemStack? Yield => IsInUse ? null : Item;
 
     protected virtual bool IsInUse => User is not null;
 

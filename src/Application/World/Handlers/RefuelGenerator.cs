@@ -4,6 +4,7 @@ using WorldsAdrift.Application.World.Flying;
 using WorldsAdrift.Application.World.Inventories;
 using WorldsAdrift.Application.World.Shipbuilding;
 using WorldsAdrift.Domain.Items;
+using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Ships;
 
 namespace WorldsAdrift.Application.World.Handlers;
@@ -16,7 +17,7 @@ public sealed class RefuelGenerator(
     public void Handle(EntityUsed @event)
     {
         Inventory inventory = @event.Session.Player.Inventory;
-        if (@event.Target is not GeneratorEntity generator || !Fill(generator, inventory))
+        if (@event is not { Purpose: Purpose.Operate, Target: GeneratorEntity generator } || !Fill(generator, inventory))
         {
             return;
         }

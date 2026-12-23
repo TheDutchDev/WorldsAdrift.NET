@@ -22,6 +22,8 @@ internal static class PositionConversions
 
     public static Vector3f ToGame(this Vector3 distance) => new(distance.X, distance.Y, distance.Z);
 
+    public static Vector3 ToVector3(this Vector3d distance) => new((float)distance.X, (float)distance.Y, (float)distance.Z);
+
     public static Vector3 ToVector3(this Vector3f distance) => new(distance.X, distance.Y, distance.Z);
 
     public static WorldPosition ToPosition(this FixedPointVector3 position) => new(

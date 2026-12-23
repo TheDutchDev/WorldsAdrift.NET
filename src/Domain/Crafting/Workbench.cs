@@ -6,13 +6,17 @@ namespace WorldsAdrift.Domain.Crafting;
 public sealed class Workbench(Inventory inventory, CraftingPlace place = CraftingPlace.Gauntlet)
 {
     private ItemStack?[] _materials = [];
+    private ItemStack?[] _dyes = [];
 
     public Schematic? Schematic { get; private set; }
 
     /// <summary>One entry for each requirement of the schematic.</summary>
     public IReadOnlyList<ItemStack?> Materials => _materials;
 
-    public bool IsEmpty => _materials.All(material => material is null);
+    /// <summary>What colours each of the materials.</summary>
+    public IReadOnlyList<ItemStack?> Dyes => _dyes;
+
+    public bool IsEmpty => _materials.Concat(_dyes).All(item => item is null);
 
     public bool IsCrafting { get; private set; }
 
@@ -26,6 +30,19 @@ public sealed class Workbench(Inventory inventory, CraftingPlace place = Craftin
 
         Schematic = schematic;
         _materials = new ItemStack?[schematic?.Requirements.Count ?? 0];
+        _dyes = new ItemStack?[_materials.Length];
+        return true;
+    }
+
+    /// <summary>Takes over a change to the schematic that is on it.</summary>
+    public bool Revise(Schematic schematic)
+    {
+        if (IsCrafting || Schematic?.Id != schematic.Id)
+        {
+            return false;
+        }
+
+        Schematic = schematic;
         return true;
     }
 
@@ -50,16 +67,22 @@ public sealed class Workbench(Inventory inventory, CraftingPlace place = Craftin
         return true;
     }
 
-    public bool ReturnMaterial(int slot)
+    /// <summary>One item is enough for any amount of material.</summary>
+    public bool AddDye(int itemId, int slot)
     {
-        if (IsCrafting || !HasSlot(slot) || _materials[slot] is not { } material || !inventory.Add(material))
+        if (IsCrafting || !HasSlot(slot) || _dyes[slot] is not null
+            || Schematic!.DyeFor(slot) is not { } dye || inventory.Find(itemId)?.Stack.Type.CountsAs(dye) != true)
         {
             return false;
         }
 
-        _materials[slot] = null;
-        return true;
+        _dyes[slot] = inventory.Take(itemId, amount: 1);
+        return _dyes[slot] is not null;
     }
+
+    public bool ReturnMaterial(int slot) => Return(_materials, slot);
+
+    public bool ReturnDye(int slot) => Return(_dyes, slot);
 
     /// <summary>Returns what fits in the inventory. The result tells whether that was everything.</summary>
     public bool ReturnAll()
@@ -72,6 +95,7 @@ public sealed class Workbench(Inventory inventory, CraftingPlace place = Craftin
         for (int slot = 0; slot < _materials.Length; slot++)
         {
             ReturnMaterial(slot);
+            ReturnDye(slot);
         }
 
         return IsEmpty;
@@ -79,7 +103,7 @@ public sealed class Workbench(Inventory inventory, CraftingPlace place = Craftin
 
     public bool Start()
     {
-        if (IsCrafting || Schematic is null || !HasAllMaterials(Schematic) || !Schematic.Product.FitsIn(inventory))
+        if (IsCrafting || Schematic is null || !HasAllMaterials(Schematic) || !Schematic.Product.FitsIn(inventory, ColouredMaterials()))
         {
             return false;
         }
@@ -100,14 +124,15 @@ public sealed class Workbench(Inventory inventory, CraftingPlace place = Craftin
         }
 
         IsCrafting = false;
-        if (!Schematic!.Product.DeliverTo(inventory))
+        ItemStack[] used = ColouredMaterials();
+        if (!Schematic!.Product.DeliverTo(inventory, used))
         {
             ReturnAll();
             return null;
         }
 
-        ItemStack[] used = [.. _materials.OfType<ItemStack>()];
         Array.Clear(_materials);
+        Array.Clear(_dyes);
         return used;
     }
 
@@ -117,6 +142,20 @@ public sealed class Workbench(Inventory inventory, CraftingPlace place = Craftin
         IsCrafting = false;
         ReturnAll();
     }
+
+    private bool Return(ItemStack?[] items, int slot)
+    {
+        if (IsCrafting || !HasSlot(slot) || items[slot] is not { } item || !inventory.Add(item))
+        {
+            return false;
+        }
+
+        items[slot] = null;
+        return true;
+    }
+
+    private ItemStack[] ColouredMaterials() =>
+        [.. _materials.OfType<ItemStack>().Zip(_dyes, (material, dye) => dye is null ? material : Dye.Colour(material, dye))];
 
     private bool HasSlot(int slot) => slot >= 0 && slot < _materials.Length;
 

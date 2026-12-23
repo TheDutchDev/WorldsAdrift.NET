@@ -1,5 +1,6 @@
 using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Islands;
+using WorldsAdrift.Domain.World.Weather;
 
 namespace WorldsAdrift.Unit.World;
 
@@ -8,9 +9,13 @@ internal sealed class FakeWorldAtlas : IWorldAtlas
 {
     public int EdgeLength => 20_000;
 
+    public List<WeatherWall> Walls { get; } = [];
+
     public List<Region> Regions { get; } = [new Region(WorldPosition.Origin, Tier: 1, Culture.Saborian)];
 
     public List<Island> Islands { get; } = [IslandAt("island", WorldPosition.Origin)];
+
+    IReadOnlyList<WeatherWall> IWorldAtlas.Walls => Walls;
 
     IReadOnlyList<Region> IWorldAtlas.Regions => Regions;
 

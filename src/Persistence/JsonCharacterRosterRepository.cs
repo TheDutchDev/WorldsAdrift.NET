@@ -20,10 +20,16 @@ public sealed class JsonCharacterRosterRepository(string file) : ICharacterRoste
     {
         lock (_gate)
         {
-            CharacterRecord? owner = _file.Records.Values
-                .SelectMany(roster => roster.Characters)
-                .FirstOrDefault(character => string.Equals(character.Name, name, StringComparison.OrdinalIgnoreCase));
+            CharacterRecord? owner = Find(character => string.Equals(character.Name, name, StringComparison.OrdinalIgnoreCase));
             return owner is null ? null : new CharacterUid(owner.Uid);
+        }
+    }
+
+    public string? FindName(CharacterUid character)
+    {
+        lock (_gate)
+        {
+            return Find(record => record.Uid == character.Value)?.Name;
         }
     }
 
@@ -35,4 +41,7 @@ public sealed class JsonCharacterRosterRepository(string file) : ICharacterRoste
             _file.Save();
         }
     }
+
+    private CharacterRecord? Find(Func<CharacterRecord, bool> matches) =>
+        _file.Records.Values.SelectMany(roster => roster.Characters).FirstOrDefault(matches);
 }

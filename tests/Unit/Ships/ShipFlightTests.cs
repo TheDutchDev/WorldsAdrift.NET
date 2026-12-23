@@ -4,6 +4,7 @@ using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Physics;
 using WorldsAdrift.Domain.World.Ships;
 using WorldsAdrift.Domain.World.Ships.Flight;
+using WorldsAdrift.Domain.World.Weather;
 
 namespace WorldsAdrift.Unit.Ships;
 
@@ -41,7 +42,7 @@ public sealed class ShipFlightTests
         ShipEntity heavy = new TestShip(lift: 10).Entity;
 
         Assert.False(heavy.CanFly);
-        Assert.Equal(10 * Earth.Gravity, heavy.Fly(Moving(Vector3.Zero), Vector3.Zero, Step).Force.Y, tolerance: 0.01f);
+        Assert.Equal(10 * Earth.Gravity, heavy.Fly(Moving(Vector3.Zero), Air.Calm, Step).Force.Y, tolerance: 0.01f);
     }
 
     [Fact]
@@ -56,7 +57,7 @@ public sealed class ShipFlightTests
         Assert.Equal(engine.Power / 2, push.Force.Z, tolerance: 50);
         Assert.InRange(generator.Fuel, 0.1f, 1.9f);
 
-        Fly(times: 600);
+        Fly(times: 1200);
         Assert.Equal(0, generator.Fuel);
         Assert.Equal(0, engine.Spin);
     }
@@ -97,10 +98,10 @@ public sealed class ShipFlightTests
     public void A_sail_pushes_along_the_length_of_the_ship()
     {
         SailEntity sail = (SailEntity)_ship.Add(ShipPartKind.Sail, _ship.Entity.Centre);
-        Assert.Equal(0, Fly(wind: new Vector3(1, 0, 3)).Force.Z);
+        Assert.Equal(0, Fly(air: Air.Breezy(new Vector3(1, 0, 3))).Force.Z);
 
         sail.IsUnfurled = true;
-        Push push = Fly(wind: new Vector3(1, 0, 3));
+        Push push = Fly(air: Air.Breezy(new Vector3(1, 0, 3)));
 
         Assert.True(push.Force.Z > 100);
         Assert.Equal(0, push.Force.X, tolerance: 0.01f);
@@ -111,7 +112,7 @@ public sealed class ShipFlightTests
     {
         BodyMotion tilted = Moving(Vector3.Zero) with { Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitZ, 0.5f) };
 
-        Assert.True(_ship.Entity.Fly(tilted, Vector3.Zero, Step).Torque.Z < -100);
+        Assert.True(_ship.Entity.Fly(tilted, Air.Calm, Step).Torque.Z < -100);
     }
 
     [Fact]
@@ -123,14 +124,85 @@ public sealed class ShipFlightTests
         Assert.Equal(_ship.Entity.Mass * Earth.Gravity, push.Force.Y, tolerance: 0.1f);
     }
 
+    [Fact]
+    public void A_wall_carries_a_ship_along_and_turns_it()
+    {
+        WeatherWall wall = new(WallKind.SandStorm, new WorldPosition(-5000, 0, 0), new WorldPosition(5000, 0, 0));
+        Vector3 stream = wall.WindAt(Start);
+
+        Push push = Fly(air: new Air(stream, stream, new Squall(wall, Distance: 0)), times: 200);
+
+        Assert.True(push.Force.X > 0);
+        Assert.True(push.Torque.Y > 0);
+    }
+
+    [Fact]
+    public void A_gust_grows_and_fades()
+    {
+        WeatherWall wall = new(WallKind.WindRift, new WorldPosition(-5000, 0, 0), new WorldPosition(5000, 0, 0));
+        Air air = new(Vector3.Zero, Vector3.Zero, new Squall(wall, Distance: 0));
+        float calm = Fly().Force.Y;
+
+        float[] blows = [.. Enumerable.Range(0, 40).Select(_ => calm - Fly(air: air).Force.Y)];
+
+        int worst = Array.IndexOf(blows, blows.Max());
+        Assert.InRange(worst, 3, 7);
+        Assert.True(blows[0] < blows[worst] / 4);
+        Assert.Equal(0, blows[^1], tolerance: 1f);
+        Assert.Equal(wall.Force.Big.Strength + wall.Force.Small.Strength, blows.Sum() * Step, tolerance: 500);
+    }
+
+    [Fact]
+    public void Broken_parts_do_nothing()
+    {
+        ShipPartEntity engine = _ship.Add(ShipPartKind.Engine, _ship.Entity.Centre, stats: Strong);
+        _ship.Add(ShipPartKind.Generator, Vector3.Zero, fuel: 2);
+        _ship.Entity.Steering = Steering.Neutral with { Throttle = 1 };
+        engine.Condition.Worsen(engine.Condition.Most - 1);
+
+        Assert.Equal(0, Fly(times: 300).Force.Z);
+    }
+
+    /// <summary>Players of the original game measured a speed in knots of 50 times the root of twice the power per kilogram.</summary>
+    [Fact]
+    public void A_ship_goes_as_fast_as_in_the_original()
+    {
+        const float knotsPerMetrePerSecond = 1.944f;
+        const int power = 150;
+        AddEngines(power);
+        float speed = 50 * MathF.Sqrt(2 * power / _ship.Entity.Mass) / knotsPerMetrePerSecond;
+
+        Assert.True(Fly(velocity: new Vector3(0, 0, speed - 1), times: 1000).Force.Z > 0);
+        Assert.True(Fly(velocity: new Vector3(0, 0, speed + 1)).Force.Z < 0);
+    }
+
+    /// <summary>They also wrote that a wind rift takes about 60 power, and that 32 is not enough.</summary>
+    [Theory]
+    [InlineData(32, false)]
+    [InlineData(70, true)]
+    public void A_wind_rift_takes_strong_engines(int power, bool succeeds)
+    {
+        AddEngines(power);
+        Air rift = Air.Calm with { Stream = new Vector3(0, 0, -WallForce.Of(WallKind.WindRift).Wind) };
+
+        Assert.Equal(succeeds, Fly(air: rift, times: 1000).Force.Z > 0);
+    }
+
+    private void AddEngines(int power)
+    {
+        _ship.Add(ShipPartKind.Engine, _ship.Entity.Centre, stats: new Dictionary<string, int> { ["power"] = power, ["fuelEfficiency"] = 50 });
+        _ship.Add(ShipPartKind.Generator, Vector3.Zero, fuel: 100);
+        _ship.Entity.Steering = Steering.Neutral with { Throttle = 1 };
+    }
+
     private static BodyMotion Moving(Vector3 velocity) => new(Start, Quaternion.Identity, velocity, Vector3.Zero, IsAtRest: false);
 
-    private Push Fly(Vector3 velocity = default, Vector3 wind = default, int times = 1)
+    private Push Fly(Vector3 velocity = default, Air? air = null, int times = 1)
     {
         Push push = default;
         for (int i = 0; i < times; i++)
         {
-            push = _ship.Entity.Fly(Moving(velocity), wind, Step);
+            push = _ship.Entity.Fly(Moving(velocity), air ?? Air.Calm, Step);
         }
 
         return push;

@@ -38,6 +38,10 @@ public sealed class GameClient(HttpClient http)
 
     public Task<(HttpStatusCode Status, JToken Body)> Get(string path) => Send(HttpMethod.Get, path);
 
+    /// <summary>Sends a request as one of the account's characters.</summary>
+    public Task<(HttpStatusCode Status, JToken Body)> SendAs(string uid, HttpMethod method, string path, JObject? body) =>
+        Send(method, path, body, request => request.Headers.Add("CharacterUid", uid));
+
     public async Task<ClientCharacterData> CreateCharacter(string name)
     {
         ClientCharacterData character = new ClientLobby((JObject)(await ReserveSlot()).Body).Reserved[0];

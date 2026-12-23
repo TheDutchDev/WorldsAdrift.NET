@@ -5,6 +5,7 @@ using WorldsAdrift.Domain.World;
 
 namespace WorldsAdrift.Application.World.Handlers;
 
+/// <summary>The client reports the salvage tool and the repair tool in the same way.</summary>
 public sealed class ReadSalvager(WorldSessions sessions, ISalvagerProtocol protocol, IEventBus events)
     : PlayerRequestHandler(PlayerComponents.Salvager, sessions)
 {
@@ -14,8 +15,20 @@ public sealed class ReadSalvager(WorldSessions sessions, ISalvagerProtocol proto
         {
             if (session.FindEntity(shot.Target) is { } target)
             {
-                events.Publish(new EntityShot(session, target, shot.Point));
+                Publish(session, target, shot);
             }
+        }
+    }
+
+    private void Publish(PlayerSession session, WorldEntity target, SalvagerShot shot)
+    {
+        if (session.Player.HasRepairToolInHand)
+        {
+            events.Publish(new EntityMended(session, target));
+        }
+        else
+        {
+            events.Publish(new EntityShot(session, target, shot.Point));
         }
     }
 }

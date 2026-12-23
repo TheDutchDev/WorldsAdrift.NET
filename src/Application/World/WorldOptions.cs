@@ -1,3 +1,5 @@
+using WorldsAdrift.Domain.World;
+
 namespace WorldsAdrift.Application.World;
 
 public sealed class WorldOptions
@@ -10,6 +12,9 @@ public sealed class WorldOptions
 
     /// <summary>How many times as much databanks teach as in the original.</summary>
     public int KnowledgeMultiplier { get; init; } = 1;
+
+    /// <summary>Where players can fight each other.</summary>
+    public WarRules WarRules { get; init; } = WarRules.Everywhere;
 
     public TimeSpan HeartbeatInterval { get; init; } = TimeSpan.FromSeconds(10);
 

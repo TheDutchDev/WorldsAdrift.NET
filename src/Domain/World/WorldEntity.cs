@@ -25,6 +25,9 @@ public abstract class WorldEntity(EntityId id, Prefab prefab, WorldPosition posi
     /// <summary>What it belongs to, or null when it is on its own. Both come and go together.</summary>
     public virtual WorldEntity? Anchor => null;
 
+    /// <summary>How damaged it is, or null when nothing can damage it.</summary>
+    public virtual Condition? Condition => null;
+
     /// <summary>A player's own character looks different to that player than to others.</summary>
     public virtual Prefab PrefabSeenBy(PlayerEntity viewer) => Prefab;
 

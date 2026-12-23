@@ -324,6 +324,6 @@
     {"id": "1736840913", "name": "The Orbiting Gardens", "position": {"x": -10984.6, "y": -353, "z": 6438.2}, "tier": 3, "culture": "Kioki", "databanks": 5, "hasTurrets": true, "metals": {"epilar": 5, "gold": 6, "steel": 3, "titanium": 5}, "woods": ["ash", "elm"]},
     {"id": "1737225438", "name": "Jadayu", "position": {"x": -7607.1, "y": 348, "z": -494.4}, "tier": 3, "culture": "Kioki", "databanks": 5, "metals": {"epilar": 6, "silver": 3}, "woods": ["ash", "elm", "hemlock"]},
     {"id": "1740220808", "name": "Saborian Dark Academy", "position": {"x": 5554.2, "y": 174, "z": -8592.8}, "tier": 4, "culture": "Saborian", "databanks": 5, "metals": {"copper": 10, "epilar": 8, "eternium": 8, "iron": 9, "lead": 8, "nickel": 7, "orthite": 8, "silver": 9, "steel": 10, "tin": 8, "titanium": 10}, "woods": ["hemlock"]},
-    {"id": "1431299145", "name": "Haven", "position": {"x": 17443, "y": 0, "z": 0}, "tier": 1, "culture": "Saborian", "databanks": 3, "isHaven": true, "metals": {"iron": 1, "lead": 1}, "woods": ["birch", "oak"]}
+    {"id": "1431299145", "name": "Haven", "position": {"x": 17443, "y": 0, "z": 0}, "tier": 1, "culture": "Saborian", "databanks": 5, "isHaven": true, "metals": {"iron": 1, "lead": 1}, "woods": ["birch", "oak"]}
   ]
 }

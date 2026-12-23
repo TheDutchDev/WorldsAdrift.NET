@@ -3,7 +3,7 @@ using WorldsAdrift.Application.World.Crafting;
 using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Application.World.Inventories;
 using WorldsAdrift.Domain.Crafting;
-using WorldsAdrift.Domain.World.Placed;
+using WorldsAdrift.Domain.World;
 
 namespace WorldsAdrift.Application.World.Handlers;
 
@@ -13,20 +13,20 @@ public sealed class TendStation(WorldStage stage, ICraftingProtocol crafting, In
 {
     public void Handle(PlaceOccupied @event)
     {
-        if (@event.Place is StationEntity station)
+        if (@event.Place is IStation station)
         {
             Workbench workbench = station.Open(@event.Session.Player);
-            stage.Update(station, crafting.Describe(workbench), crafting.Opened(@event.Session.Player, workbench));
+            stage.Update(@event.Place, crafting.Describe(workbench), crafting.Opened(@event.Session.Player, workbench));
         }
     }
 
     /// <summary>Something that is being crafted continues without the player.</summary>
     public void Handle(PlaceVacated @event)
     {
-        if (@event.Place is StationEntity { Workbench: { IsEmpty: false, IsCrafting: false } workbench } station)
+        if (@event.Place is IStation { Workbench: { IsEmpty: false, IsCrafting: false } workbench })
         {
             workbench.ReturnAll();
-            stage.Update(station, crafting.Describe(workbench));
+            stage.Update(@event.Place, crafting.Describe(workbench));
             keeper.Commit(@event.Session);
         }
     }

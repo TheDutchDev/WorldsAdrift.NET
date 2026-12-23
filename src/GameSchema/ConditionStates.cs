@@ -12,8 +12,8 @@ namespace WorldsAdrift.GameSchema;
 internal static class ConditionStates
 {
     /// <summary>Something that players get back as it is. The client fails when something is made of nothing.</summary>
-    public static SalvageAndRepairState.Data Salvageable(ItemStack item) =>
-        Salvageable(item.Type.Id, SlottedMaterials.Of([item]));
+    public static SalvageAndRepairState.Data Salvageable(ItemStack item, bool isRepairable = false) =>
+        Salvageable(item.Type.Id, SlottedMaterials.Of([item]), isRepairable: isRepairable);
 
     public static SalvageAndRepairState.Data Salvageable(
         string itemType, Improbable.Collections.List<SlottedMaterial> materials, bool isSalvageable = true, bool isRepairable = false) => new(

@@ -14,4 +14,7 @@ public interface IShipProtocol
 
     /// <summary>Which parts are attached to something.</summary>
     ComponentPayload DescribeLoad(IEnumerable<ShipPartEntity> parts);
+
+    /// <summary>Whether the frame is being taken apart.</summary>
+    ComponentPayload DescribeDissolving(ShipEntity ship);
 }

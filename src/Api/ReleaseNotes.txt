@@ -1,0 +1,12 @@
+<size=14>Local server|Update 32 client</size>
+<size=11>About this server</size>
+- This is a rebuilt server for the last public version of the game. It is not made by Bossa Studios.
+- What Bossa never published, such as exact damage numbers, is estimated from the game itself and from what players wrote down.
+<size=11>On the ground</size>
+- Lightning strikes every island from below now and then. It brings back metal, fuel, chests and turrets, swallows loose ship parts, and damages shipyards.
+- When you die, your backpack stays behind in a bag. What you wear and what is on your belt stays with you.
+- Alliances can claim islands with a Territory Control Tower.
+<size=11>In the air</size>
+- Register at a personal reviver to own a ship. It leaves the world with you, unless it is docked.
+- Craft Moonshine at a camp fire or a stove, and pour it in a fuel tank for twenty seconds of extra thrust.
+- Stoves and looms work on board.

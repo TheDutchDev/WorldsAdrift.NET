@@ -1,4 +1,5 @@
 using WorldsAdrift.Domain.Crafting;
+using WorldsAdrift.Domain.World.Lore;
 
 namespace WorldsAdrift.Domain.Characters;
 
@@ -8,9 +9,11 @@ public sealed class Knowledge(
     int lifetimePoints = 0,
     IEnumerable<DatabankId>? databanks = null,
     IReadOnlyDictionary<string, int>? nodeUses = null,
-    SchematicMemory? memory = null)
+    SchematicMemory? memory = null,
+    IEnumerable<LoreId>? lore = null)
 {
     private readonly HashSet<DatabankId> _databanks = [.. databanks ?? []];
+    private readonly HashSet<LoreId> _lore = [.. lore ?? []];
     private readonly Dictionary<string, int> _nodeUses = new(nodeUses ?? new Dictionary<string, int>());
 
     /// <summary>What is left to spend.</summary>
@@ -21,6 +24,9 @@ public sealed class Knowledge(
 
     public IReadOnlyCollection<DatabankId> Databanks => _databanks;
 
+    /// <summary>The pieces of old writings in the log book.</summary>
+    public IReadOnlyCollection<LoreId> Lore => _lore;
+
     /// <summary>How often each node of the knowledge tree was bought.</summary>
     public IReadOnlyDictionary<string, int> NodeUses => _nodeUses;
 
@@ -29,17 +35,10 @@ public sealed class Knowledge(
     public bool Knows(DatabankId databank) => _databanks.Contains(databank);
 
     /// <summary>Returns false when there is nothing new in it.</summary>
-    public bool Learn(DatabankId databank, int points)
-    {
-        if (!_databanks.Add(databank))
-        {
-            return false;
-        }
+    public bool Learn(DatabankId databank, int points) => _databanks.Add(databank) && Gain(points);
 
-        Points += points;
-        LifetimePoints += points;
-        return true;
-    }
+    /// <summary>Returns false when the piece is in the log book already.</summary>
+    public bool Collect(LorePiece piece) => _lore.Add(piece.Id) && Gain(piece.Knowledge);
 
     /// <summary>Buys a node. Nothing changes unless it succeeds.</summary>
     /// <param name="node">What to buy.</param>
@@ -73,7 +72,19 @@ public sealed class Knowledge(
         _nodeUses[node.Id] = uses + 1;
         Memory.AddSlots(node.AddsSlots);
         Memory.Learn(schematics);
+        if (node.AddsCipherSlotTo is { } group)
+        {
+            Memory.AddCipherSlot(group);
+        }
+
         return SpendingOutcome.Success;
+    }
+
+    private bool Gain(int points)
+    {
+        Points += points;
+        LifetimePoints += points;
+        return true;
     }
 
     private bool IsUnlocked(KnowledgeNode? node) => node is not null && UsesOf(node.Id) >= node.UsesToUnlock;

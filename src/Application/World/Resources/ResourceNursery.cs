@@ -19,7 +19,10 @@ public sealed class ResourceNursery(
 {
     private const string Fuel = "fuel";
     private const string AtlasShard = "atlasShard";
-    private const int ScrapsPerDeposit = 5;
+
+    /// <summary>The number that the last large update brought.</summary>
+    private const int ScrapsPerDeposit = 3;
+
     private const int ScrapLooks = 8;
 
     public void Plant(PrefabSpot spot, int quality)

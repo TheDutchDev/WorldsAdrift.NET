@@ -1,10 +1,14 @@
 using WorldsAdrift.Domain.World.Islands;
+using WorldsAdrift.Domain.World.Ships;
 
 namespace WorldsAdrift.Domain.World;
 
 /// <summary>Everything that exists. The client treats ids below 1 as invalid, so the islands start at 1.</summary>
 public sealed class GameWorld
 {
+    /// <summary>The height in metres below which nothing comes back. Far below the lowest island. A guess.</summary>
+    public const double LowestPlace = -1_000;
+
     private readonly Dictionary<EntityId, WorldEntity> _entities = [];
     private readonly IWorldAtlas _atlas;
     private long _lastId;
@@ -29,6 +33,9 @@ public sealed class GameWorld
     public Region RegionOf(WorldPosition position) => _atlas.Regions.MinBy(region => position.HorizontalDistanceTo(region.Centre))!;
 
     public IslandEntity NearestIsland(WorldPosition position) => Islands.MinBy(island => position.HorizontalDistanceTo(island.Position))!;
+
+    /// <summary>The ship on which that place is, if any.</summary>
+    public ShipEntity? ShipAt(WorldPosition position) => Entities.OfType<ShipEntity>().FirstOrDefault(ship => ship.Carries(position));
 
     public TEntity Add<TEntity>(Func<EntityId, TEntity> create) where TEntity : WorldEntity
     {

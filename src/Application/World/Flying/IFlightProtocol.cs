@@ -13,6 +13,9 @@ public interface IFlightProtocol
     /// <summary>Tells a player which ship they steer, or that they no longer do.</summary>
     ComponentPayload DescribePiloting(HelmEntity? helm);
 
+    /// <summary>Tells a player what they sit on, or that they no longer do.</summary>
+    ComponentPayload DescribeSitting(SeatEntity? seat);
+
     /// <summary>How the levers of the ship stand.</summary>
     IReadOnlyList<ComponentPayload> DescribeSteering(ShipEntity ship);
 
@@ -21,6 +24,9 @@ public interface IFlightProtocol
 
     /// <summary>Where the ship is and where it is going.</summary>
     IReadOnlyList<ComponentPayload> DescribeMotion(ShipEntity ship, BodyMotion motion, DateTimeOffset moment);
+
+    /// <summary>How hot an engine is.</summary>
+    IReadOnlyList<ComponentPayload> DescribeHeat(EngineEntity engine);
 
     /// <summary>What a part that takes part in the flight is doing. Empty for other parts.</summary>
     IReadOnlyList<ComponentPayload> DescribeWork(ShipPartEntity part);

@@ -21,6 +21,11 @@ public interface IPhysicsEngine
     /// <summary>Keeps pushing something that moves, until told otherwise.</summary>
     void Push(EntityId id, Push push);
 
+    /// <summary>Hits something that moves, or that lies still but is loose.</summary>
+    /// <param name="impulse">In newton second.</param>
+    /// <param name="place">Where it is hit.</param>
+    void Kick(EntityId id, Vector3 impulse, WorldPosition place);
+
     /// <summary>Does nothing when it is not there.</summary>
     void Remove(EntityId id);
 
@@ -29,6 +34,10 @@ public interface IPhysicsEngine
 
     /// <summary>Whether something stands between two places.</summary>
     bool IsBlocked(WorldPosition from, WorldPosition to);
+
+    /// <summary>Returns the first thing between two places, or null when there is nothing.</summary>
+    /// <param name="ignored">What does not count.</param>
+    Obstacle? FindObstacle(WorldPosition from, WorldPosition to, EntityId ignored);
 
     /// <summary>Lets time pass. Returns everything that moved, and what just came to rest.</summary>
     IReadOnlyDictionary<EntityId, BodyMotion> Advance(TimeSpan time);

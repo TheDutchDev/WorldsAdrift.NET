@@ -15,6 +15,7 @@ internal sealed class ChatProtocol : IChatProtocol
         ["shout"] = ChatChannel.Shout,
         ["crew"] = ChatChannel.Crew,
         ["alliance"] = ChatChannel.Alliance,
+        ["territory_broadcast"] = ChatChannel.Territory,
     };
 
     public ChatMessage? ReadMessage(ComponentPayload command) =>
@@ -32,15 +33,20 @@ internal sealed class ChatProtocol : IChatProtocol
         CommandCodec.ResponseOf(new SocialWorkerRelay.Commands.RelayMessage.Response(new Option<string>()));
 
     /// <summary>The name comes from the server, so that nobody can speak for someone else.</summary>
-    public ComponentPayload Deliver(ChatMessage message, PlayerEntity speaker)
+    public ComponentPayload Deliver(ChatMessage message, PlayerEntity speaker) =>
+        Deliver(message, speaker.Character.Name ?? string.Empty, speaker.Id.Value);
+
+    public ComponentPayload Deliver(ChatMessage message, string speaker) => Deliver(message, speaker, speakerId: 0);
+
+    private static ComponentPayload Deliver(ChatMessage message, string speaker, long speakerId)
     {
         ChatLine line = new(
             Channels.Single(channel => channel.Value == message.Channel).Key,
             message.Text,
-            speaker.Character.Name ?? string.Empty,
+            speaker,
             FromMembershipUid: string.Empty,
             message.Number,
-            speaker.Id.Value);
+            speakerId);
         return CommandCodec.RequestOf(
             new NewChatListener.Commands.ReceiveChat.Request(ChatMessageType.DefaultChat, JsonSerializer.Serialize(line)));
     }

@@ -17,14 +17,15 @@ internal sealed class SlottedMaterials(ISchematicCatalog catalog, IDesignCatalog
         .Max();
 
     public Improbable.Collections.List<SlottedMaterial> On(Workbench workbench) =>
-        [.. Enumerable.Range(0, _slotCount).Select(slot => ToClient(slot, workbench.Materials.ElementAtOrDefault(slot)))];
+        [.. Enumerable.Range(0, _slotCount).Select(slot => ToClient(
+            slot, workbench.Materials.ElementAtOrDefault(slot), workbench.Dyes.ElementAtOrDefault(slot)))];
 
     /// <summary>What something is made of.</summary>
     public static Improbable.Collections.List<SlottedMaterial> Of(IReadOnlyList<ItemStack> materials) =>
-        [.. materials.Select((material, slot) => ToClient(slot, material))];
+        [.. materials.Select((material, slot) => ToClient(slot, material, Dye.PigmentOf(material) is null ? null : material))];
 
-    private static SlottedMaterial ToClient(int slot, ItemStack? material) => new(
-        slot, ToRawMaterial(material), material?.Amount ?? 0, customizationMaterial: new Option<RawMaterial>());
+    private static SlottedMaterial ToClient(int slot, ItemStack? material, ItemStack? dye) => new(
+        slot, ToRawMaterial(material), material?.Amount ?? 0, dye is null ? new Option<RawMaterial>() : ToRawMaterial(dye));
 
     private static RawMaterial ToRawMaterial(ItemStack? material) => material is null
         ? new RawMaterial(materialTypeId: string.Empty, quality: 0, category: string.Empty, meta: [])

@@ -1,4 +1,3 @@
-using System.Numerics;
 using WorldsAdrift.Application.Events;
 using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Application.World.Weather;
@@ -8,7 +7,7 @@ using WorldsAdrift.Domain.World.Weather;
 namespace WorldsAdrift.Application.World.Handlers;
 
 /// <summary>Gives all regions around players the same wind, which changes slowly.</summary>
-public sealed class ChangeWeather(WorldStage stage, WorldSessions sessions, IWeatherProtocol protocol)
+public sealed class ChangeWeather(WorldStage stage, WorldSessions sessions, Sky sky, IWeatherProtocol protocol)
     : IWeather, IEventHandler<SecondPassed>, IEventHandler<PhysicsDue>
 {
     /// <summary>How many regions there are to every side of a player's.</summary>
@@ -20,7 +19,7 @@ public sealed class ChangeWeather(WorldStage stage, WorldSessions sessions, IWea
     private readonly Dictionary<(int X, int Z), WeatherCellEntity> _cells = [];
     private TimeSpan _unannounced;
 
-    public Vector3 WindAt(WorldPosition position) => _breeze.Wind;
+    public Air AirAt(WorldPosition position) => sky.AirAt(position, _breeze.Wind);
 
     /// <summary>The sky has far too many regions to describe them all.</summary>
     public void Handle(SecondPassed @event)

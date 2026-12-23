@@ -62,10 +62,12 @@ public sealed class SurvivingTests
         Ask(RevivalRequest.ReviveNearby);
         Assert.True(Player.Health.IsAlive);
         Assert.Equal(SpawnPoint, Player.Position);
-        Assert.Equal(["update 2: 190605", "update 2: 1077"], _world.Drain());
+        Assert.False(Player.IsActive);
+        Assert.Equal(["update 2: 190001", "update 2: 190605", "update 2: 1077"], _world.Drain());
 
         Ask(RevivalRequest.Arrive);
-        Assert.Equal(["update 2: 1092"], _world.Drain());
+        Assert.True(Player.IsActive);
+        Assert.Equal(["update 2: 1092", "update 2: 190002"], _world.Drain());
     }
 
     [Fact]

@@ -7,20 +7,18 @@ using Bossa.Travellers.World;
 using Improbable.Math;
 using Improbable.Worker;
 using WorldsAdrift.Domain.World;
-using WorldsAdrift.Domain.World.Weather;
 
 namespace WorldsAdrift.GameSchema.Templates;
 
-/// <summary>World time, weather and the server health values shown in the client's debug screens.</summary>
-internal sealed class EnvironmentTemplates : IComponentTemplates
+/// <summary>World time and the server health values shown in the client's debug screens.</summary>
+internal sealed class EnvironmentTemplates(TimeProvider clock) : IComponentTemplates
 {
     private const string ServerName = "local";
 
     public void AddTo(ComponentTemplateCatalog catalog)
     {
         AddToPlayersAndIslands(catalog, _ => new WorldData.Data(NoEntity.Id, time: 0.15f, timeRate: 1, days: 1));
-        AddToPlayersAndIslands(catalog, _ => new FSimTimeState.Data(fsimTime: 0.15f, ServerName, epochTime: 0));
-        catalog.Add((WeatherCellEntity cell) => WeatherProtocol.StateOf(cell.Breeze));
+        AddToPlayersAndIslands(catalog, _ => new FSimTimeState.Data(fsimTime: 0.15f, ServerName, clock.GetUtcNow().ToUnixTimeMilliseconds()));
         AddToPlayersAndIslands(catalog, _ => new RadialStormState.Data(weight: 0));
         AddToPlayersAndIslands(catalog, _ => new GamePropertiesState.Data(properties: []));
         AddToPlayersAndIslands(catalog, _ => new GsimEventAuditState.Data(auditEventCounts: []));
@@ -37,6 +35,7 @@ internal sealed class EnvironmentTemplates : IComponentTemplates
             ServerName,
             pveStatusBitmask: 0));
     }
+
     private static void AddToPlayersAndIslands<TComponent>(
         ComponentTemplateCatalog catalog, Func<WorldEntity, IComponentData<TComponent>> create)
         where TComponent : IComponentMetaclass

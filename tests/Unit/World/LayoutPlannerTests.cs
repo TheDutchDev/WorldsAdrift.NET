@@ -15,7 +15,7 @@ public sealed class LayoutPlannerTests
         HasRevivalChamber = true,
     };
 
-    private readonly LayoutPlanner _planner = new(new FakeTreeCatalog());
+    private readonly LayoutPlanner _planner = new(new FakeTreeCatalog(), new FakeTurretCatalog());
 
     [Fact]
     public void An_island_gets_everything_that_belongs_there()
@@ -28,6 +28,18 @@ public sealed class LayoutPlannerTests
         Assert.NotEmpty(layout.Chests);
         Assert.Equal(5, layout.Databanks.Count);
         Assert.NotNull(layout.RevivalChamber);
+    }
+
+    [Fact]
+    public void Turrets_do_not_change_anything_else_and_leave_newcomers_alone()
+    {
+        IslandLayout guarded = _planner.For(Here with { HasTurrets = true }, Field());
+
+        Assert.Empty(_planner.For(Here, Field()).Turrets);
+        Assert.Equal(_planner.For(Here, Field()).Trees, guarded.Trees);
+        Assert.NotEmpty(guarded.Turrets);
+        Assert.All(guarded.Turrets, turret => Assert.True((turret.Position - guarded.Landing.Position).Length() > 30));
+        Assert.All(guarded.Turrets, turret => Assert.True((turret.Position - guarded.RevivalChamber!.Position).Length() > 30));
     }
 
     [Fact]

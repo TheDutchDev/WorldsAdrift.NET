@@ -5,6 +5,7 @@ using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Application.World.Inventories;
 using WorldsAdrift.Domain.Crafting;
 using WorldsAdrift.Domain.Items;
+using WorldsAdrift.Domain.World.Ships;
 
 namespace WorldsAdrift.Application.World.Handlers;
 
@@ -32,6 +33,11 @@ public sealed class FinishCrafting(
         }
 
         stage.Update(@event.Place, crafting.Describe(workbench), crafting.Finished(schematic));
+        if (@event.Place is ShipStationEntity)
+        {
+            stage.Update(@event.Place, crafting.Emptied());
+        }
+
         keeper.Commit(session);
         if (used is not null && schematic.Product is BulkyProduct product)
         {

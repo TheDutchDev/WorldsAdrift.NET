@@ -58,11 +58,12 @@ public sealed class PlacingTests : IAsyncLifetime
     }
 
     [Theory]
-    [InlineData("campfire", "Campfire")]
-    [InlineData("craftingStation", "CraftingStation")]
-    public void A_station_can_be_placed_and_opened(string item, string prefab)
+    [InlineData("campfire", "Campfire", 5)]
+    [InlineData("craftingStation", "CraftingStation", 30)]
+    public void A_station_can_be_placed_and_opened(string item, string prefab, float reach)
     {
         EntityId station = _islander.Place(item, prefab);
+        Assert.Equal(reach, Assert.Single(_islander.UseOf(station).interactions).radius);
         EntityId? openedBy = null;
         _client.OnUpdate<CraftingStationClientState>(update =>
             openedBy ??= ((CraftingStationClientState.Update)update).playerStartCrafting.Select(opened => (EntityId?)opened.playerId).FirstOrDefault());

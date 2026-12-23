@@ -7,7 +7,8 @@ public sealed class WeatherCellEntity(EntityId id, WorldPosition corner, Breeze 
     /// <summary>The length of its sides, in metres. The client uses the same.</summary>
     public const int Size = 500;
 
-    public override float ViewDistance => 2500;
+    /// <summary>Enough for the farthest corner of the regions that are kept around a player.</summary>
+    public override float ViewDistance => 3000;
 
     public Breeze Breeze { get; } = breeze;
 }

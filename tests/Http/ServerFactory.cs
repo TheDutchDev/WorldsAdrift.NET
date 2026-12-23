@@ -10,6 +10,7 @@ public sealed class ServerFactory : WebApplicationFactory<Program>
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseSetting("Storage:CharacterFile", Path.Combine(_dataDirectory, "characters.json"));
+        builder.UseSetting("Storage:SocialFile", Path.Combine(_dataDirectory, "social.json"));
         builder.UseSetting("World:Enabled", "false");
     }
 

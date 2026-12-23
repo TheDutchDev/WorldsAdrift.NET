@@ -9,8 +9,6 @@ namespace WorldsAdrift.GameSchema.Templates;
 
 internal sealed class InventoryTemplates : IComponentTemplates
 {
-    private const int AllTools = 30;
-
     public void AddTo(ComponentTemplateCatalog catalog)
     {
         catalog.Add((PlayerEntity player) => new InventoryState.Data(
@@ -29,7 +27,7 @@ internal sealed class InventoryTemplates : IComponentTemplates
             WearableUtilities utilities = WearableUtilities.Of(player.Inventory);
             return new WearableUtilsState.Data(utilities.ItemIds, utilities.Healths, utilities.Active);
         });
-        catalog.AddForClient((PlayerEntity _) => new ToolState.Data(AllTools));
+        catalog.Add((PlayerEntity player) => new ToolState.Data(Gauntlet.UnlockedFor(player.Inventory)));
         catalog.AddForClient((PlayerEntity _) => new ToolRequestState.Data());
         catalog.AddForClient((PlayerEntity _) => new MountedGunShotState.Data());
         catalog.AddForClient((PlayerEntity _) => new ReferenceDataRequestState.Data());

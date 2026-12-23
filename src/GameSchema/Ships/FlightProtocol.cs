@@ -1,5 +1,6 @@
 using Bossa.Travellers.Controls;
 using Bossa.Travellers.Motion.Prediction;
+using Bossa.Travellers.Physical;
 using Bossa.Travellers.Ship;
 using Improbable.Corelib.Math;
 using Improbable.Math;
@@ -23,7 +24,7 @@ internal sealed class FlightProtocol : IFlightProtocol
         fuelConsumption: 0,
         ship.Steering.Axes.ToGame(),
         ship.Steering.Vertical,
-        isBoosting: false,
+        isBoosting: ship.Boost.IsActive,
         boostCooldownTime: 0);
 
     public static FuelTankState.Data TankOf(ShipEntity ship) => new(ship.FuelCapacity, ship.Fuel, subtanks: 0);
@@ -32,7 +33,7 @@ internal sealed class FlightProtocol : IFlightProtocol
         ? new FuelGaugeState.Data(ship.FuelCapacity, ship.Fuel)
         : new FuelGaugeState.Data(capacity: 0, fuel: 0);
 
-    public static ShipEngineState.Data StateOf(EngineEntity engine, float overheatTemperature)
+    public static ShipEngineState.Data StateOf(EngineEntity engine)
     {
         Steering steering = SteeringOf(engine);
         return new ShipEngineState.Data(
@@ -42,12 +43,17 @@ internal sealed class FlightProtocol : IFlightProtocol
             engine.Consumption,
             currentPercentSpin: engine.Spin,
             spinup: Unchanged,
-            overheatTemperature,
+            EngineHeat.Overheated,
             shipThrottle: steering.Throttle,
             shipVertical: steering.Vertical,
             heatEfficiency: Unchanged,
-            boost: 0);
+            engine.BoostPower);
     }
+
+    public static TemperatureState.Data TemperatureOf(EngineEntity engine) => new(engine.Heat.Temperature, engine.Part.Cooling);
+
+    public static OverheatingShipPartState.Data OverheatingOf(EngineEntity engine) => new(
+        canSupercool: false, EngineHeat.Overheated, EngineHeat.CoolEnough, isSupercooling: false, engine.Heat.IsOverheated);
 
     public static WingState.Data StateOf(WingEntity wing)
     {
@@ -71,14 +77,10 @@ internal sealed class FlightProtocol : IFlightProtocol
             input.throttle.HasValue ? Within(input.throttle.Value) : previous.Throttle);
     }
 
-    public ComponentPayload DescribePiloting(HelmEntity? helm)
-    {
-        PilotState.Update update = new PilotState.Update()
-            .SetDrivingEntityId(helm?.Attachment?.Ship.Id.ToGame() ?? NoEntity.Id)
-            .SetControlEntityId(helm?.Id.ToGame() ?? NoEntity.Id)
-            .SetControlType(helm is null ? ControlVehicleType.None : ControlVehicleType.Ship);
-        return Payload.Of(helm is null ? update.AddStopPiloting(default) : update.AddStartPiloting(default));
-    }
+    public ComponentPayload DescribePiloting(HelmEntity? helm) => DescribeControl(helm?.Attachment?.Ship, helm, ControlVehicleType.Ship);
+
+    /// <summary>For the client, sitting is a kind of driving.</summary>
+    public ComponentPayload DescribeSitting(SeatEntity? seat) => DescribeControl(seat, seat, ControlVehicleType.Furniture);
 
     public IReadOnlyList<ComponentPayload> DescribeSteering(ShipEntity ship) =>
         [DescribeLevers(ship.Steering), Payload.Of(ControlsOf(ship).ToUpdate())];
@@ -91,6 +93,9 @@ internal sealed class FlightProtocol : IFlightProtocol
         Payload.Of(Transforms.ChangeOf(ship, isAtRest: ship.Dock is not null)),
         Payload.Of(TankOf(ship).ToUpdate()),
     ];
+
+    public IReadOnlyList<ComponentPayload> DescribeHeat(EngineEntity engine) =>
+        [Payload.Of(TemperatureOf(engine).ToUpdate()), Payload.Of(OverheatingOf(engine).ToUpdate())];
 
     public IReadOnlyList<ComponentPayload> DescribeWork(ShipPartEntity part) => part switch
     {
@@ -106,6 +111,18 @@ internal sealed class FlightProtocol : IFlightProtocol
         { Type.Kind: Domain.Ships.ShipPartKind.Instrument } => [Payload.Of(GaugeOf(part).ToUpdate())],
         _ => [],
     };
+
+    /// <param name="vehicle">What the player drives, or null to let go of it.</param>
+    /// <param name="place">Where the player does that.</param>
+    /// <param name="type">What kind of vehicle it is.</param>
+    private static ComponentPayload DescribeControl(Domain.World.WorldEntity? vehicle, ShipPartEntity? place, ControlVehicleType type)
+    {
+        PilotState.Update update = new PilotState.Update()
+            .SetDrivingEntityId(vehicle?.Id.ToGame() ?? NoEntity.Id)
+            .SetControlEntityId(place?.Id.ToGame() ?? NoEntity.Id)
+            .SetControlType(place is null ? ControlVehicleType.None : type);
+        return Payload.Of(place is null ? update.AddStopPiloting(default) : update.AddStartPiloting(default));
+    }
 
     private static Steering SteeringOf(ShipPartEntity part) => part.Attachment?.Ship.Steering ?? Steering.Neutral;
 

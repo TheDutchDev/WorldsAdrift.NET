@@ -31,5 +31,16 @@ internal sealed class FakeFlightProtocol : IFlightProtocol
 
     public IReadOnlyList<ComponentPayload> DescribeMotion(ShipEntity ship, BodyMotion motion, DateTimeOffset moment) => [new(Motion, [])];
 
+    /// <summary>What the last player was told to sit on.</summary>
+    public SeatEntity? Seat { get; private set; }
+
+    public ComponentPayload DescribeSitting(SeatEntity? seat)
+    {
+        Seat = seat;
+        return new ComponentPayload(new ComponentId(1108), []);
+    }
+
+    public IReadOnlyList<ComponentPayload> DescribeHeat(EngineEntity engine) => [new ComponentPayload(new ComponentId(1300), [])];
+
     public IReadOnlyList<ComponentPayload> DescribeWork(ShipPartEntity part) => [];
 }

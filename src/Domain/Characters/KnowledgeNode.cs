@@ -16,6 +16,9 @@ public sealed record KnowledgeNode(string Id, int Cost, int UsesToUnlock, IReadO
     /// <summary>How many more schematics of each kind a character can remember.</summary>
     public int AddsSlots { get; init; }
 
+    /// <summary>The group of schematics in which another cipher fits.</summary>
+    public string? AddsCipherSlotTo { get; init; }
+
     public int CostGrowth { get; init; }
 
     public int HighestCost { get; init; } = int.MaxValue;

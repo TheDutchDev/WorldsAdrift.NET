@@ -8,8 +8,9 @@ namespace WorldsAdrift.Domain.World.Islands;
 /// </summary>
 public static class Haven
 {
-    /// <summary>The wreck in which new players wake up.</summary>
-    public static Spot Wreck { get; } = new(new WorldPosition(208, 18, 12), Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.PI));
+    /// <summary>The wreck in which new players wake up. Its dome closes the hole in the deck of the ship on the island, and its hatch opens onto that deck.</summary>
+    public static Spot Wreck { get; } =
+        new(new WorldPosition(206, 17, -2.5f), Quaternion.CreateFromAxisAngle(Vector3.UnitY, float.DegreesToRadians(185)));
 
     /// <summary>The revival chamber that takes them to the rest of the world. Its door faces the mountain.</summary>
     public static Spot Teleporter { get; } = new(new WorldPosition(0, 54.8, 0), Quaternion.CreateFromAxisAngle(Vector3.UnitY, 0.64f));

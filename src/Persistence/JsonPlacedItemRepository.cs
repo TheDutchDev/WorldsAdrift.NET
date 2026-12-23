@@ -1,10 +1,9 @@
-using WorldsAdrift.Domain.Items;
 using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Placed;
 
 namespace WorldsAdrift.Persistence;
 
-public sealed class JsonPlacedItemRepository(string file, IItemCatalog catalog) : IPlacedItemRepository
+public sealed class JsonPlacedItemRepository(string file, ItemReader reader) : IPlacedItemRepository
 {
     /// <summary>The only key in the file.</summary>
     private const string World = "world";
@@ -16,7 +15,7 @@ public sealed class JsonPlacedItemRepository(string file, IItemCatalog catalog) 
     {
         lock (_gate)
         {
-            return [.. (_file.Records.GetValueOrDefault(World) ?? []).Select(record => record.ToPlacedItem(catalog))];
+            return [.. (_file.Records.GetValueOrDefault(World) ?? []).Select(record => record.ToPlacedItem(reader))];
         }
     }
 

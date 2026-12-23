@@ -56,7 +56,7 @@ internal sealed class ShipyardProtocol : IShipyardProtocol
             .. update.loadSchematic.Select(load =>
                 new HullRequest(load.editorId.ToDomain(), load.id, (player, shipyard) => shipyard.Load(player, load.slot))),
             .. update.resetSchematic.Select(reset =>
-                new HullRequest(reset.editorId.ToDomain(), reset.id, (player, shipyard) => shipyard.Load(player, reset.slot))),
+                new HullRequest(reset.editorId.ToDomain(), reset.id, (player, shipyard) => shipyard.Reset(player, reset.slot))),
         ];
     }
 
@@ -83,6 +83,7 @@ internal sealed class ShipyardProtocol : IShipyardProtocol
                 .SetDockedShipId(state.dockedShipId)
                 .SetOwnerCharacterUid(state.ownerCharacterUid)
                 .SetRegisteredCharacterUids(state.registeredCharacterUids)),
+            Payload.Of(BlueprintProtocol.StateOf(shipyard).ToUpdate()),
         ];
     }
 

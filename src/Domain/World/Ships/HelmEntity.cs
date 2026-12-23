@@ -9,6 +9,9 @@ public sealed class HelmEntity(EntityId id, ShipPart part, WorldPosition positio
 {
     public PlayerEntity? User { get; set; }
 
+    /// <summary>Behind the wheel, where the game's own helms have a mark for it.</summary>
+    public override LocalPlace PlaceForUser { get; } = new(new Vector3(0, 0.07f, -1.41f), Quaternion.Identity);
+
     protected override bool IsInUse => User is not null;
 
     /// <summary>It only works on a ship.</summary>

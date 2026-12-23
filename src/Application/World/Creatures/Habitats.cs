@@ -1,5 +1,6 @@
 using System.Numerics;
 using WorldsAdrift.Application.World.Physics;
+using WorldsAdrift.Domain;
 using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Creatures;
 using WorldsAdrift.Domain.World.Islands;
@@ -55,18 +56,16 @@ public sealed class Habitats(IPhysicsEngine physics, Random random)
     }
 
     private WorldPosition Above(PrefabSpot tree) =>
-        tree.Position + (Spread(LowestAboveTree) with { Y = Between(LowestAboveTree, HighestAboveTree) });
+        tree.Position + (Spread(LowestAboveTree) with { Y = random.Between(LowestAboveTree, HighestAboveTree) });
 
     private WorldPosition Over(IslandEntity island, float distance)
     {
         (float x, float z) = MathF.SinCos(random.NextSingle() * MathF.Tau);
-        return island.Position + new Vector3(x * distance, Between(LowestFlight, HighestFlight), z * distance);
+        return island.Position + new Vector3(x * distance, random.Between(LowestFlight, HighestFlight), z * distance);
     }
 
     private PrefabSpot AnyOf(IReadOnlyList<PrefabSpot> trees) => trees[random.Next(trees.Count)];
 
     private Vector3 Spread(float distance) =>
-        new(Between(-distance, distance), Between(-distance, distance), Between(-distance, distance));
-
-    private float Between(float lowest, float highest) => lowest + (random.NextSingle() * (highest - lowest));
+        new(random.Between(-distance, distance), random.Between(-distance, distance), random.Between(-distance, distance));
 }

@@ -11,7 +11,8 @@ namespace WorldsAdrift.Domain.World.Resources;
 public sealed class MetalScrapEntity(EntityId id, MetalDepositEntity deposit, int slot, int look, BodyModel body)
     : DepositPieceEntity(id, new Prefab("MetalDepositScrap"), deposit, slot, deposit.Material, body), ISalvageable
 {
-    private const int Amount = 50;
+    /// <summary>What it was before, times the increase of the last large update.</summary>
+    private const int Amount = 130;
 
     public int Look { get; } = look;
 

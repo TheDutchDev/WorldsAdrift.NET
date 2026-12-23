@@ -2,6 +2,7 @@ using WorldsAdrift.Domain.Characters;
 using WorldsAdrift.Domain.Items;
 using WorldsAdrift.Persistence;
 using WorldsAdrift.Unit.Items;
+using WorldsAdrift.Unit.World;
 
 namespace WorldsAdrift.Unit.Persistence;
 
@@ -43,7 +44,11 @@ public sealed class JsonInventoryRepositoryTests : IDisposable
 
     public void Dispose() => File.Delete(_file);
 
-    private JsonInventoryRepository Open() => new(_file, new FakeItemCatalog());
+    private JsonInventoryRepository Open()
+    {
+        FakeShipPartCatalog parts = new();
+        return new JsonInventoryRepository(_file, new ItemReader(new FakeItemCatalog(), new FakeSchematicCatalog(parts), parts));
+    }
 
     private static string Describe(Item item) =>
         $"{item.Id} {item.Stack.Type.Id} {item.Stack.Amount} {item.Stack.Quality} {string.Join(',', item.Stack.Properties)} {item.Position} {item.HotBarSlot}";

@@ -62,6 +62,9 @@ internal sealed class ShapeFactory(Simulation simulation, BufferPool pool)
             case CollisionShape.Capsule:
                 builder.Add(new Capsule(part.Size.X / 2, MathF.Max(ThinnestCapsule, part.Size.Y - part.Size.X)), pose, mass);
                 break;
+            case CollisionShape.Cylinder:
+                builder.Add(new Cylinder(part.Size.X / 2, part.Size.Y), pose, mass);
+                break;
             case CollisionShape.Ball:
                 builder.Add(new Sphere(part.Size.X / 2), pose, mass);
                 break;

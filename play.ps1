@@ -24,6 +24,7 @@ $options = @(
     '--BossaNet.VersionCheckUrl', "$address/checkVersion"
     '--BossaNet.ClientReleaseNotesUrl', "$address/clientReleaseNotes"
     '--BossaNet.GameDBServerUrl', $address
+    '--Alliances.ServerUrl', $address
     '--Bootstrap.NtpServer', 'time.windows.com'
     # The SpatialOS game server: connect directly, not through Improbable's cloud.
     '--Improbable.Ip', $Server.Host

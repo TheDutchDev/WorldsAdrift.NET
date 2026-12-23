@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using WorldsAdrift.Domain.Crafting;
+using WorldsAdrift.Domain.Ships;
 
 namespace WorldsAdrift.GameSchema.Crafting;
 
@@ -15,8 +16,6 @@ internal sealed record SchematicDescription(
     int AmountToCraft,
     IReadOnlyList<RequirementDescription> CraftingRequirements)
 {
-    public const string ResilienceStat = "hpStat";
-
     public const float FullStat = 100;
 
     /// <summary>What the client divides the hit points of a fixed schematic by, to get a share of the bar.</summary>
@@ -31,7 +30,8 @@ internal sealed record SchematicDescription(
 
     public int Rarity { get; private init; }
 
-    public IReadOnlyList<object> CipherSlots { get; } = [];
+    /// <summary>Null hides the slots, for things that have no use for ciphers.</summary>
+    public IReadOnlyList<IReadOnlyDictionary<string, string>>? CipherSlots { get; private init; }
 
     public bool Unlearnable { get; private init; }
 
@@ -49,18 +49,19 @@ internal sealed record SchematicDescription(
         schematic.Product.Description,
         (int)schematic.TimeToCraft.TotalSeconds,
         schematic.Product.Amount,
-        [.. schematic.Requirements.Select(RequirementDescription.Of)])
+        [.. schematic.Requirements.Select((requirement, slot) => RequirementDescription.Of(requirement, slot, schematic.DyeFor(slot)))])
     {
         BaseHp = schematic switch
         {
-            { Design: { } design } => design.Stats.GetValueOrDefault(ResilienceStat),
+            { Design: { } design } => design.Stats.GetValueOrDefault(ShipPart.ResilienceStat),
             { Product: ShipPartProduct product } => product.Part.Resilience * FullResilience / 100f,
             _ => 0,
         },
-        BaseStats = schematic.Design?.Stats.Where(stat => stat.Key != ResilienceStat)
+        BaseStats = schematic.Design?.Stats.Where(stat => stat.Key != ShipPart.ResilienceStat)
             .ToDictionary(stat => stat.Key, stat => (float)stat.Value) ?? [],
         Rarity = (int)(schematic.Design?.Rarity ?? Domain.Crafting.Rarity.Common),
         Modules = schematic.Design?.Modules ?? new Dictionary<string, string>(),
+        CipherSlots = schematic.Invention is null ? null : [.. schematic.Ciphers.Select(ClientCiphers.InSlot)],
         Unlearnable = !schematic.IsCommon,
         HullData = schematic.Product is ShipFrameProduct frame ? Convert.ToBase64String(frame.Design.Hull.Data) : null,
     };

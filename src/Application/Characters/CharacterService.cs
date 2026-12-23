@@ -33,6 +33,10 @@ public sealed class CharacterService(ICharacterRosterRepository rosters, Charact
 
     public Character Get(AccountId account, CharacterUid uid) => GetRoster(account).Get(uid);
 
+    public string? NameOf(CharacterUid character) => rosters.FindName(character);
+
+    public CharacterUid? FindByName(string name) => rosters.FindOwnerOfName(name);
+
     private void RequireFreeName(CharacterUid uid, string name)
     {
         if (string.IsNullOrWhiteSpace(name))

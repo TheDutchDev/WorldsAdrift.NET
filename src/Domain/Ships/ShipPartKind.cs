@@ -18,7 +18,9 @@ public enum ShipPartKind
     Lamp,
     Instrument,
     Horn,
+    Radio,
     Reviver,
     Stove,
     Loom,
+    Seat,
 }

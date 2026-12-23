@@ -1,6 +1,12 @@
+using System.Globalization;
+using System.Numerics;
 using WorldsAdrift.Domain.Crafting;
 using WorldsAdrift.Domain.Items;
+using WorldsAdrift.Domain.Ships;
+using WorldsAdrift.Domain.World.Islands;
+using WorldsAdrift.Domain.World.Physics;
 using WorldsAdrift.Persistence.Catalogue;
+using WorldsAdrift.Unit.Ships;
 
 namespace WorldsAdrift.Unit.Persistence;
 
@@ -32,6 +38,75 @@ public sealed class CatalogueTests
         });
     }
 
+    /// <summary>The way off that island only opens for who can pay for this.</summary>
+    [Fact]
+    public void New_players_find_enough_knowledge_to_leave_their_first_island()
+    {
+        Island haven = new WorldAtlas().Islands.Single(island => island.IsHaven);
+
+        Assert.True(haven.Databanks * haven.KnowledgePerDatabank >= new KnowledgeTree().Find("RevivalChamberInterface")!.Cost);
+    }
+
+    /// <summary>The client's tutorial tells players to gather exactly this much.</summary>
+    [Fact]
+    public void The_first_knowledge_costs_what_the_tutorial_says()
+    {
+        KnowledgeTree tree = new();
+
+        Assert.Equal((50, 25), (tree.Find("RevivalChamberInterface")!.Cost, tree.Find("Shipbuilding")!.Cost));
+    }
+
+    /// <summary>Without tiles players cannot touch a panel, and with another shape it does not lie the way they see it.</summary>
+    [Fact]
+    public void Every_panel_lies_flat_and_has_tiles()
+    {
+        ShipPartType[] panels = [.. Parts.Parts.Where(part => part.Kind == ShipPartKind.Panel)];
+
+        Assert.Equal(4, panels.Length);
+        Assert.All(panels, panel =>
+        {
+            Assert.NotEmpty(panel.Panel!.TilesOf(Assert.Single(panel.Shape)));
+            Assert.True(panel.Shape[0].Size is { Y: < 0.2f, X: > 2, Z: > 2 });
+        });
+    }
+
+    /// <summary>With the wrong shape, parts sink into the ground or float above it. These numbers were measured in the game.</summary>
+    [Theory]
+    [InlineData("modularEngine", "2.30 0.38 0.49", "4.64 3.45 7.03", "Engine_Body_032", "Engine_Head_Turbine_001", "Engine_Propeller_Turbine_001")]
+    [InlineData("modularWing", "-0.13 4.24 -0.10", "1.87 7.66 4.29", "Wing_Connector_002", "Wing_Body_005", "Wing_Tip_002", "Wing_Airleon_002")]
+    [InlineData("modularCannon", "0.20 1.07 0.71", "1.39 2.14 3.97", "Cannon_Mount_002", "Cannon_Body_005", "Cannon_Barrel_003", "Cannon_Ammo_Box_002")]
+    [InlineData(
+        "modularSwivelGun", "0.00 0.94 0.38", "1.43 1.88 2.20", "Swivel_Gun_Mount_002", "Swivel_Gun_Body_002", "Swivel_Gun_Barrel_002", "Swivel_Gun_Ammo_Box_002")]
+    public void Modules_together_take_as_much_space_as_in_the_game(string part, string middle, string size, params string[] modules)
+    {
+        IReadOnlyDictionary<string, string[]> slots = new DesignCatalog().Recipes
+            .Where(recipe => recipe.Part == part)
+            .SelectMany(recipe => recipe.Modules)
+            .GroupBy(slot => slot.Key)
+            .ToDictionary(slot => slot.Key, slot => slot.SelectMany(choice => choice.Value).ToArray());
+        Dictionary<string, string> chosen = modules.ToDictionary(module => slots.Single(slot => slot.Value.Contains(module)).Key);
+
+        CollisionPart space = CollisionPart.Around([.. Parts.Find(part)!.Kit!.ShapeOf(chosen).SelectMany(piece => piece.Corners)]);
+
+        ShapeAssert.Near(ToVector(middle), space.Position, tolerance: 0.03f);
+        ShapeAssert.Near(ToVector(size), space.Size, tolerance: 0.03f);
+    }
+
+    [Fact]
+    public void Every_module_of_a_design_fits_on_the_others() => Assert.All(new DesignCatalog().Recipes, recipe =>
+    {
+        ModuleKit kit = Parts.Find(recipe.Part)!.Kit!;
+
+        Assert.All(recipe.Modules.Values.SelectMany(modules => modules), module => Assert.True(kit.Has(module), module));
+        Assert.All(recipe.Modules.SelectMany(slot => slot.Value.Select(module => (slot.Key, module))), choice =>
+        {
+            Dictionary<string, string> chosen = recipe.Modules.ToDictionary(slot => slot.Key, slot => slot.Value[0]);
+            chosen[choice.Key] = choice.module;
+            Assert.NotEmpty(kit.ShapeOf(chosen));
+            Assert.Subset(kit.Modules.Where(module => chosen.ContainsValue(module.Id)).SelectMany(module => module.Mounts).Select(mount => mount.Module).Append(kit.Root).ToHashSet(), chosen.Keys.ToHashSet());
+        });
+    });
+
     [Fact]
     public void Every_schematic_can_be_crafted_from_existing_items() => Assert.All(Schematics.Schematics, schematic =>
     {
@@ -55,6 +130,17 @@ public sealed class CatalogueTests
     }
 
     [Fact]
+    public void Everything_in_chests_exists_and_every_tier_has_schematics()
+    {
+        LootCatalog loot = new();
+
+        Assert.All([.. loot.Entries, .. loot.Treasure], entry => Assert.Contains(Items.Types, type => type.IsLoot(entry.Item)));
+        Assert.All(loot.Treasure, entry => Assert.True(entry.Schematic is null || Schematics.Find(entry.Schematic) is { IsCommon: false }, entry.Schematic));
+        Assert.All(loot.Schematics, entry => Assert.True(entry.Design is not null || Schematics.Find(entry.Schematic!) is { IsCommon: false }, entry.Schematic));
+        Assert.Equal([1, 2, 3, 4], loot.Schematics.Select(entry => entry.Tier).Distinct());
+    }
+
+    [Fact]
     public void Every_design_can_be_built()
     {
         DesignCatalog designs = new();
@@ -75,5 +161,11 @@ public sealed class CatalogueTests
 
         Assert.Equal(TimeSpan.FromSeconds(3), torch.TimeToCraft);
         Assert.Equal([("Wood", 20), ("Fuel", 10)], torch.Requirements.Select(requirement => (requirement.Material, requirement.Amount)));
+    }
+
+    private static Vector3 ToVector(string numbers)
+    {
+        float[] parts = [.. numbers.Split(' ').Select(number => float.Parse(number, CultureInfo.InvariantCulture))];
+        return new Vector3(parts[0], parts[1], parts[2]);
     }
 }
