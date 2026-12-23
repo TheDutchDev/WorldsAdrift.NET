@@ -17,6 +17,9 @@ public sealed class WorldClient : IDisposable
     private readonly Connection _connection;
     private readonly View _view;
 
+    /// <summary>Whether only a part of something that belongs together has arrived. The game waits for the rest too.</summary>
+    private bool _isIncomplete;
+
     /// <param name="lobby">The address the game gets as Improbable.Ip and Improbable.Port.</param>
     /// <param name="sessionToken">The token the game received from the lobby.</param>
     /// <param name="characterUid">The character the player picked.</param>
@@ -41,6 +44,7 @@ public sealed class WorldClient : IDisposable
             LoadedPrefabs.Add(prefab.Name);
             _connection!.SendAssetLoadedResponse(prefab.AssetType, prefab.Name, prefab.Context);
         });
+        _view.OnCriticalSection(section => _isIncomplete = section.InCriticalSection);
         _view.OnRemoveEntity(entity => Prefabs.Remove(entity.EntityId));
         _view.OnAddEntity(entity => Prefabs[entity.EntityId] = entity.PrefabName);
 
@@ -89,10 +93,19 @@ public sealed class WorldClient : IDisposable
     public void Send<TComponent>(EntityId entity, IComponentUpdate<TComponent> update, bool legacyCallbacks = true)
         where TComponent : IComponentMetaclass => _connection.SendComponentUpdate(entity, update, legacyCallbacks);
 
+    public void Command<TCommand>(EntityId target, ICommandRequest<TCommand> command) where TCommand : ICommandMetaclass, new() =>
+        _connection.SendCommandRequest(target, command, (uint)Patience.TotalMilliseconds);
+
+    public void OnAnswer<TCommand>(Action handle) where TCommand : ICommandMetaclass, new() =>
+        _view.OnCommandResponse<TCommand>(answer => Assert.Equal(StatusCode.Success, Answered(answer.StatusCode, handle)));
+
+    public void OnCommand<TCommand>(Action<ICommandRequest<TCommand>> handle) where TCommand : ICommandMetaclass, new() =>
+        _view.OnCommandRequest<TCommand>(command => handle(command.Request));
+
     public void WaitUntil(Func<bool> condition, string what)
     {
         Stopwatch waited = Stopwatch.StartNew();
-        while (!condition())
+        while (_isIncomplete || !condition())
         {
             Assert.True(waited.Elapsed < Patience, $"Timed out waiting for {what}.");
             ProcessEvents();
@@ -112,6 +125,12 @@ public sealed class WorldClient : IDisposable
     {
         _view.Dispose();
         _connection.Dispose();
+    }
+
+    private static StatusCode Answered(StatusCode status, Action handle)
+    {
+        handle();
+        return status;
     }
 
     private static ConnectionParameters Parameters(string workerType, byte streamCount, Dictionary<string, string> metadata) => new()

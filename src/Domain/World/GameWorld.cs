@@ -1,29 +1,41 @@
-using WorldsAdrift.Domain.Characters;
-using WorldsAdrift.Domain.Items;
-using WorldsAdrift.Domain.Ships;
+using WorldsAdrift.Domain.World.Islands;
+using WorldsAdrift.Domain.World.Ships;
 
 namespace WorldsAdrift.Domain.World;
 
-/// <summary>Everything that exists. The client treats ids below 1 as invalid, so the island starts at 1.</summary>
+/// <summary>Everything that exists. The client treats ids below 1 as invalid, so the islands start at 1.</summary>
 public sealed class GameWorld
 {
-    private readonly WorldPosition _spawnPoint;
+    /// <summary>The height in metres below which nothing comes back. Far below the lowest island. A guess.</summary>
+    public const double LowestPlace = -1_000;
+
     private readonly Dictionary<EntityId, WorldEntity> _entities = [];
+    private readonly IWorldAtlas _atlas;
     private long _lastId;
 
-    public GameWorld(Prefab islandPrefab, WorldPosition spawnPoint)
+    /// <param name="atlas">The map.</param>
+    /// <param name="startingIsland">The id of the island where new players begin, or null for the one that was made for that.</param>
+    public GameWorld(IWorldAtlas atlas, string? startingIsland = null)
     {
-        _spawnPoint = spawnPoint;
-        Island = Add(id => new IslandEntity(id, islandPrefab, WorldPosition.Origin));
+        _atlas = atlas;
+        Islands = [.. atlas.Islands.Select(island => Add(id => new IslandEntity(id, island)))];
+        StartingIsland = Islands.FirstOrDefault(island => island.Island.Id == startingIsland)
+            ?? Islands.FirstOrDefault(island => island.Island.IsHaven)
+            ?? Islands[0];
     }
 
-    public IslandEntity Island { get; }
+    public IReadOnlyList<IslandEntity> Islands { get; }
+
+    public IslandEntity StartingIsland { get; }
 
     public IReadOnlyCollection<WorldEntity> Entities => _entities.Values;
 
-    public PlayerEntity CreatePlayer(
-        EntityId id, Character character, Inventory inventory, Knowledge knowledge, HullDesigns hullDesigns) =>
-        new(id, character, _spawnPoint, inventory, knowledge, hullDesigns);
+    public Region RegionOf(WorldPosition position) => _atlas.Regions.MinBy(region => position.HorizontalDistanceTo(region.Centre))!;
+
+    public IslandEntity NearestIsland(WorldPosition position) => Islands.MinBy(island => position.HorizontalDistanceTo(island.Position))!;
+
+    /// <summary>The ship on which that place is, if any.</summary>
+    public ShipEntity? ShipAt(WorldPosition position) => Entities.OfType<ShipEntity>().FirstOrDefault(ship => ship.Carries(position));
 
     public TEntity Add<TEntity>(Func<EntityId, TEntity> create) where TEntity : WorldEntity
     {

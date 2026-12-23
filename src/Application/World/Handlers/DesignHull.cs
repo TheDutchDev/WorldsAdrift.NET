@@ -34,6 +34,7 @@ public sealed class DesignHull(
         {
             bool isRenamed = player.HullDesigns.Rename(renaming.Slot, renaming.Name);
             Store(player);
+            Relabel(player, renaming.Slot);
             stage.Update(player, protocol.Answer(renaming, isRenamed));
         }
     }
@@ -43,6 +44,7 @@ public sealed class DesignHull(
     {
         PlayerEntity player = session.Player;
         Hull[] before = [.. player.HullDesigns.Slots.Select(design => design.Hull)];
+        bool wasEditing = shipyard.Editor == player;
         bool isDone = request.Change(player, shipyard);
 
         if (!before.SequenceEqual(player.HullDesigns.Slots.Select(design => design.Hull)))
@@ -59,6 +61,28 @@ public sealed class DesignHull(
         stage.Update(shipyard, protocol.Describe(shipyard));
         stage.Update(player, protocol.DescribeEditing(player, shipyard));
         stage.Update(shipyard, protocol.Answer(player, request, isDone));
+        if (wasEditing && shipyard.Editor != player)
+        {
+            ReturnToWindow(player, shipyard);
+        }
+    }
+
+    /// <summary>The client closed the window of the shipyard to show the drawing, but the player still uses the shipyard.</summary>
+    private void ReturnToWindow(PlayerEntity player, ShipyardEntity shipyard)
+    {
+        if (shipyard.User == player)
+        {
+            stage.Update(shipyard, crafting.Opened(player, shipyard.Open(player)));
+        }
+    }
+
+    /// <summary>The design can already be on the shipyard that the player uses.</summary>
+    private void Relabel(PlayerEntity player, int slot)
+    {
+        if (player.Using is ShipyardEntity { Workbench: { } workbench } shipyard && shipyard.Relabel(player, slot))
+        {
+            stage.Update(shipyard, crafting.Describe(workbench));
+        }
     }
 
     private void Store(PlayerEntity player)

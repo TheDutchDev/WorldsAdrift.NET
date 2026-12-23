@@ -14,7 +14,7 @@ public sealed class OccupyEntity(Occupancy occupancy) : IEventHandler<EntityUsed
         }
         else
         {
-            occupancy.Begin(@event.Session, @event.Target);
+            occupancy.Begin(@event.Session, @event.Target, @event.Purpose);
         }
     }
 }

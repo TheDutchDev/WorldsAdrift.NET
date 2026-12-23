@@ -19,7 +19,8 @@ internal sealed class MovementTemplates : IComponentTemplates
 
     public void AddTo(ComponentTemplateCatalog catalog)
     {
-        catalog.Add((WorldEntity entity) => Transforms.Of(entity));
+        catalog.Add((WorldEntity entity) => entity is PlayerEntity ? null : Transforms.Of(entity));
+        catalog.AddForClient((PlayerEntity player) => Transforms.Of(player));
         catalog.Add((WorldEntity _) => new TransformHierarchyState.Data(children: []));
         catalog.Add((WorldEntity entity) => new GlobalTransformState.Data(
             entity.Position.ToCoordinates(), entity.Rotation.ToGame(), pivot: new Vector3d(0, 0, 0), timestamp: 0));
@@ -58,7 +59,8 @@ internal sealed class MovementTemplates : IComponentTemplates
     {
         catalog.Add((WorldEntity _) => new TeleportRequestState.Data(
             localPosition: new Option<Vector3d>(), localRotation: new Option<Quaternion>(), parent: new Option<Parent>(), request: 0));
-        catalog.Add((WorldEntity _) => new TeleportAckState.Data(lastExecutedRequest: 0));
+        catalog.Add((WorldEntity entity) => entity is PlayerEntity ? null : new TeleportAckState.Data(lastExecutedRequest: 0));
+        catalog.AddForClient((PlayerEntity _) => new TeleportAckState.Data(lastExecutedRequest: 0));
     }
 
     private static void AddLatency(ComponentTemplateCatalog catalog)

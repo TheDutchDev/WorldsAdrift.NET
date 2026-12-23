@@ -10,6 +10,7 @@ public static class StatusEndpoints
     {
         routes.MapGet("/deploymentStatus", Deployments);
         routes.MapGet("/checkVersion/{build}", (string build) => new VersionCheckResponse(VersionCheck: true));
+        routes.MapGet("/clientReleaseNotes/{build}", (string build) => ReleaseNotes.Text);
         return routes;
     }
 

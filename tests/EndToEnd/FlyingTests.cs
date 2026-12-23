@@ -5,6 +5,7 @@ using Bossa.Travellers.Interact;
 using Bossa.Travellers.Motion.Prediction;
 using Bossa.Travellers.Ship;
 using Improbable;
+using Improbable.Corelibrary.Transforms;
 using Improbable.Math;
 using WorldsAdrift.Domain.Ships;
 
@@ -42,6 +43,7 @@ public sealed class FlyingTests : IAsyncLifetime
 
         _islander.Open(helm);
         _client.WaitUntil(() => Pilot.drivingEntityId == ship && Pilot.controlEntityId == helm, "the player to steer");
+        _client.WaitUntil(() => CarriedBy == ship, "the ship to carry the player");
         _client.Send(_islander.Entity, new ShipControlInput.Update()
             .SetShipAxes(new Vector3f(0, 1, 0)).SetVertical(1).SetThrottle(0));
 
@@ -52,8 +54,9 @@ public sealed class FlyingTests : IAsyncLifetime
 
         _client.Send(_islander.Entity, new ShipControlInput.Update().SetShipAxes(new Vector3f(0, 0, 0)).SetVertical(0));
         _client.Send(_islander.Entity, new InteractAgentState.Update().AddInteractWithObject(
-            new InteractWithObject(EntityId.InvalidEntityId, InteractVerb.Default)));
+            new InteractWithObject(new EntityId(-1), InteractVerb.Default)));
         _client.WaitUntil(() => !Pilot.drivingEntityId.IsValid(), "the player to leave the helm");
+        Assert.Null(CarriedBy);
         _client.WaitUntil(() => Dock(ship).docked, "the ship to return");
     }
 
@@ -74,6 +77,15 @@ public sealed class FlyingTests : IAsyncLifetime
         _client.Send(_islander.Entity, new InteractAgentState.Update().AddInteractWithObject(new InteractWithObject(sail, InteractVerb.Activate)));
 
         _client.WaitUntil(() => ((SailState.Data)_client.WaitForComponent<SailState>(sail)).Value.unfurled, "the sail to unfold");
+    }
+
+    private EntityId? CarriedBy
+    {
+        get
+        {
+            var parent = ((TransformState.Data)_client.WaitForComponent<TransformState>(_islander.Entity)).Value.parent;
+            return parent.HasValue ? parent.Value.parentId : null;
+        }
     }
 
     private PilotStateData Pilot => ((PilotState.Data)_client.WaitForComponent<PilotState>(_islander.Entity)).Value;

@@ -18,7 +18,7 @@ public sealed class LearningTests
     public LearningTests()
     {
         _knowledge.Save(Ayla.Uid, new Knowledge(points: 100, lifetimePoints: 100));
-        _world = new WorldFixture(new WorldOptions { IslandPrefab = "island" }, _knowledge);
+        _world = new WorldFixture(new WorldOptions(), _knowledge);
         _world.Enter(Client, Ayla);
     }
 

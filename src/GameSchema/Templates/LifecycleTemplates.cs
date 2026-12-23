@@ -9,24 +9,25 @@ namespace WorldsAdrift.GameSchema.Templates;
 /// <summary>Health, dying and leaving, and the activation state that ends the loading screen.</summary>
 internal sealed class LifecycleTemplates : IComponentTemplates
 {
-    private const int MaxHealth = 200;
+    /// <summary>What the client shows until the player dies for the first time.</summary>
+    private const int RandomRevivals = 2;
 
     public void AddTo(ComponentTemplateCatalog catalog)
     {
-        catalog.Add((PlayerEntity _) => new HealthState.Data(
-            health: MaxHealth,
-            maxHealth: MaxHealth,
-            alive: true,
+        catalog.Add((PlayerEntity player) => new HealthState.Data(
+            health: player.Health.Points,
+            maxHealth: Health.Full,
+            alive: player.Health.IsAlive,
             invulnerableTime: 0,
             autoRecover: true,
             entitiesToNotifyOfDeath: [],
             impactDamageMultiplier: 1,
             totalDamageMultiplier: 1));
         catalog.Add((PlayerEntity _) => new PlayerBuffState.Data(buffList: []));
-        catalog.Add((PlayerEntity _) => new Activated.Data(isActive: true, activateRequested: true, activationCallbacksPending: 0));
+        catalog.Add((PlayerEntity player) => new Activated.Data(isActive: player.IsActive, activateRequested: true, activationCallbacksPending: 0));
         catalog.Add((PlayerEntity _) => new PlayerActivationState.Data(playerActive: true, lastActiveTime: 0, lastDeactiveTime: 0));
-        catalog.Add((PlayerEntity _) => new EntityLoadingControl.Data(
-            EntityLoadingControlData.EntityLoadingStates.Idle,
+        catalog.Add((PlayerEntity player) => new EntityLoadingControl.Data(
+            player.IsActive ? EntityLoadingControlData.EntityLoadingStates.Loaded : EntityLoadingControlData.EntityLoadingStates.Requested,
             tries: 0,
             maxTries: 5,
             retryWait: 100,
@@ -38,7 +39,7 @@ internal sealed class LifecycleTemplates : IComponentTemplates
             waitingRespawnParent: NoEntity.Id,
             respawnIsland: string.Empty,
             nearestRespawnCount: 0,
-            randomRespawnsRemaining: 0,
+            randomRespawnsRemaining: RandomRevivals,
             nearestRespawnResetTime: 0,
             randomRespawnResetTime: 0,
             deathCount: 0,

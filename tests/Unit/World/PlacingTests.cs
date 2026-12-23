@@ -26,7 +26,7 @@ public sealed class PlacingTests
     private static readonly Schematic Lamp = new("lamp", "Lamp", "tools", TimeSpan.FromSeconds(3), new ItemProduct(new ItemStack(TestItems.Torch)),
         [new Requirement("Casing", "Metal", 30, "iron")]) { Place = CraftingPlace.Fire };
 
-    private readonly WorldFixture _world = new(new WorldOptions { IslandPrefab = "island" });
+    private readonly WorldFixture _world = new(new WorldOptions());
 
     private Character Ayla { get; } = new(CharacterUid.New(), "Ayla");
 
@@ -90,7 +90,7 @@ public sealed class PlacingTests
         Assert.Null(_world.PlayerInventory.Find(Iron));
         Assert.Equal(50, Assert.Single(Contents.Items).Stack.Amount);
 
-        WorldFixture restarted = new(new WorldOptions { IslandPrefab = "island" });
+        WorldFixture restarted = new(new WorldOptions());
         restarted.Placed.Saved = _world.Placed.Saved;
         restarted.Events.Publish(new WorldStarted());
 
@@ -213,7 +213,7 @@ public sealed class PlacingTests
         Release(Client);
 
         Assert.Empty(_world.EntitiesOf("chest"));
-        _world.Events.Publish((ChestDue)Assert.Single(_world.Queue.Delayed).Event);
+        _world.Events.Publish(new IslandStruck(_world.Find<IslandEntity>().First()));
         Assert.Single(_world.EntitiesOf("chest"));
     }
 
@@ -246,7 +246,7 @@ public sealed class PlacingTests
 
     private void Ask(int item)
     {
-        _world.PlacingProtocol.Request = new PlaceRequest(item, Spot, Quaternion.Identity);
+        _world.PlacingProtocol.Request = new PlaceRequest(item, Spot, Quaternion.Identity, Parent: null, new LocalPlace(Vector3.Zero, Quaternion.Identity));
         _world.Update(Client, Player, PlayerComponents.Placing);
     }
 

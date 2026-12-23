@@ -15,6 +15,29 @@ internal static class ClientSchematics
         _ => JsonSerializer.Serialize(SchematicDescription.Of(schematic), JsonSerializerOptions.Web),
     };
 
+    /// <summary>Finds the id in a reference that the client sends back.</summary>
+    public static string IdIn(string reference)
+    {
+        if (!reference.StartsWith('{'))
+        {
+            return reference;
+        }
+
+        try
+        {
+            using JsonDocument schematic = JsonDocument.Parse(reference);
+            return schematic.RootElement.TryGetProperty("schematicId", out JsonElement id) ? id.ToString() : string.Empty;
+        }
+        catch (JsonException)
+        {
+            return string.Empty;
+        }
+    }
+
+    /// <summary>The client knows by its id that a frame cannot be left out.</summary>
+    public static string OnBlueprint(Schematic schematic) =>
+        schematic.Id == FrameRecipe.IdOnBlueprints ? FrameRecipe.IdOnBlueprints : ReferenceTo(schematic);
+
     public static Improbable.Collections.List<string> ReferencesTo(IEnumerable<Schematic> schematics) =>
         [.. schematics.Select(ReferenceTo)];
 }

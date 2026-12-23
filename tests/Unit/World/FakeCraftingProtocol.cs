@@ -22,4 +22,6 @@ internal sealed class FakeCraftingProtocol : ICraftingProtocol
     public ComponentPayload Started(Schematic schematic) => new(new ComponentId(2), []);
 
     public ComponentPayload Finished(Schematic schematic) => new(new ComponentId(3), []);
+
+    public ComponentPayload Emptied() => new(new ComponentId(5), []);
 }

@@ -1,9 +1,9 @@
 namespace WorldsAdrift.Domain.World.Placed;
 
-/// <summary>Remembers what players put down on an island.</summary>
+/// <summary>Remembers what players put down.</summary>
 public interface IPlacedItemRepository
 {
-    IReadOnlyList<PlacedItem> Load(Prefab island);
+    IReadOnlyList<PlacedItem> Load();
 
-    void Save(Prefab island, IEnumerable<PlacedItem> items);
+    void Save(IEnumerable<PlacedItem> items);
 }

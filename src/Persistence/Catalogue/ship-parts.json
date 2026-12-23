@@ -7,25 +7,16 @@
     "icon": "ship parts/HelmMetal",
     "resilience": 15,
     "description": "Helm component for attaching to ships: this is needed to pilot a ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.65,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.2,
-        "y": 1.3,
-        "z": 1.2
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": -0.009, "y": -0.039, "z": -0.674}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.816, "y": 0.06, "z": 3.321}},
+      {"shape": "Box", "position": {"x": 0.98, "y": -0.035, "z": -1.123}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.214, "y": 0.134, "z": 4.623}},
+      {"shape": "Box", "position": {"x": -0.984, "y": -0.035, "z": -1.123}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.214, "y": 0.134, "z": 4.623}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.088, "z": 0.036}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.361, "y": 0.167, "z": 1.369}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.292, "z": 0.006}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.63, "y": 0.36, "z": 0.85}},
+      {"shape": "Capsule", "position": {"x": 0.002, "y": 0.966, "z": -0.424}, "rotation": {"x": -0.2439, "y": 0, "z": -0.001, "w": 0.9698}, "size": {"x": 0.96, "y": 1.71, "z": 0.96}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.076, "z": -0.94}, "rotation": {"x": -0.077, "y": 0, "z": 0, "w": 0.997}, "size": {"x": 0.732, "y": 0.09, "z": 0.49}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.088, "z": 0.036}, "rotation": {"x": 0, "y": 0.3829, "z": 0, "w": 0.9238}, "size": {"x": 1.361, "y": 0.167, "z": 1.369}}
+    ]
   },
   {
     "id": "helmFounder01",
@@ -35,25 +26,16 @@
     "icon": "ship parts/HelmFounder01",
     "resilience": 15,
     "description": "Helm your vessel as the first peoples of the new world did.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.97,
-        "z": -1.24
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2.17,
-        "y": 2.06,
-        "z": 4.59
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": -0.009, "y": -0.039, "z": -0.788}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.816, "y": 0.06, "z": 3.321}},
+      {"shape": "Box", "position": {"x": 0.98, "y": -0.035, "z": -1.237}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.214, "y": 0.134, "z": 4.623}},
+      {"shape": "Box", "position": {"x": -0.984, "y": -0.035, "z": -1.237}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.214, "y": 0.134, "z": 4.623}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.088, "z": -0.078}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.361, "y": 0.167, "z": 1.369}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.292, "z": -0.108}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.63, "y": 0.36, "z": 0.85}},
+      {"shape": "Capsule", "position": {"x": 0.002, "y": 0.957, "z": -0.307}, "rotation": {"x": -0.2439, "y": 0, "z": -0.001, "w": 0.9698}, "size": {"x": 0.96, "y": 1.71, "z": 0.96}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.076, "z": -1.054}, "rotation": {"x": -0.077, "y": 0, "z": 0, "w": 0.997}, "size": {"x": 0.732, "y": 0.09, "z": 0.49}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.088, "z": -0.078}, "rotation": {"x": 0, "y": 0.3829, "z": 0, "w": 0.9238}, "size": {"x": 1.361, "y": 0.167, "z": 1.369}}
+    ]
   },
   {
     "id": "altimeter",
@@ -63,25 +45,9 @@
     "icon": "ship parts/gaugeAltitude",
     "resilience": 12,
     "description": "Altimeter for the helm of a ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": -0.0,
-        "y": -0.0,
-        "z": 0.11
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.52,
-        "y": 0.62,
-        "z": 0.24
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0, "z": 0.108}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.513, "y": 0.625, "z": 0.225}}
+    ]
   },
   {
     "id": "fuelGauge",
@@ -91,25 +57,9 @@
     "icon": "ship parts/gaugeFuel",
     "resilience": 12,
     "description": "Fuel Gauge for the helm of a ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.11
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.44,
-        "y": 0.52,
-        "z": 0.26
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0, "z": 0.116}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.438, "y": 0.513, "z": 0.245}}
+    ]
   },
   {
     "id": "headingIndicator",
@@ -119,25 +69,9 @@
     "icon": "ship parts/gaugeHeading",
     "resilience": 12,
     "description": "Compass for the helm of a ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.08
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.36,
-        "y": 0.36,
-        "z": 0.17
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0, "z": 0.081}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.363, "y": 0.35, "z": 0.175}}
+    ]
   },
   {
     "id": "artificialHorizon",
@@ -147,25 +81,9 @@
     "icon": "ship parts/gaugeHorizon",
     "resilience": 12,
     "description": "Artificial Horizon for the helm of a ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.17
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.42,
-        "y": 0.42,
-        "z": 0.34
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0, "z": 0.167}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.412, "y": 0.425, "z": 0.332}}
+    ]
   },
   {
     "id": "airspeedIndicator",
@@ -175,25 +93,9 @@
     "icon": "ship parts/gaugeAirspeed",
     "resilience": 12,
     "description": "Airspeed Indicator for the helm of a ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.1
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.46,
-        "y": 0.46,
-        "z": 0.2
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0, "z": 0.095}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.463, "y": 0.463, "z": 0.2}}
+    ]
   },
   {
     "id": "sail01",
@@ -203,25 +105,11 @@
     "icon": "ship parts/sail",
     "resilience": 15,
     "description": "Lets you sail the winds.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.07,
-        "y": 7.93,
-        "z": -3.2
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2.73,
-        "y": 15.86,
-        "z": 7.32
-      }
-    }
+    "shape": [
+      {"shape": "Capsule", "position": {"x": 0, "y": 2.7, "z": -3.428}, "rotation": {"x": 0, "y": 0.7071, "z": -0.7071, "w": 0}, "size": {"x": 0.22, "y": 6.6, "z": 0.22}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.16, "z": 0}, "rotation": {"x": 0, "y": 1.0, "z": 0, "w": 0}, "size": {"x": 1.1, "y": 0.3, "z": 1.1}},
+      {"shape": "Capsule", "position": {"x": 0, "y": 7.8, "z": 0}, "rotation": {"x": 0, "y": 1.0, "z": 0, "w": 0}, "size": {"x": 0.34, "y": 15.6, "z": 0.34}}
+    ]
   },
   {
     "id": "sailFounder01",
@@ -231,25 +119,13 @@
     "icon": "ship parts/sailFounder01",
     "resilience": 15,
     "description": "A sail to be stretched across the skyships of future survivors.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.07,
-        "y": 8.36,
-        "z": -3.03
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2.73,
-        "y": 16.71,
-        "z": 7.64
-      }
-    }
+    "shape": [
+      {"shape": "Capsule", "position": {"x": 0, "y": 2.7, "z": -3.428}, "rotation": {"x": 0, "y": 0.7071, "z": -0.7071, "w": 0}, "size": {"x": 0.22, "y": 6.6, "z": 0.22}},
+      {"shape": "Box", "position": {"x": -0.001, "y": 0.105, "z": 0.007}, "rotation": {"x": 0, "y": 1.0, "z": 0, "w": 0}, "size": {"x": 1.568, "y": 0.19, "z": 1.602}},
+      {"shape": "Box", "position": {"x": 0.003, "y": 0.442, "z": 0.008}, "rotation": {"x": 0, "y": 1.0, "z": 0, "w": 0}, "size": {"x": 0.494, "y": 0.864, "z": 0.481}},
+      {"shape": "Capsule", "position": {"x": 0, "y": 7.8, "z": 0}, "rotation": {"x": 0, "y": 1.0, "z": 0, "w": 0}, "size": {"x": 0.34, "y": 15.6, "z": 0.34}},
+      {"shape": "Box", "position": {"x": 0, "y": 15.935, "z": -0.008}, "rotation": {"x": -0.271, "y": -0.6531, "z": 0.271, "w": 0.6531}, "size": {"x": 1.268, "y": 1.244, "z": 0.33}}
+    ]
   },
   {
     "id": "panel01",
@@ -260,25 +136,13 @@
     "resilience": 60,
     "description": "A hull panel that can be attached to a ship frame.",
     "woodenPrefab": "WoodPanel01",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2,
-        "y": 1.7,
-        "z": 0.2
-      }
-    }
+    "panel": {
+      "columns": 3,
+      "rows": 3
+    },
+    "shape": [
+      {"shape": "Box", "position": {"x": 0.0, "y": 0.0, "z": 0.0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1}, "size": {"x": 2.3, "y": 0.1, "z": 2.3}}
+    ]
   },
   {
     "id": "panel02",
@@ -289,25 +153,13 @@
     "resilience": 60,
     "description": "A medium-sized rectangular panel.",
     "woodenPrefab": "WoodPanel02",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2,
-        "y": 1.7,
-        "z": 0.2
-      }
-    }
+    "panel": {
+      "columns": 4,
+      "rows": 3
+    },
+    "shape": [
+      {"shape": "Box", "position": {"x": 0.0, "y": 0.0, "z": 0.0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1}, "size": {"x": 2.3, "y": 0.1, "z": 4.6}}
+    ]
   },
   {
     "id": "panel03",
@@ -318,25 +170,13 @@
     "resilience": 60,
     "description": "A larger panel that is more useful for bigger ship hulls.",
     "woodenPrefab": "WoodPanel03",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2,
-        "y": 1.7,
-        "z": 0.2
-      }
-    }
+    "panel": {
+      "columns": 4,
+      "rows": 4
+    },
+    "shape": [
+      {"shape": "Box", "position": {"x": 0.0, "y": 0.0, "z": 0.0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1}, "size": {"x": 4.6, "y": 0.1, "z": 4.6}}
+    ]
   },
   {
     "id": "window01",
@@ -346,25 +186,13 @@
     "icon": "ship parts/panelWindow",
     "resilience": 60,
     "description": "A window set into a small panel that can be attached to a ship's hull.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2,
-        "y": 1.7,
-        "z": 0.2
-      }
-    }
+    "panel": {
+      "columns": 3,
+      "rows": 3
+    },
+    "shape": [
+      {"shape": "Box", "position": {"x": 0.0, "y": 0.0, "z": 0.0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1}, "size": {"x": 2.3, "y": 0.1, "z": 2.3}}
+    ]
   },
   {
     "id": "powerGenerator01",
@@ -374,25 +202,10 @@
     "icon": "ship parts/generatorMetal",
     "resilience": 40,
     "description": "Generators refine fuel to power engines. Interact with them once they are attached to a ship to place fuel inside.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.8,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.4,
-        "y": 1.6,
-        "z": 1.4
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": -0.536, "y": 1.267, "z": -0.225}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 2.63, "y": 2.402, "z": 2.394}},
+      {"shape": "Box", "position": {"x": 1.198, "y": 1.267, "z": -0.13}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.953, "y": 2.402, "z": 2.057}}
+    ]
   },
   {
     "id": "respawner",
@@ -400,27 +213,12 @@
     "kind": "Reviver",
     "prefab": "Respawner01",
     "icon": "ship parts/personalReviver",
+    "heaviness": 3,
     "resilience": 34,
     "description": "Ancient technology that will revive you. Place it on a ship and interact with it to register with the device.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.15,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.53,
-        "y": 0.36,
-        "z": 1.53
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0.1, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.25, "y": 0.2, "z": 1.25}}
+    ]
   },
   {
     "id": "chest",
@@ -430,29 +228,15 @@
     "icon": "ship parts/barrelMetal",
     "resilience": 25,
     "description": "A barrel for storing items on ships.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.55,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.9,
-        "y": 1.1,
-        "z": 0.9
-      }
-    },
     "storage": {
       "width": 8,
       "height": 5
-    }
+    },
+    "shape": [
+      {"shape": "Box", "position": {"x": -0.001, "y": 0.646, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.511, "y": 1.288, "z": 0.912}},
+      {"shape": "Box", "position": {"x": -0.001, "y": 0.646, "z": 0.001}, "rotation": {"x": 0, "y": 0.5, "z": 0, "w": 0.866}, "size": {"x": 0.511, "y": 1.288, "z": 0.912}},
+      {"shape": "Box", "position": {"x": 0.001, "y": 0.646, "z": 0.001}, "rotation": {"x": 0, "y": 0.866, "z": 0, "w": 0.5}, "size": {"x": 0.511, "y": 1.288, "z": 0.912}}
+    ]
   },
   {
     "id": "containerSmall",
@@ -462,29 +246,13 @@
     "icon": "ship parts/containerSmallMetal",
     "resilience": 25,
     "description": "A small trunk for storing items on ships.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.4,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.4,
-        "y": 0.8,
-        "z": 0.9
-      }
-    },
     "storage": {
       "width": 7,
       "height": 6
-    }
+    },
+    "shape": [
+      {"shape": "Box", "position": {"x": 0.004, "y": 0.355, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.45, "y": 0.71, "z": 0.75}}
+    ]
   },
   {
     "id": "containerMount",
@@ -494,29 +262,13 @@
     "icon": "ship parts/containerMountMetal",
     "resilience": 25,
     "description": "A small box for storing items on ships.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.35,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.2,
-        "y": 0.7,
-        "z": 0.8
-      }
-    },
     "storage": {
       "width": 8,
       "height": 4
-    }
+    },
+    "shape": [
+      {"shape": "Box", "position": {"x": 0.001, "y": -0.015, "z": 0.216}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.263, "y": 0.593, "z": 0.43}}
+    ]
   },
   {
     "id": "cupboard",
@@ -526,29 +278,13 @@
     "icon": "ship parts/cupboardMetal",
     "resilience": 20,
     "description": "A cupboard for storing items on ships.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 1.0,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.8,
-        "y": 2,
-        "z": 0.9
-      }
-    },
     "storage": {
       "width": 8,
       "height": 9
-    }
+    },
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 1.3, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.42, "y": 2.6, "z": 1.04}}
+    ]
   },
   {
     "id": "containerMedium",
@@ -558,29 +294,13 @@
     "icon": "ship parts/containerMediumMetal",
     "resilience": 37,
     "description": "A large container for storing items on ships.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.8,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2.4,
-        "y": 1.6,
-        "z": 1.8
-      }
-    },
     "storage": {
       "width": 10,
       "height": 10
-    }
+    },
+    "shape": [
+      {"shape": "Box", "position": {"x": 0.007, "y": 0.627, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.298, "y": 1.251, "z": 1.6}}
+    ]
   },
   {
     "id": "containerLarge",
@@ -590,29 +310,13 @@
     "icon": "ship parts/containerLargeMetal",
     "resilience": 50,
     "description": "An enormous container for storing items on ships.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2.8,
-        "y": 2.6,
-        "z": 4.8
-      }
-    },
     "storage": {
       "width": 18,
       "height": 18
-    }
+    },
+    "shape": [
+      {"shape": "Box", "position": {"x": 0.009, "y": 1.417, "z": 0.001}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 2.786, "y": 2.827, "z": 4.036}}
+    ]
   },
   {
     "id": "horn01",
@@ -622,25 +326,21 @@
     "icon": "ship parts/horn",
     "resilience": 12,
     "description": "A loud horn.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.51,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.92,
-        "y": 1.02,
-        "z": 1.27
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0.51, "z": 0.01}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.936, "y": 1.018, "z": 1.281}}
+    ]
+  },
+  {
+    "id": "allianceradio01",
+    "name": "Alliance Radio",
+    "kind": "Radio",
+    "prefab": "AllianceRadio01",
+    "icon": "ship parts/allianceradio01",
+    "resilience": 12,
+    "description": "Lets you talk to your alliance, however far away they are.",
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0.194, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.688, "y": 0.388, "z": 0.6}}
+    ]
   },
   {
     "id": "pirateFlag",
@@ -650,25 +350,10 @@
     "icon": "ship parts/flagPirate",
     "resilience": 15,
     "description": "A flag to fly from your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": -0.56,
-        "y": 2.98,
-        "z": 0.33
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.74,
-        "y": 5.97,
-        "z": 1.53
-      }
-    }
+    "shape": [
+      {"shape": "Capsule", "position": {"x": 0, "y": 2.983, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.36, "y": 5.967, "z": 0.36}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.027, "z": -0.052}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.592, "y": 0.062, "z": 0.721}}
+    ]
   },
   {
     "id": "bossaFlag",
@@ -678,25 +363,10 @@
     "icon": "ship parts/flagBossa",
     "resilience": 15,
     "description": "A flag to fly from your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": -0.56,
-        "y": 2.98,
-        "z": 0.33
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.74,
-        "y": 5.97,
-        "z": 1.53
-      }
-    }
+    "shape": [
+      {"shape": "Capsule", "position": {"x": 0, "y": 2.983, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.36, "y": 5.967, "z": 0.36}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.027, "z": -0.052}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.592, "y": 0.062, "z": 0.721}}
+    ]
   },
   {
     "id": "improbableFlag",
@@ -706,25 +376,10 @@
     "icon": "ship parts/flagImprobable",
     "resilience": 15,
     "description": "A flag to fly from your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": -0.56,
-        "y": 2.98,
-        "z": 0.33
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.74,
-        "y": 5.97,
-        "z": 1.53
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0.027, "z": -0.052}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.592, "y": 0.062, "z": 0.721}},
+      {"shape": "Capsule", "position": {"x": 0, "y": 2.983, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.36, "y": 5.967, "z": 0.36}}
+    ]
   },
   {
     "id": "flagFounder01",
@@ -734,25 +389,11 @@
     "icon": "ship parts/flagFounder01",
     "resilience": 15,
     "description": "A flag to fly from your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": -0.52,
-        "y": 3.14,
-        "z": 0.35
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.82,
-        "y": 6.27,
-        "z": 1.49
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": -0.005, "y": 0.027, "z": -0.004}, "rotation": {"x": 0, "y": 0.417, "z": 0, "w": 0.9089}, "size": {"x": 0.592, "y": 0.062, "z": 0.721}},
+      {"shape": "Capsule", "position": {"x": 0, "y": 2.908, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.28, "y": 5.78, "z": 0.28}},
+      {"shape": "Box", "position": {"x": -0.002, "y": 5.889, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0.3829, "w": 0.9238}, "size": {"x": 0.656, "y": 0.656, "z": 0.113}}
+    ]
   },
   {
     "id": "flagFounder02",
@@ -762,25 +403,11 @@
     "icon": "ship parts/flagFounder02",
     "resilience": 15,
     "description": "A flag to fly from your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": -0.52,
-        "y": 3.14,
-        "z": 0.35
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.82,
-        "y": 6.27,
-        "z": 1.49
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": -0.005, "y": 0.027, "z": -0.004}, "rotation": {"x": 0, "y": 0.417, "z": 0, "w": 0.9089}, "size": {"x": 0.592, "y": 0.062, "z": 0.721}},
+      {"shape": "Capsule", "position": {"x": 0, "y": 2.908, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.28, "y": 5.78, "z": 0.28}},
+      {"shape": "Box", "position": {"x": -0.002, "y": 5.889, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0.3829, "w": 0.9238}, "size": {"x": 0.656, "y": 0.656, "z": 0.113}}
+    ]
   },
   {
     "id": "figureheadSaborian01",
@@ -790,25 +417,26 @@
     "icon": "ship parts/figureheadSaborian01",
     "resilience": 15,
     "description": "A figurehead for the bow of your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 1.4,
-        "z": -0.19
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2.81,
-        "y": 2.85,
-        "z": 4.91
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0.681, "z": 0.415}, "rotation": {"x": -0.695, "y": 0, "z": 0, "w": 0.719}, "size": {"x": 2.222, "y": 1.222, "z": 0.809}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.107, "z": -0.438}, "rotation": {"x": -0.7071, "y": 0, "z": 0, "w": 0.7071}, "size": {"x": 2.843, "y": 0.291, "z": 0.249}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.107, "z": 0.438}, "rotation": {"x": -0.7071, "y": 0, "z": 0, "w": 0.7071}, "size": {"x": 2.843, "y": 0.358, "z": 0.249}},
+      {"shape": "Capsule", "position": {"x": 0.003, "y": 1.457, "z": -0.3}, "rotation": {"x": -0.254, "y": -0.007, "z": -0.001, "w": 0.9672}, "size": {"x": 2.298, "y": 2.703, "z": 2.298}},
+      {"shape": "Box", "position": {"x": 0, "y": 1.765, "z": -1.641}, "rotation": {"x": -0.9157, "y": 0, "z": 0, "w": 0.4019}, "size": {"x": 0.417, "y": 1.144, "z": 0.334}},
+      {"shape": "Box", "position": {"x": 0.012, "y": 1.031, "z": -2.292}, "rotation": {"x": -0.9449, "y": -0.025, "z": 0.014, "w": 0.326}, "size": {"x": 0.365, "y": 1.144, "z": 0.292}},
+      {"shape": "Box", "position": {"x": -0.643, "y": 1.971, "z": -0.415}, "rotation": {"x": 0.9572, "y": -0.2661, "z": 0.004, "w": 0.114}, "size": {"x": 0.318, "y": 0.805, "z": 0.507}},
+      {"shape": "Box", "position": {"x": -0.856, "y": 1.364, "z": -0.313}, "rotation": {"x": 0.9872, "y": -0.122, "z": 0.016, "w": 0.101}, "size": {"x": 0.395, "y": 0.681, "z": 0.337}},
+      {"shape": "Box", "position": {"x": -1.069, "y": 0.753, "z": -0.217}, "rotation": {"x": 0.9893, "y": -0.123, "z": 0.017, "w": 0.076}, "size": {"x": 0.269, "y": 0.742, "z": 0.243}},
+      {"shape": "Box", "position": {"x": 1.069, "y": 0.753, "z": -0.217}, "rotation": {"x": 0.9893, "y": 0.123, "z": -0.017, "w": 0.076}, "size": {"x": 0.269, "y": 0.742, "z": 0.243}},
+      {"shape": "Box", "position": {"x": 0.856, "y": 1.364, "z": -0.313}, "rotation": {"x": 0.9872, "y": 0.122, "z": -0.016, "w": 0.101}, "size": {"x": 0.395, "y": 0.681, "z": 0.337}},
+      {"shape": "Box", "position": {"x": 0.643, "y": 1.971, "z": -0.415}, "rotation": {"x": 0.9572, "y": 0.2661, "z": -0.004, "w": 0.114}, "size": {"x": 0.318, "y": 0.805, "z": 0.507}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.978, "z": 1.866}, "rotation": {"x": -0.8976, "y": 0, "z": 0, "w": 0.4408}, "size": {"x": 1.569, "y": 0.898, "z": 0.203}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.681, "z": 1.26}, "rotation": {"x": -0.8842, "y": 0, "z": 0, "w": 0.4671}, "size": {"x": 2.263, "y": 0.898, "z": 0.473}},
+      {"shape": "Box", "position": {"x": 0, "y": 1.314, "z": 0.678}, "rotation": {"x": -0.4961, "y": 0, "z": 0, "w": 0.8682}, "size": {"x": 0.877, "y": 1.618, "z": 0.473}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.712, "z": -0.518}, "rotation": {"x": -0.695, "y": 0, "z": 0, "w": 0.719}, "size": {"x": 1.265, "y": 0.88, "z": 0.809}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.936, "z": 1.53}, "rotation": {"x": -0.8976, "y": 0, "z": 0, "w": 0.4408}, "size": {"x": 1.569, "y": 0.898, "z": 0.203}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.902, "z": 1.229}, "rotation": {"x": -0.8976, "y": 0, "z": 0, "w": 0.4408}, "size": {"x": 1.569, "y": 0.898, "z": 0.203}}
+    ]
   },
   {
     "id": "figureheadSaborian02",
@@ -818,25 +446,21 @@
     "icon": "ship parts/figureheadSaborian02",
     "resilience": 15,
     "description": "A figurehead for the bow of your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 1.13,
-        "z": 1.16
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 3.69,
-        "y": 4.94,
-        "z": 2.64
-      }
-    }
+    "shape": [
+      {"shape": "Capsule", "position": {"x": 0, "y": 2.357, "z": 1.339}, "rotation": {"x": 0.2021, "y": 0, "z": 0, "w": 0.9794}, "size": {"x": 1.633, "y": 2.14, "z": 1.633}},
+      {"shape": "Box", "position": {"x": 0, "y": 1.043, "z": 0.896}, "rotation": {"x": 0.2021, "y": 0, "z": 0, "w": 0.9794}, "size": {"x": 2.976, "y": 1.275, "z": 0.984}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.79, "z": 1.221}, "rotation": {"x": -0.07, "y": 0, "z": 0, "w": 0.9975}, "size": {"x": 1.869, "y": 1.771, "z": 1.058}},
+      {"shape": "Box", "position": {"x": 0, "y": -0.505, "z": 0.934}, "rotation": {"x": 0.3961, "y": 0, "z": 0, "w": 0.9182}, "size": {"x": 1.327, "y": 1.771, "z": 0.513}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.374, "z": 0.116}, "rotation": {"x": 0.103, "y": 0, "z": 0, "w": 0.9947}, "size": {"x": 2.548, "y": 0.331, "z": 0.165}},
+      {"shape": "Box", "position": {"x": 0, "y": -0.308, "z": -0.066}, "rotation": {"x": 0.103, "y": 0, "z": 0, "w": 0.9947}, "size": {"x": 2.314, "y": 0.266, "z": 0.165}},
+      {"shape": "Box", "position": {"x": 0, "y": -0.029, "z": 0.194}, "rotation": {"x": 0.103, "y": 0, "z": 0, "w": 0.9947}, "size": {"x": 0.876, "y": 1.172, "z": 0.329}},
+      {"shape": "Box", "position": {"x": 0.861, "y": -0.37, "z": 0.673}, "rotation": {"x": 0.2341, "y": 0.114, "z": -0.3761, "w": 0.8892}, "size": {"x": 1.182, "y": 1.716, "z": 0.453}},
+      {"shape": "Box", "position": {"x": 1.113, "y": 0.7, "z": 0.805}, "rotation": {"x": -0.603, "y": 0.422, "z": -0.325, "w": 0.594}, "size": {"x": 0.914, "y": 0.696, "z": 1.08}},
+      {"shape": "Box", "position": {"x": 1.345, "y": 0.109, "z": 0.927}, "rotation": {"x": -0.515, "y": 0.717, "z": -0.262, "w": 0.39}, "size": {"x": 0.914, "y": 0.461, "z": 1.08}},
+      {"shape": "Box", "position": {"x": -0.861, "y": -0.37, "z": 0.673}, "rotation": {"x": 0.2341, "y": -0.114, "z": 0.3761, "w": 0.8892}, "size": {"x": 1.182, "y": 1.716, "z": 0.453}},
+      {"shape": "Box", "position": {"x": -1.345, "y": 0.109, "z": 0.927}, "rotation": {"x": -0.515, "y": -0.717, "z": 0.262, "w": 0.39}, "size": {"x": 0.914, "y": 0.461, "z": 1.08}},
+      {"shape": "Box", "position": {"x": -1.113, "y": 0.7, "z": 0.805}, "rotation": {"x": -0.603, "y": -0.422, "z": 0.325, "w": 0.594}, "size": {"x": 0.914, "y": 0.696, "z": 1.08}}
+    ]
   },
   {
     "id": "figureheadKioki01",
@@ -846,25 +470,25 @@
     "icon": "ship parts/figureheadKioki01",
     "resilience": 15,
     "description": "A figurehead for the bow of your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.04,
-        "y": 0.65,
-        "z": 3.43
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 4.88,
-        "y": 3.63,
-        "z": 7.01
-      }
-    }
+    "shape": [
+      {"shape": "Capsule", "position": {"x": 0.025, "y": 0.816, "z": 3.779}, "rotation": {"x": 0.5703, "y": 0, "z": 0, "w": 0.8214}, "size": {"x": 2.255, "y": 7.811, "z": 2.255}},
+      {"shape": "Capsule", "position": {"x": 0, "y": 1.656, "z": 6.565}, "rotation": {"x": 0.7141, "y": 0, "z": 0, "w": 0.7001}, "size": {"x": 0.591, "y": 3.335, "z": 0.591}},
+      {"shape": "Capsule", "position": {"x": -0.008, "y": 0.179, "z": 1.283}, "rotation": {"x": 0.6717, "y": 0.031, "z": 0.026, "w": 0.7397}, "size": {"x": 1.946, "y": 3.255, "z": 1.946}},
+      {"shape": "Capsule", "position": {"x": 0, "y": 0.547, "z": 2.416}, "rotation": {"x": 0.6254, "y": 0.022, "z": 0.03, "w": 0.7794}, "size": {"x": 1.848, "y": 6.209, "z": 1.848}},
+      {"shape": "Box", "position": {"x": 0.025, "y": 0.359, "z": 0.092}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 3.89, "y": 0.345, "z": 0.402}},
+      {"shape": "Box", "position": {"x": 0.025, "y": -0.394, "z": 0.092}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 3.89, "y": 0.389, "z": 0.402}},
+      {"shape": "Box", "position": {"x": 1.317, "y": 1.077, "z": 4.414}, "rotation": {"x": -0.112, "y": -0.2011, "z": 0.059, "w": 0.9714}, "size": {"x": 0.536, "y": 1.407, "z": 1.697}},
+      {"shape": "Box", "position": {"x": 1.68, "y": 0.972, "z": 3.305}, "rotation": {"x": 0.019, "y": -0.089, "z": 0.082, "w": 0.9925}, "size": {"x": 0.363, "y": 1.156, "z": 1.697}},
+      {"shape": "Box", "position": {"x": 1.853, "y": 1.192, "z": 2.163}, "rotation": {"x": 0.101, "y": -0.078, "z": 0.094, "w": 0.9874}, "size": {"x": 0.272, "y": 0.985, "z": 1.697}},
+      {"shape": "Box", "position": {"x": 2.188, "y": 1.745, "z": 0.906}, "rotation": {"x": 0.281, "y": -0.145, "z": 0.055, "w": 0.9471}, "size": {"x": 0.28, "y": 0.612, "z": 1.843}},
+      {"shape": "Box", "position": {"x": -1.286, "y": 1.08, "z": 4.4}, "rotation": {"x": -0.112, "y": 0.2011, "z": -0.059, "w": 0.9714}, "size": {"x": 0.471, "y": 1.353, "z": 1.697}},
+      {"shape": "Box", "position": {"x": -1.618, "y": 0.961, "z": 3.293}, "rotation": {"x": 0.019, "y": 0.089, "z": -0.082, "w": 0.9925}, "size": {"x": 0.441, "y": 1.156, "z": 1.697}},
+      {"shape": "Box", "position": {"x": -1.846, "y": 1.18, "z": 2.159}, "rotation": {"x": 0.101, "y": 0.078, "z": -0.094, "w": 0.9874}, "size": {"x": 0.237, "y": 0.965, "z": 1.697}},
+      {"shape": "Box", "position": {"x": -2.153, "y": 1.743, "z": 0.893}, "rotation": {"x": 0.281, "y": 0.145, "z": -0.055, "w": 0.9471}, "size": {"x": 0.278, "y": 0.639, "z": 1.845}},
+      {"shape": "Capsule", "position": {"x": 0.025, "y": 1.539, "z": 5.671}, "rotation": {"x": 0.6451, "y": 0, "z": 0, "w": 0.7641}, "size": {"x": 1.34, "y": 4.642, "z": 1.34}},
+      {"shape": "Box", "position": {"x": -0.801, "y": 1.403, "z": 5.441}, "rotation": {"x": -0.112, "y": 0.2011, "z": -0.059, "w": 0.9714}, "size": {"x": 0.471, "y": 0.992, "z": 0.635}},
+      {"shape": "Box", "position": {"x": 0.839, "y": 1.386, "z": 5.346}, "rotation": {"x": -0.112, "y": -0.2011, "z": 0.059, "w": 0.9714}, "size": {"x": 0.465, "y": 1.015, "z": 0.828}}
+    ]
   },
   {
     "id": "figureheadKioki02",
@@ -874,25 +498,17 @@
     "icon": "ship parts/figureheadKioki02",
     "resilience": 15,
     "description": "A figurehead for the bow of your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.71,
-        "z": 2.12
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2.54,
-        "y": 3.17,
-        "z": 4.27
-      }
-    }
+    "shape": [
+      {"shape": "Ball", "position": {"x": 0, "y": 0.559, "z": 1.525}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 2.4, "y": 2.4, "z": 2.4}},
+      {"shape": "Box", "position": {"x": 0.035, "y": 0, "z": 0.067}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.88, "y": 1.0, "z": 0.116}},
+      {"shape": "Box", "position": {"x": 0.017, "y": -0.278, "z": 0.064}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 2.208, "y": 0.232, "z": 0.193}},
+      {"shape": "Box", "position": {"x": -0.012, "y": 0.355, "z": 0.045}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 2.51, "y": 0.202, "z": 0.154}},
+      {"shape": "Ball", "position": {"x": 0, "y": 1.569, "z": 3.067}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.36, "y": 1.36, "z": 1.36}},
+      {"shape": "Capsule", "position": {"x": 0.001, "y": 1.283, "z": 2.596}, "rotation": {"x": 0.4942, "y": 0, "z": 0, "w": 0.8693}, "size": {"x": 1.54, "y": 2.43, "z": 1.54}},
+      {"shape": "Ball", "position": {"x": 0, "y": 1.052, "z": 2.131}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 2.14, "y": 2.14, "z": 2.14}},
+      {"shape": "Capsule", "position": {"x": 0.001, "y": 1.491, "z": 3.907}, "rotation": {"x": 0.8251, "y": 0, "z": 0, "w": 0.565}, "size": {"x": 0.4, "y": 1.07, "z": 0.4}},
+      {"shape": "Ball", "position": {"x": 0, "y": 0.036, "z": 0.861}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.72, "y": 1.72, "z": 1.72}}
+    ]
   },
   {
     "id": "figureheadFounder01",
@@ -902,25 +518,13 @@
     "icon": "ship parts/figureheadFounder01",
     "resilience": 15,
     "description": "A figurehead for the bow of your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.38,
-        "z": 2.4
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2.3,
-        "y": 4.07,
-        "z": 4.81
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": -0.006, "z": 0.251}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 2.325, "y": 2.497, "z": 0.525}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.695, "z": 1.785}, "rotation": {"x": -0.213, "y": 0, "z": 0, "w": 0.977}, "size": {"x": 2.325, "y": 2.376, "z": 2.961}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.07, "z": 0.57}, "rotation": {"x": -0.117, "y": 0.003, "z": -0.004, "w": 0.9931}, "size": {"x": 2.325, "y": 2.497, "z": 0.525}},
+      {"shape": "Box", "position": {"x": 0.02, "y": 1.36, "z": 3.28}, "rotation": {"x": 0.063, "y": 0, "z": 0, "w": 0.998}, "size": {"x": 1.569, "y": 1.813, "z": 1.657}},
+      {"shape": "Box", "position": {"x": 0.02, "y": 1.01, "z": 4.41}, "rotation": {"x": 0.1629, "y": 0, "z": 0, "w": 0.9866}, "size": {"x": 0.848, "y": 0.98, "z": 0.896}}
+    ]
   },
   {
     "id": "figureheadPioneer01",
@@ -930,25 +534,14 @@
     "icon": "ship parts/figureheadPioneer01",
     "resilience": 15,
     "description": "A figurehead for the bow of your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": -0.01,
-        "y": -0.17,
-        "z": 1.63
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 3.43,
-        "y": 3.36,
-        "z": 3.57
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": -0.01, "z": 0.11}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 2.45, "y": 2.74, "z": 0.25}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.473, "z": -0.02}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 3.41, "y": 0.26, "z": 0.25}},
+      {"shape": "Box", "position": {"x": 0, "y": -0.485, "z": -0.02}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 3.41, "y": 0.26, "z": 0.25}},
+      {"shape": "Box", "position": {"x": 0, "y": -0.01, "z": 0.141}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 2.45, "y": 2.49, "z": 0.25}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.11, "z": 1.36}, "rotation": {"x": -0.042, "y": 0, "z": 0, "w": 0.9991}, "size": {"x": 2.102, "y": 2.398, "z": 2.404}},
+      {"shape": "Box", "position": {"x": 0, "y": -0.27, "z": 2.42}, "rotation": {"x": -0.1451, "y": 0, "z": 0, "w": 0.9894}, "size": {"x": 1.982, "y": 3.225, "z": 1.535}}
+    ]
   },
   {
     "id": "figureheadPekoe01",
@@ -958,25 +551,16 @@
     "icon": "ship parts/figureheadPekoe01",
     "resilience": 15,
     "description": "A figurehead for the bow of your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.03,
-        "y": 0.75,
-        "z": 3.19
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2.95,
-        "y": 4.78,
-        "z": 6.57
-      }
-    }
+    "shape": [
+      {"shape": "Capsule", "position": {"x": 0.028, "y": 0.04, "z": 1.167}, "rotation": {"x": 0.6628, "y": -0.005, "z": -0.009, "w": 0.7487}, "size": {"x": 1.736, "y": 2.482, "z": 1.736}},
+      {"shape": "Capsule", "position": {"x": 0.028, "y": 0.338, "z": 2.447}, "rotation": {"x": 0.5439, "y": -0.011, "z": -0.02, "w": 0.8388}, "size": {"x": 1.477, "y": 2.482, "z": 1.477}},
+      {"shape": "Capsule", "position": {"x": 0.028, "y": 1.411, "z": 3.772}, "rotation": {"x": 0.4112, "y": 0, "z": 0, "w": 0.9115}, "size": {"x": 1.249, "y": 3.975, "z": 1.249}},
+      {"shape": "Capsule", "position": {"x": 0.02, "y": 2.324, "z": 5.173}, "rotation": {"x": 0.7236, "y": -0.014, "z": -0.025, "w": 0.6896}, "size": {"x": 1.157, "y": 2.277, "z": 1.157}},
+      {"shape": "Capsule", "position": {"x": 0.012, "y": 1.403, "z": 5.98}, "rotation": {"x": 0.999, "y": 0.004, "z": -0.006, "w": 0.045}, "size": {"x": 0.822, "y": 2.277, "z": 0.822}},
+      {"shape": "Box", "position": {"x": 0.02, "y": 0.032, "z": 0.086}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 2.241, "y": 1.77, "z": 0.266}},
+      {"shape": "Box", "position": {"x": -0.01, "y": 0.032, "z": 0.079}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.287, "y": 3.49, "z": 0.191}},
+      {"shape": "Box", "position": {"x": 0.02, "y": -0.013, "z": 0.634}, "rotation": {"x": 0, "y": 0, "z": -0.3779, "w": 0.9258}, "size": {"x": 1.431, "y": 1.431, "z": 1.06}}
+    ]
   },
   {
     "id": "lamp01",
@@ -986,25 +570,10 @@
     "icon": "ship parts/lamp",
     "resilience": 12,
     "description": "A lamp for the ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 1.34,
-        "z": -0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.7,
-        "y": 2.67,
-        "z": 0.7
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0.096, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.65, "y": 0.195, "z": 0.65}},
+      {"shape": "Capsule", "position": {"x": 0, "y": 1.308, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.52, "y": 2.6, "z": 0.52}}
+    ]
   },
   {
     "id": "lampSaborian01",
@@ -1014,25 +583,10 @@
     "icon": "ship parts/lampSaborian_01",
     "resilience": 12,
     "description": "A lamp for the ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 1.31,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.79,
-        "y": 2.68,
-        "z": 0.79
-      }
-    }
+    "shape": [
+      {"shape": "Capsule", "position": {"x": 0, "y": 1.389, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.56, "y": 2.6, "z": 0.56}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.087, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.8, "y": 0.181, "z": 0.792}}
+    ]
   },
   {
     "id": "lampKioki01",
@@ -1042,25 +596,10 @@
     "icon": "ship parts/lampKioki_01",
     "resilience": 12,
     "description": "A lamp for the ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": -0.0,
-        "y": 1.33,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.73,
-        "y": 2.69,
-        "z": 0.73
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0.075, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.74, "y": 0.143, "z": 0.749}},
+      {"shape": "Capsule", "position": {"x": 0, "y": 1.337, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.659, "y": 2.655, "z": 0.659}}
+    ]
   },
   {
     "id": "lanternPioneer01",
@@ -1070,25 +609,10 @@
     "icon": "ship parts/lanternPioneer01",
     "resilience": 12,
     "description": "A lamp for the ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.76,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.03,
-        "y": 1.53,
-        "z": 1.03
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": -0.009, "y": 0.113, "z": 0.029}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.87, "y": 0.171, "z": 0.87}},
+      {"shape": "Capsule", "position": {"x": -0.003, "y": 0.755, "z": 0.012}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.654, "y": 1.46, "z": 0.654}}
+    ]
   },
   {
     "id": "deck01",
@@ -1098,25 +622,9 @@
     "icon": "ship parts/deckMetal",
     "resilience": 75,
     "description": "A deck that can be built onto a ship frame.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.0,
-        "y": 0.02,
-        "z": 1.0
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0.0, "y": 0.0, "z": 0.0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1}, "size": {"x": 1.0, "y": 0.02, "z": 1.0}}
+    ]
   },
   {
     "id": "barPipe",
@@ -1126,25 +634,11 @@
     "icon": "ship parts/barPipe",
     "resilience": 30,
     "description": "A bar made of piping.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 1.0,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.48,
-        "y": 1.99,
-        "z": 0.11
-      }
-    }
+    "shape": [
+      {"shape": "Capsule", "position": {"x": 0.189, "y": 0.951, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.1, "y": 1.9, "z": 0.1}},
+      {"shape": "Capsule", "position": {"x": -0.189, "y": 0.951, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.1, "y": 1.9, "z": 0.1}},
+      {"shape": "Box", "position": {"x": 0, "y": 1.921, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.438, "y": 0.146, "z": 0.113}}
+    ]
   },
   {
     "id": "barPipeBent",
@@ -1154,25 +648,13 @@
     "icon": "ship parts/barPipeBent",
     "resilience": 30,
     "description": "A bent bar made of piping.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.98,
-        "z": 0.21
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.48,
-        "y": 1.96,
-        "z": 0.52
-      }
-    }
+    "shape": [
+      {"shape": "Capsule", "position": {"x": 0.189, "y": 0.45, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.1, "y": 0.9, "z": 0.1}},
+      {"shape": "Capsule", "position": {"x": -0.189, "y": 0.45, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.1, "y": 0.9, "z": 0.1}},
+      {"shape": "Capsule", "position": {"x": 0.189, "y": 1.351, "z": 0.198}, "rotation": {"x": 0.1921, "y": 0, "z": 0, "w": 0.9814}, "size": {"x": 0.1, "y": 1.1, "z": 0.1}},
+      {"shape": "Capsule", "position": {"x": -0.189, "y": 1.351, "z": 0.198}, "rotation": {"x": 0.1921, "y": 0, "z": 0, "w": 0.9814}, "size": {"x": 0.1, "y": 1.1, "z": 0.1}},
+      {"shape": "Box", "position": {"x": 0, "y": 1.889, "z": 0.417}, "rotation": {"x": 0.1921, "y": 0, "z": 0, "w": 0.9814}, "size": {"x": 0.438, "y": 0.132, "z": 0.113}}
+    ]
   },
   {
     "id": "railingStraight",
@@ -1182,25 +664,12 @@
     "icon": "ship parts/railStraightMetal",
     "resilience": 25,
     "description": "A straight section of a ship's railing.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.5,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2,
-        "y": 1,
-        "z": 0.1
-      }
-    }
+    "shape": [
+      {"shape": "Capsule", "position": {"x": 0.105, "y": 1.14, "z": -0.003}, "rotation": {"x": 0.5, "y": 0.5, "z": 0.5, "w": 0.5}, "size": {"x": 0.097, "y": 2.273, "z": 0.097}},
+      {"shape": "Capsule", "position": {"x": -0.001, "y": 0.669, "z": -0.002}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.084, "y": 1.278, "z": 0.084}},
+      {"shape": "Capsule", "position": {"x": 0, "y": 0.672, "z": -0.841}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.092, "y": 1.251, "z": 0.092}},
+      {"shape": "Capsule", "position": {"x": 0, "y": 0.672, "z": 0.859}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.092, "y": 1.251, "z": 0.092}}
+    ]
   },
   {
     "id": "railingCorner",
@@ -1210,25 +679,13 @@
     "icon": "ship parts/railCornerMetal",
     "resilience": 25,
     "description": "A corner section of a ship's railing.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.5,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.0,
-        "y": 1,
-        "z": 1.0
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": -0.05, "y": 0.632, "z": 0.068}, "rotation": {"x": 0, "y": 0.7071, "z": 0, "w": 0.7071}, "size": {"x": 0.065, "y": 1.254, "z": 0.132}},
+      {"shape": "Box", "position": {"x": 0.745, "y": 0.632, "z": 0.067}, "rotation": {"x": 0, "y": 0.7071, "z": 0, "w": 0.7071}, "size": {"x": 0.065, "y": 1.254, "z": 0.132}},
+      {"shape": "Box", "position": {"x": -0.051, "y": 0.632, "z": -0.74}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.065, "y": 1.254, "z": 0.132}},
+      {"shape": "Box", "position": {"x": 0.001, "y": 1.098, "z": -0.33}, "rotation": {"x": 0.7071, "y": 0, "z": 0, "w": 0.7071}, "size": {"x": 0.065, "y": 1.127, "z": 0.132}},
+      {"shape": "Box", "position": {"x": 0.355, "y": 0.973, "z": 0.011}, "rotation": {"x": 0.5, "y": 0.5, "z": -0.5, "w": 0.5}, "size": {"x": 0.065, "y": 1.145, "z": 0.132}}
+    ]
   },
   {
     "id": "crowsNest",
@@ -1239,25 +696,18 @@
     "resilience": 15,
     "description": "A room with a view atop your ship, perfect for scouting.",
     "woodenPrefab": "CrowsNest_Wood",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 6.92,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 4.24,
-        "y": 13.83,
-        "z": 4.37
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0.002, "y": 6.648, "z": 0.037}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 2.867, "y": 0.157, "z": 2.791}},
+      {"shape": "Box", "position": {"x": 0.003, "y": 10.545, "z": 0.004}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.294, "y": 0.144, "z": 4.391}},
+      {"shape": "Box", "position": {"x": 0.003, "y": 10.545, "z": -0.002}, "rotation": {"x": 0, "y": 0.7071, "z": 0, "w": 0.7071}, "size": {"x": 0.294, "y": 0.144, "z": 4.28}},
+      {"shape": "Capsule", "position": {"x": 0, "y": 3.624, "z": 0}, "rotation": {"x": 0, "y": 0.7071, "z": 0, "w": 0.7071}, "size": {"x": 0.4, "y": 5.92, "z": 0.4}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.494, "z": 0}, "rotation": {"x": 0, "y": 0.7071, "z": 0, "w": 0.7071}, "size": {"x": 1.0, "y": 1.0, "z": 1.0}},
+      {"shape": "Capsule", "position": {"x": 0, "y": 8.594, "z": 0}, "rotation": {"x": 0, "y": 0.7071, "z": 0, "w": 0.7071}, "size": {"x": 0.28, "y": 4.02, "z": 0.28}},
+      {"shape": "Capsule", "position": {"x": 0, "y": 12.184, "z": 0}, "rotation": {"x": 0, "y": 0.7071, "z": 0, "w": 0.7071}, "size": {"x": 0.16, "y": 3.4, "z": 0.16}},
+      {"shape": "Box", "position": {"x": -0.073, "y": 6.498, "z": 0.034}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.988, "y": 0.157, "z": 2.722}},
+      {"shape": "Box", "position": {"x": 0.075, "y": 6.329, "z": 0.608}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.915, "y": 0.175, "z": 0.417}},
+      {"shape": "Box", "position": {"x": 0, "y": 6.305, "z": -0.561}, "rotation": {"x": 0, "y": 0.059, "z": 0, "w": 0.9983}, "size": {"x": 1.915, "y": 0.175, "z": 0.417}}
+    ]
   },
   {
     "id": "plaqueFounder01",
@@ -1267,25 +717,14 @@
     "icon": "ship parts/plaqueFounder01",
     "resilience": 15,
     "description": "The symbol of hope for the refugees who huddled around the fires at Capulca.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.69,
-        "z": 0.16
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 3.21,
-        "y": 3.46,
-        "z": 0.32
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": -1.103, "y": 0.725, "z": 0.107}, "rotation": {"x": 0, "y": 0, "z": 0.3829, "w": 0.9238}, "size": {"x": 0.73, "y": 1.26, "z": 0.25}},
+      {"shape": "Box", "position": {"x": 1.1, "y": 0.722, "z": 0.107}, "rotation": {"x": 0, "y": 0, "z": 0.9238, "w": 0.3829}, "size": {"x": 0.73, "y": 1.26, "z": 0.25}},
+      {"shape": "Box", "position": {"x": 0.177, "y": 1.216, "z": 0.107}, "rotation": {"x": 0, "y": 0, "z": 0.127, "w": 0.9919}, "size": {"x": 0.83, "y": 1.0, "z": 0.25}},
+      {"shape": "Box", "position": {"x": -0.177, "y": 1.216, "z": 0.107}, "rotation": {"x": 0, "y": 0, "z": -0.127, "w": 0.9919}, "size": {"x": 0.83, "y": 1.0, "z": 0.25}},
+      {"shape": "Box", "position": {"x": 0, "y": 1.923, "z": 0.107}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.95, "y": 1.0, "z": 0.25}},
+      {"shape": "Box", "position": {"x": 0, "y": 0, "z": 0.107}, "rotation": {"x": 0, "y": 0, "z": 0.3829, "w": 0.9238}, "size": {"x": 1.593, "y": 1.593, "z": 0.398}}
+    ]
   },
   {
     "id": "stairs1",
@@ -1295,25 +734,10 @@
     "icon": "ship parts/stairsMetal",
     "resilience": 25,
     "description": "A staircase to connect different decks of a ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 1.7,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.4,
-        "y": 3.4,
-        "z": 3.2
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": -0.002, "y": 1.61, "z": -1.683}, "rotation": {"x": 0, "y": -0.9117, "z": 0.4109, "w": 0}, "size": {"x": 1.812, "y": 5.022, "z": 0.205}},
+      {"shape": "Box", "position": {"x": 0.002, "y": 3.316, "z": -3.717}, "rotation": {"x": 0, "y": -1.0, "z": 0, "w": 0}, "size": {"x": 1.799, "y": 0.108, "z": 0.61}}
+    ]
   },
   {
     "id": "stove01",
@@ -1323,25 +747,12 @@
     "icon": "ship parts/stove",
     "resilience": 15,
     "description": "A stove for preparing food and drink on a ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.03,
-        "y": 1.51,
-        "z": 0.01
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.97,
-        "y": 3.02,
-        "z": 1.73
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0.001, "y": 0.869, "z": 0.773}, "rotation": {"x": 0, "y": -0.6408, "z": 0, "w": 0.7677}, "size": {"x": 0.135, "y": 0.816, "z": 0.776}},
+      {"shape": "Box", "position": {"x": -0.001, "y": 0.163, "z": 0.005}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.933, "y": 0.285, "z": 1.693}},
+      {"shape": "Ball", "position": {"x": -0.006, "y": 0.906, "z": -0.006}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.72, "y": 1.72, "z": 1.72}},
+      {"shape": "Capsule", "position": {"x": 0.255, "y": 2.293, "z": 0.03}, "rotation": {"x": 0, "y": 0, "z": -0.3219, "w": 0.9468}, "size": {"x": 0.595, "y": 1.712, "z": 0.595}}
+    ]
   },
   {
     "id": "loom01",
@@ -1351,137 +762,69 @@
     "icon": "ship parts/loom",
     "resilience": 15,
     "description": "Apparatus used to automate the weaving and stitching of clothing.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": -0.07,
-        "y": 1.21,
-        "z": -0.17
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2.61,
-        "y": 2.44,
-        "z": 1.61
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0.85, "z": 0.016}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.656, "y": 1.71, "z": 1.038}},
+      {"shape": "Box", "position": {"x": 0, "y": 1.526, "z": -0.138}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.656, "y": 1.71, "z": 0.735}},
+      {"shape": "Box", "position": {"x": 0.018, "y": 1.152, "z": -0.382}, "rotation": {"x": -0.2121, "y": 0, "z": 0, "w": 0.9773}, "size": {"x": 1.593, "y": 1.254, "z": 0.735}}
+    ]
   },
   {
     "id": "stoolWood01",
     "name": "Barrel Stool",
-    "kind": "Decoration",
+    "kind": "Seat",
     "prefab": "StoolWood01",
     "icon": "ship parts/furniture/stool_wood_001",
     "resilience": 5,
     "description": "Furniture for your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.28,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.59,
-        "y": 0.57,
-        "z": 0.61
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0.518, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.35, "y": 0.099, "z": 0.561}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.518, "z": 0}, "rotation": {"x": 0, "y": -0.7071, "z": 0, "w": 0.7071}, "size": {"x": 0.35, "y": 0.099, "z": 0.597}},
+      {"shape": "Box", "position": {"x": 0.001, "y": 0.233, "z": 0.009}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.267, "y": 0.467, "z": 0.255}}
+    ]
   },
   {
     "id": "stoolMetal01",
     "name": "Metal Stool",
-    "kind": "Decoration",
+    "kind": "Seat",
     "prefab": "StoolMetal01",
     "icon": "ship parts/furniture/stool_metal_001",
     "resilience": 5,
     "description": "Furniture for your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": -0.02,
-        "y": 0.29,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.64,
-        "y": 0.59,
-        "z": 0.65
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0.272, "z": 0.012}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.489, "y": 0.545, "z": 0.505}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.561, "z": 0.012}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.548, "y": 0.062, "z": 0.619}}
+    ]
   },
   {
     "id": "stoolWood02",
     "name": "Simple Stool",
-    "kind": "Decoration",
+    "kind": "Seat",
     "prefab": "StoolWood02",
     "icon": "ship parts/furniture/stool_wood_002",
     "resilience": 5,
     "description": "Furniture for your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.26,
-        "z": 0.01
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.53,
-        "y": 0.53,
-        "z": 0.53
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0.493, "z": 0.011}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.304, "y": 0.07, "z": 0.464}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.493, "z": 0.011}, "rotation": {"x": 0, "y": -0.7071, "z": 0, "w": 0.7071}, "size": {"x": 0.304, "y": 0.07, "z": 0.464}},
+      {"shape": "Box", "position": {"x": -0.007, "y": 0.231, "z": 0.012}, "rotation": {"x": 0, "y": 0.3679, "z": 0, "w": 0.9298}, "size": {"x": 0.376, "y": 0.449, "z": 0.354}}
+    ]
   },
   {
     "id": "chairMetal01",
     "name": "Metal Chair",
-    "kind": "Decoration",
+    "kind": "Seat",
     "prefab": "ChairMetal01",
     "icon": "ship parts/furniture/chair_metal_001",
     "resilience": 5,
     "description": "Furniture for your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": -0.02,
-        "y": 0.6,
-        "z": -0.03
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.63,
-        "y": 1.21,
-        "z": 0.7
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0.262, "z": 0.018}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.499, "y": 0.526, "z": 0.48}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.546, "z": -0.011}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.534, "y": 0.038, "z": 0.605}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.87, "z": -0.088}, "rotation": {"x": -0.026, "y": 0, "z": 0, "w": 0.9997}, "size": {"x": 0.561, "y": 0.661, "z": 0.171}},
+      {"shape": "Box", "position": {"x": -0.109, "y": 0.77, "z": -0.224}, "rotation": {"x": -0.062, "y": 0.276, "z": 0.018, "w": 0.959}, "size": {"x": 0.301, "y": 0.411, "z": 0.136}},
+      {"shape": "Box", "position": {"x": -0.008, "y": 1.056, "z": -0.239}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.38, "y": 0.243, "z": 0.152}},
+      {"shape": "Box", "position": {"x": 0.112, "y": 0.764, "z": -0.248}, "rotation": {"x": -0.044, "y": -0.2711, "z": -0.007, "w": 0.9615}, "size": {"x": 0.301, "y": 0.428, "z": 0.136}}
+    ]
   },
   {
     "id": "tableWood01",
@@ -1491,25 +834,11 @@
     "icon": "ship parts/furniture/table_wood_001",
     "resilience": 5,
     "description": "Furniture for your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.49,
-        "z": -0.01
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.35,
-        "y": 0.97,
-        "z": 1.24
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0.907, "z": -0.006}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.348, "y": 0.144, "z": 1.272}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.468, "z": -0.006}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.48, "y": 0.929, "z": 0.48}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.468, "z": -0.006}, "rotation": {"x": 0, "y": 0.3829, "z": 0, "w": 0.9238}, "size": {"x": 0.48, "y": 0.929, "z": 0.48}}
+    ]
   },
   {
     "id": "tableMetal01",
@@ -1519,25 +848,10 @@
     "icon": "ship parts/furniture/table_metal_001",
     "resilience": 5,
     "description": "Furniture for your ship.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.49,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.34,
-        "y": 0.98,
-        "z": 1.22
-      }
-    }
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0.946, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.355, "y": 0.061, "z": 1.267}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.468, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.883, "y": 0.941, "z": 0.891}}
+    ]
   },
   {
     "id": "coreMain",
@@ -1548,25 +862,29 @@
     "resilience": 40,
     "description": "An anti-gravity core that allows a ship to float. Can lift 1000kg of weight.",
     "lift": 1000,
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.43,
-        "y": 1.03,
-        "z": 0.04
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 4.66,
-        "y": 2.18,
-        "z": 4.52
+    "effects": [
+      {
+        "slot": 1,
+        "stat": "lift",
+        "trait": "Conductivity",
+        "strength": 1
       }
-    }
+    ],
+    "shape": [
+      {"shape": "Capsule", "position": {"x": 0.022, "y": 1.055, "z": -0.005}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.38, "y": 2.08, "z": 1.38}},
+      {"shape": "Box", "position": {"x": 0.022, "y": 0.134, "z": -0.005}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 3.048, "y": 0.26, "z": 1.272}},
+      {"shape": "Box", "position": {"x": 0.022, "y": 0.134, "z": -0.005}, "rotation": {"x": 0, "y": 0.3829, "z": 0, "w": 0.9238}, "size": {"x": 3.048, "y": 0.26, "z": 1.272}},
+      {"shape": "Box", "position": {"x": 0.022, "y": 0.134, "z": -0.005}, "rotation": {"x": 0, "y": 0.7071, "z": 0, "w": 0.7071}, "size": {"x": 3.048, "y": 0.26, "z": 1.272}},
+      {"shape": "Box", "position": {"x": 0.022, "y": 0.134, "z": -0.005}, "rotation": {"x": 0, "y": 0.9238, "z": 0, "w": 0.3829}, "size": {"x": 3.048, "y": 0.26, "z": 1.272}},
+      {"shape": "Box", "position": {"x": 0.022, "y": 0.373, "z": -0.005}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.92, "y": 0.26, "z": 0.8}},
+      {"shape": "Box", "position": {"x": 0.022, "y": 0.373, "z": -0.005}, "rotation": {"x": 0, "y": 0.3829, "z": 0, "w": 0.9238}, "size": {"x": 1.92, "y": 0.26, "z": 0.8}},
+      {"shape": "Box", "position": {"x": 0.022, "y": 0.373, "z": -0.005}, "rotation": {"x": 0, "y": 0.7071, "z": 0, "w": 0.7071}, "size": {"x": 1.92, "y": 0.26, "z": 0.8}},
+      {"shape": "Box", "position": {"x": 0.022, "y": 0.373, "z": -0.005}, "rotation": {"x": 0, "y": 0.9238, "z": 0, "w": 0.3829}, "size": {"x": 1.92, "y": 0.26, "z": 0.8}},
+      {"shape": "Box", "position": {"x": -0.362, "y": 0.71, "z": 0.493}, "rotation": {"x": 0.09, "y": 0.4758, "z": 0.1629, "w": 0.8596}, "size": {"x": 0.62, "y": 1.0, "z": 0.2}},
+      {"shape": "Box", "position": {"x": 0.659, "y": 0.711, "z": 0.004}, "rotation": {"x": 0, "y": 0, "z": -0.1859, "w": 0.9826}, "size": {"x": 0.62, "y": 1.0, "z": 0.2}},
+      {"shape": "Box", "position": {"x": -0.179, "y": 0.697, "z": -0.624}, "rotation": {"x": -0.144, "y": 0.7612, "z": -0.118, "w": 0.6212}, "size": {"x": 0.62, "y": 1.0, "z": 0.2}},
+      {"shape": "Box", "position": {"x": 0.412, "y": 0.032, "z": 0.036}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 4.496, "y": 0.111, "z": 4.404}}
+    ]
   },
   {
     "id": "coreAtlasEnhancer",
@@ -1577,25 +895,23 @@
     "resilience": 20,
     "description": "A sky core upgrade that increases lift by at least 400kg.",
     "lift": 400,
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 1.12,
-        "z": -0.53
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 0.6,
-        "y": 2.28,
-        "z": 1.75
+    "effects": [
+      {
+        "slot": 1,
+        "stat": "lift",
+        "trait": "Conductivity",
+        "strength": 1
       }
-    }
+    ],
+    "shape": [
+      {"shape": "Box", "position": {"x": -0.003, "y": 1.13, "z": 0.007}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.56, "y": 2.25, "z": 0.23}},
+      {"shape": "Box", "position": {"x": -0.003, "y": 1.13, "z": 0.007}, "rotation": {"x": 0, "y": 0.3829, "z": 0, "w": 0.9238}, "size": {"x": 0.56, "y": 2.25, "z": 0.23}},
+      {"shape": "Box", "position": {"x": -0.003, "y": 1.13, "z": 0.007}, "rotation": {"x": 0, "y": 0.7071, "z": 0, "w": 0.7071}, "size": {"x": 0.56, "y": 2.25, "z": 0.23}},
+      {"shape": "Box", "position": {"x": -0.003, "y": 1.13, "z": 0.007}, "rotation": {"x": 0, "y": 0.9238, "z": 0, "w": 0.3829}, "size": {"x": 0.56, "y": 2.25, "z": 0.23}},
+      {"shape": "Box", "position": {"x": -0.015, "y": 1.59, "z": 0.014}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.06, "y": 1.27, "z": 0.65}},
+      {"shape": "Capsule", "position": {"x": -0.003, "y": 1.222, "z": -0.755}, "rotation": {"x": 0.6979, "y": 0, "z": 0, "w": 0.7162}, "size": {"x": 0.24, "y": 1.27, "z": 0.24}},
+      {"shape": "Capsule", "position": {"x": -0.003, "y": 0.789, "z": -0.745}, "rotation": {"x": 0.7071, "y": 0, "z": 0, "w": 0.7071}, "size": {"x": 0.24, "y": 1.27, "z": 0.24}}
+    ]
   },
   {
     "id": "coreGenerator",
@@ -1606,25 +922,27 @@
     "resilience": 20,
     "description": "A sky core upgrade that increases lift by at least 400kg.",
     "lift": 400,
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": -0.0,
-        "y": 1.33,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.99,
-        "y": 2.67,
-        "z": 3.96
+    "effects": [
+      {
+        "slot": 1,
+        "stat": "lift",
+        "trait": "Conductivity",
+        "strength": 1
       }
-    }
+    ],
+    "shape": [
+      {"shape": "Box", "position": {"x": 0.009, "y": 2.132, "z": -0.021}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.9, "y": 0.99, "z": 2.55}},
+      {"shape": "Box", "position": {"x": 0.587, "y": 2.002, "z": -0.021}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.34, "y": 1.25, "z": 2.55}},
+      {"shape": "Box", "position": {"x": 0.009, "y": 1.118, "z": 1.105}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.9, "y": 1.44, "z": 0.49}},
+      {"shape": "Box", "position": {"x": 0.158, "y": 1.118, "z": -0.525}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.2, "y": 2.22, "z": 0.49}},
+      {"shape": "Box", "position": {"x": 0.215, "y": 1.249, "z": 1.559}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.5, "y": 1.19, "z": 0.59}},
+      {"shape": "Box", "position": {"x": -0.152, "y": 1.672, "z": 1.559}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.5, "y": 0.34, "z": 0.59}},
+      {"shape": "Box", "position": {"x": 0.158, "y": 0.452, "z": -0.954}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.32, "y": 0.89, "z": 0.76}},
+      {"shape": "Box", "position": {"x": 0.171, "y": 1.25, "z": -1.304}, "rotation": {"x": 0.399, "y": 0, "z": 0, "w": 0.917}, "size": {"x": 0.96, "y": 1.38, "z": 1.27}},
+      {"shape": "Box", "position": {"x": 0.449, "y": 0.726, "z": 0.364}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.24, "y": 1.44, "z": 1.31}},
+      {"shape": "Box", "position": {"x": 0.075, "y": 0.19, "z": -0.148}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.15, "y": 0.37, "z": 2.36}},
+      {"shape": "Box", "position": {"x": -0.675, "y": 0.14, "z": 0.271}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.67, "y": 0.26, "z": 0.81}}
+    ]
   },
   {
     "id": "coreAirFilter",
@@ -1635,25 +953,28 @@
     "resilience": 20,
     "description": "A sky core upgrade that increases lift by at least 600kg.",
     "lift": 600,
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": -0.01,
-        "y": 0.57,
-        "z": -0.02
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.65,
-        "y": 1.69,
-        "z": 1.66
+    "effects": [
+      {
+        "slot": 1,
+        "stat": "lift",
+        "trait": "Conductivity",
+        "strength": 1
       }
-    }
+    ],
+    "shape": [
+      {"shape": "Box", "position": {"x": -0.005, "y": 1.139, "z": 0.001}, "rotation": {"x": 0, "y": 0.866, "z": 0, "w": 0.5}, "size": {"x": 1.59, "y": 0.315, "z": 0.42}},
+      {"shape": "Box", "position": {"x": -0.005, "y": 1.139, "z": 0.001}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.59, "y": 0.315, "z": 0.42}},
+      {"shape": "Box", "position": {"x": -0.005, "y": 1.139, "z": 0.001}, "rotation": {"x": 0, "y": 0.259, "z": 0, "w": 0.9659}, "size": {"x": 1.59, "y": 0.315, "z": 0.42}},
+      {"shape": "Box", "position": {"x": -0.005, "y": 1.139, "z": 0.001}, "rotation": {"x": 0, "y": 0.5, "z": 0, "w": 0.866}, "size": {"x": 1.59, "y": 0.315, "z": 0.42}},
+      {"shape": "Box", "position": {"x": -0.005, "y": 1.139, "z": 0.001}, "rotation": {"x": 0, "y": 0.7071, "z": 0, "w": 0.7071}, "size": {"x": 1.59, "y": 0.315, "z": 0.42}},
+      {"shape": "Box", "position": {"x": -0.005, "y": 1.139, "z": 0.001}, "rotation": {"x": 0, "y": 0.9659, "z": 0, "w": 0.259}, "size": {"x": 1.59, "y": 0.315, "z": 0.42}},
+      {"shape": "Box", "position": {"x": -0.032, "y": 0.448, "z": 0.014}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.1, "y": 1.431, "z": 0.1}},
+      {"shape": "Box", "position": {"x": -0.032, "y": 0.572, "z": -0.59}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.1, "y": 1.191, "z": 0.1}},
+      {"shape": "Box", "position": {"x": 0.53, "y": 0.572, "z": -0.172}, "rotation": {"x": 0, "y": -0.6091, "z": 0, "w": 0.7931}, "size": {"x": 0.1, "y": 1.191, "z": 0.1}},
+      {"shape": "Box", "position": {"x": 0.319, "y": 0.572, "z": 0.465}, "rotation": {"x": 0, "y": -0.9579, "z": 0, "w": 0.287}, "size": {"x": 0.1, "y": 1.191, "z": 0.1}},
+      {"shape": "Box", "position": {"x": -0.352, "y": 0.572, "z": 0.471}, "rotation": {"x": 0, "y": 0.9404, "z": 0, "w": 0.3401}, "size": {"x": 0.1, "y": 1.191, "z": 0.1}},
+      {"shape": "Box", "position": {"x": -0.58, "y": 0.572, "z": -0.179}, "rotation": {"x": 0, "y": 0.4789, "z": 0, "w": 0.8779}, "size": {"x": 0.1, "y": 1.191, "z": 0.1}}
+    ]
   },
   {
     "id": "coreCoolantSystem",
@@ -1664,25 +985,39 @@
     "resilience": 20,
     "description": "A sky core upgrade that increases lift by at least 600kg.",
     "lift": 600,
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": -0.67,
-        "y": 1.43,
-        "z": -0.54
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2.77,
-        "y": 2.86,
-        "z": 2.45
+    "effects": [
+      {
+        "slot": 1,
+        "stat": "lift",
+        "trait": "Conductivity",
+        "strength": 1
       }
-    }
+    ],
+    "shape": [
+      {"shape": "Capsule", "position": {"x": -0.097, "y": 1.039, "z": -1.079}, "rotation": {"x": 0.7071, "y": 0, "z": 0, "w": 0.7071}, "size": {"x": 0.159, "y": 1.217, "z": 0.159}},
+      {"shape": "Capsule", "position": {"x": -0.097, "y": 1.47, "z": -1.079}, "rotation": {"x": 0.7071, "y": 0, "z": 0, "w": 0.7071}, "size": {"x": 0.159, "y": 1.217, "z": 0.159}},
+      {"shape": "Capsule", "position": {"x": -1.96, "y": 1.251, "z": -0.539}, "rotation": {"x": 0.7071, "y": 0, "z": 0, "w": 0.7071}, "size": {"x": 0.159, "y": 1.217, "z": 0.159}},
+      {"shape": "Capsule", "position": {"x": -1.96, "y": 0.838, "z": -0.586}, "rotation": {"x": 0.7071, "y": 0, "z": 0, "w": 0.7071}, "size": {"x": 0.159, "y": 1.217, "z": 0.159}},
+      {"shape": "Capsule", "position": {"x": -1.266, "y": 1.253, "z": 0.009}, "rotation": {"x": 0.5, "y": 0.5, "z": -0.5, "w": 0.5}, "size": {"x": 0.159, "y": 1.445, "z": 0.159}},
+      {"shape": "Capsule", "position": {"x": -1.314, "y": 0.824, "z": 0.009}, "rotation": {"x": 0.5, "y": 0.5, "z": -0.5, "w": 0.5}, "size": {"x": 0.159, "y": 1.368, "z": 0.159}},
+      {"shape": "Capsule", "position": {"x": -1.062, "y": 0.639, "z": 0.009}, "rotation": {"x": 0.5, "y": 0.5, "z": -0.5, "w": 0.5}, "size": {"x": 0.159, "y": 1.524, "z": 0.159}},
+      {"shape": "Capsule", "position": {"x": -0.991, "y": 1.027, "z": -0.001}, "rotation": {"x": 0.5, "y": 0.5, "z": -0.5, "w": 0.5}, "size": {"x": 0.159, "y": 1.002, "z": 0.159}},
+      {"shape": "Capsule", "position": {"x": -1.452, "y": 1.147, "z": -0.001}, "rotation": {"x": 0.7071, "y": 0, "z": -0.7071, "w": 0}, "size": {"x": 0.159, "y": 0.264, "z": 0.159}},
+      {"shape": "Capsule", "position": {"x": -0.684, "y": 0.908, "z": -0.001}, "rotation": {"x": 0.7071, "y": 0, "z": -0.7071, "w": 0}, "size": {"x": 0.159, "y": 0.264, "z": 0.159}},
+      {"shape": "Capsule", "position": {"x": -1.79, "y": 0.714, "z": -0.001}, "rotation": {"x": 0.7071, "y": 0, "z": -0.7071, "w": 0}, "size": {"x": 0.159, "y": 0.264, "z": 0.159}},
+      {"shape": "Capsule", "position": {"x": -0.1, "y": 1.241, "z": -1.66}, "rotation": {"x": -0.7069, "y": -0.017, "z": 0.7069, "w": 0.017}, "size": {"x": 0.159, "y": 0.498, "z": 0.159}},
+      {"shape": "Capsule", "position": {"x": -0.692, "y": 1.478, "z": -1.673}, "rotation": {"x": 0.5, "y": 0.5, "z": -0.5, "w": 0.5}, "size": {"x": 0.159, "y": 1.328, "z": 0.159}},
+      {"shape": "Box", "position": {"x": -0.436, "y": 0.452, "z": 0.227}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.092, "y": 0.869, "z": 0.101}},
+      {"shape": "Box", "position": {"x": -0.012, "y": 0.453, "z": 0.485}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.092, "y": 0.869, "z": 0.101}},
+      {"shape": "Box", "position": {"x": -0.441, "y": 0.453, "z": -0.267}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.092, "y": 0.869, "z": 0.101}},
+      {"shape": "Box", "position": {"x": 0.413, "y": 0.453, "z": -0.261}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.092, "y": 0.869, "z": 0.101}},
+      {"shape": "Box", "position": {"x": -0.025, "y": 0.453, "z": -0.518}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.092, "y": 0.869, "z": 0.101}},
+      {"shape": "Capsule", "position": {"x": -0.004, "y": 1.717, "z": 0.012}, "rotation": {"x": 0.7071, "y": 0, "z": -0.7071, "w": 0}, "size": {"x": 1.186, "y": 2.311, "z": 1.186}},
+      {"shape": "Box", "position": {"x": -0.255, "y": 2.089, "z": 0.351}, "rotation": {"x": 0.116, "y": -0.3469, "z": 0.043, "w": 0.9297}, "size": {"x": 0.727, "y": 0.869, "z": 0.265}},
+      {"shape": "Box", "position": {"x": -0.323, "y": 2.048, "z": -0.232}, "rotation": {"x": 0.05, "y": -0.8898, "z": 0.102, "w": 0.4419}, "size": {"x": 0.727, "y": 0.869, "z": 0.265}},
+      {"shape": "Box", "position": {"x": 0.245, "y": 2.063, "z": -0.339}, "rotation": {"x": 0.03, "y": 0.9451, "z": -0.077, "w": 0.316}, "size": {"x": 0.727, "y": 0.869, "z": 0.265}},
+      {"shape": "Box", "position": {"x": 0.334, "y": 2.064, "z": 0.264}, "rotation": {"x": 0.086, "y": 0.4752, "z": -0.048, "w": 0.8743}, "size": {"x": 0.727, "y": 0.869, "z": 0.265}}
+    ]
   },
   {
     "id": "coreStabiliser",
@@ -1693,25 +1028,22 @@
     "resilience": 20,
     "description": "A sky core upgrade that increases lift by at least 600kg.",
     "lift": 600,
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.57,
-        "y": 0.71,
-        "z": -0.32
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 2.13,
-        "y": 1.44,
-        "z": 1.7
+    "effects": [
+      {
+        "slot": 1,
+        "stat": "lift",
+        "trait": "Conductivity",
+        "strength": 1
       }
-    }
+    ],
+    "shape": [
+      {"shape": "Box", "position": {"x": -0.044, "y": 0.486, "z": 0.01}, "rotation": {"x": 0, "y": 0.002, "z": 0, "w": 1.0}, "size": {"x": 0.841, "y": 0.971, "z": 1.014}},
+      {"shape": "Box", "position": {"x": 0.134, "y": 1.191, "z": 0.02}, "rotation": {"x": 0, "y": 0.002, "z": 0, "w": 1.0}, "size": {"x": 0.446, "y": 0.453, "z": 0.862}},
+      {"shape": "Box", "position": {"x": -0.208, "y": 1.139, "z": 0.021}, "rotation": {"x": 0, "y": 0.002, "z": -0.28, "w": 0.96}, "size": {"x": 0.239, "y": 0.524, "z": 0.862}},
+      {"shape": "Box", "position": {"x": 1.294, "y": 0.852, "z": -0.654}, "rotation": {"x": 0, "y": 0.002, "z": 0, "w": 1.0}, "size": {"x": 0.673, "y": 1.019, "z": 1.014}},
+      {"shape": "Box", "position": {"x": 0.842, "y": 0.852, "z": 0.037}, "rotation": {"x": 0, "y": 0.002, "z": 0, "w": 1.0}, "size": {"x": 0.976, "y": 1.019, "z": 0.697}},
+      {"shape": "Box", "position": {"x": 1.156, "y": 0.852, "z": -0.068}, "rotation": {"x": 0, "y": 0.5031, "z": 0, "w": 0.8642}, "size": {"x": 0.639, "y": 1.019, "z": 0.729}}
+    ]
   },
   {
     "id": "coreComputer",
@@ -1722,25 +1054,17 @@
     "resilience": 20,
     "description": "A sky core upgrade that increases lift by at least 800kg.",
     "lift": 800,
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.82,
-        "z": 0.44
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.18,
-        "y": 1.64,
-        "z": 2.2
+    "effects": [
+      {
+        "slot": 1,
+        "stat": "lift",
+        "trait": "Conductivity",
+        "strength": 1
       }
-    }
+    ],
+    "shape": [
+      {"shape": "Box", "position": {"x": 0.001, "y": 0.799, "z": -0.002}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.167, "y": 1.598, "z": 1.277}}
+    ]
   },
   {
     "id": "coreCircuitryNetwork",
@@ -1751,25 +1075,20 @@
     "resilience": 20,
     "description": "A sky core upgrade that increases lift by at least 800kg.",
     "lift": 800,
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": -0.39,
-        "y": 1.51,
-        "z": 0.0
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.67,
-        "y": 3.01,
-        "z": 0.77
+    "effects": [
+      {
+        "slot": 1,
+        "stat": "lift",
+        "trait": "Conductivity",
+        "strength": 1
       }
-    }
+    ],
+    "shape": [
+      {"shape": "Box", "position": {"x": -0.057, "y": 1.393, "z": 0.004}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.592, "y": 2.821, "z": 0.757}},
+      {"shape": "Box", "position": {"x": -0.628, "y": 2.709, "z": 0.004}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.592, "y": 0.174, "z": 0.757}},
+      {"shape": "Box", "position": {"x": -0.41, "y": 0.322, "z": 0.237}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.178, "y": 0.635, "z": 0.259}},
+      {"shape": "Box", "position": {"x": -0.41, "y": 0.322, "z": -0.241}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.178, "y": 0.635, "z": 0.259}}
+    ]
   },
   {
     "id": "coreEfficiencyModule",
@@ -1780,25 +1099,25 @@
     "resilience": 20,
     "description": "A sky core upgrade that increases lift by at least 800kg.",
     "lift": 800,
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": -0.03,
-        "y": 1.28,
-        "z": 0.29
-      },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
-      },
-      "size": {
-        "x": 1.96,
-        "y": 2.57,
-        "z": 2.35
+    "effects": [
+      {
+        "slot": 1,
+        "stat": "lift",
+        "trait": "Conductivity",
+        "strength": 1
       }
-    }
+    ],
+    "shape": [
+      {"shape": "Capsule", "position": {"x": 0.882, "y": 1.426, "z": 0.203}, "rotation": {"x": 1.0, "y": 0, "z": 0, "w": 0}, "size": {"x": 0.121, "y": 2.255, "z": 0.121}},
+      {"shape": "Capsule", "position": {"x": 0.641, "y": 1.426, "z": -0.069}, "rotation": {"x": 1.0, "y": 0, "z": 0, "w": 0}, "size": {"x": 0.121, "y": 2.255, "z": 0.121}},
+      {"shape": "Box", "position": {"x": 0.093, "y": 0.641, "z": 0.061}, "rotation": {"x": 0, "y": -0.392, "z": 0, "w": 0.92}, "size": {"x": 1.642, "y": 1.273, "z": 0.773}},
+      {"shape": "Capsule", "position": {"x": 0.245, "y": 0.927, "z": 0.781}, "rotation": {"x": 0.2745, "y": 0.6543, "z": -0.6472, "w": 0.2787}, "size": {"x": 0.097, "y": 0.226, "z": 0.097}},
+      {"shape": "Capsule", "position": {"x": -0.476, "y": 0.923, "z": 0.945}, "rotation": {"x": 0.6499, "y": -0.2786, "z": 0.2786, "w": 0.6499}, "size": {"x": 0.121, "y": 1.42, "z": 0.121}},
+      {"shape": "Capsule", "position": {"x": 0.044, "y": 0.935, "z": 0.713}, "rotation": {"x": 0.6556, "y": 0.2688, "z": -0.2645, "w": 0.6542}, "size": {"x": 0.097, "y": 0.37, "z": 0.097}},
+      {"shape": "Capsule", "position": {"x": -0.036, "y": 1.411, "z": -0.071}, "rotation": {"x": 1.0, "y": 0, "z": 0, "w": 0}, "size": {"x": 0.53, "y": 0.66, "z": 0.53}},
+      {"shape": "Box", "position": {"x": -0.53, "y": 0.641, "z": -0.36}, "rotation": {"x": 0, "y": -0.7111, "z": 0, "w": 0.7031}, "size": {"x": 1.006, "y": 1.273, "z": 0.435}},
+      {"shape": "Capsule", "position": {"x": 0.024, "y": 0.625, "z": -0.328}, "rotation": {"x": 0.6606, "y": -0.2893, "z": 0.2596, "w": 0.6422}, "size": {"x": 0.646, "y": 0.679, "z": 0.646}}
+    ]
   },
   {
     "id": "modularEngine",
@@ -1808,25 +1127,62 @@
     "icon": "schematic_icon_engine",
     "resilience": 15,
     "description": "Gives a ship thrust. It needs a power generator with fuel.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0
+    "effects": [
+      {
+        "slot": 1,
+        "stat": "fuelEfficiency",
+        "trait": "Endurance",
+        "strength": 0.3232
       },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
+      {
+        "slot": 1,
+        "stat": "power",
+        "trait": "Flexibility",
+        "strength": 0.3113
       },
-      "size": {
-        "x": 1.6,
-        "y": 1.6,
-        "z": 3.2
+      {
+        "slot": 1,
+        "stat": "overheatLimit",
+        "trait": "HeatResistance",
+        "strength": 0.4633
+      },
+      {
+        "slot": 2,
+        "stat": "power",
+        "trait": "Endurance",
+        "strength": 0.4603
+      },
+      {
+        "slot": 2,
+        "stat": "overheatLimit",
+        "trait": "HeatResistance",
+        "strength": 0.3127
+      },
+      {
+        "slot": 2,
+        "stat": "boost",
+        "trait": "Flexibility",
+        "strength": 0.4831
+      },
+      {
+        "slot": 3,
+        "stat": "boost",
+        "trait": "Hardness",
+        "strength": 0.3729
+      },
+      {
+        "slot": 3,
+        "stat": "fuelEfficiency",
+        "trait": "Flexibility",
+        "strength": 0.4695
       }
-    }
+    ],
+    "coolingShares": [
+      0.6,
+      0,
+      0,
+      0.4
+    ]
   },
   {
     "id": "modularWing",
@@ -1836,25 +1192,32 @@
     "icon": "schematic_icon_wing",
     "resilience": 15,
     "description": "Helps a ship to turn.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 1.6,
-        "y": 0.0,
-        "z": 0.0
+    "effects": [
+      {
+        "slot": 1,
+        "stat": "power",
+        "trait": "Endurance",
+        "strength": 0.32
       },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
+      {
+        "slot": 1,
+        "stat": "airBrake",
+        "trait": "Flexibility",
+        "strength": 0.38
       },
-      "size": {
-        "x": 3.2,
-        "y": 0.4,
-        "z": 1.8
+      {
+        "slot": 2,
+        "stat": "power",
+        "trait": "Flexibility",
+        "strength": 0.37
+      },
+      {
+        "slot": 2,
+        "stat": "airBrake",
+        "trait": "Endurance",
+        "strength": 0.33
       }
-    }
+    ]
   },
   {
     "id": "modularCannon",
@@ -1864,25 +1227,64 @@
     "icon": "schematic_icon_cannon",
     "resilience": 15,
     "description": "Fires cannon shells at other ships.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.65,
-        "z": 0.0
+    "storage": {
+      "width": 4,
+      "height": 2
+    },
+    "effects": [
+      {
+        "slot": 1,
+        "stat": "range",
+        "trait": "Endurance",
+        "strength": 0.4
       },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
+      {
+        "slot": 1,
+        "stat": "frag",
+        "trait": "Flexibility",
+        "strength": 0.35
       },
-      "size": {
-        "x": 1.0,
-        "y": 1.3,
-        "z": 2.8
+      {
+        "slot": 1,
+        "stat": "overheatLimit",
+        "trait": "HeatResistance",
+        "strength": 0.26
+      },
+      {
+        "slot": 2,
+        "stat": "rateOfFire",
+        "trait": "Flexibility",
+        "strength": 0.31
+      },
+      {
+        "slot": 2,
+        "stat": "frag",
+        "trait": "Hardness",
+        "strength": 0.35
+      },
+      {
+        "slot": 2,
+        "stat": "overheatLimit",
+        "trait": "HeatResistance",
+        "strength": 0.32
+      },
+      {
+        "slot": 3,
+        "stat": "rateOfFire",
+        "trait": "Endurance",
+        "strength": 0.36
+      },
+      {
+        "slot": 3,
+        "stat": "range",
+        "trait": "Flexibility",
+        "strength": 0.32
       }
-    }
+    ],
+    "coolingShares": [
+      0.6,
+      0.4
+    ]
   },
   {
     "id": "modularSwivelGun",
@@ -1892,24 +1294,181 @@
     "icon": "schematic_icon_swivelgun",
     "resilience": 15,
     "description": "A light gun that turns in every direction.",
-    "block": {
-      "shape": "Box",
-      "position": {
-        "x": 0.0,
-        "y": 0.65,
-        "z": 0.0
+    "storage": {
+      "width": 4,
+      "height": 2
+    },
+    "effects": [
+      {
+        "slot": 1,
+        "stat": "range",
+        "trait": "Endurance",
+        "strength": 0.4
       },
-      "rotation": {
-        "x": 0,
-        "y": 0,
-        "z": 0,
-        "w": 1
+      {
+        "slot": 1,
+        "stat": "choke",
+        "trait": "Flexibility",
+        "strength": 0.35
       },
-      "size": {
-        "x": 0.8,
-        "y": 1.3,
-        "z": 1.8
+      {
+        "slot": 1,
+        "stat": "overheatLimit",
+        "trait": "HeatResistance",
+        "strength": 0.26
+      },
+      {
+        "slot": 2,
+        "stat": "rateOfFire",
+        "trait": "Flexibility",
+        "strength": 0.31
+      },
+      {
+        "slot": 2,
+        "stat": "choke",
+        "trait": "Hardness",
+        "strength": 0.35
+      },
+      {
+        "slot": 2,
+        "stat": "overheatLimit",
+        "trait": "HeatResistance",
+        "strength": 0.32
+      },
+      {
+        "slot": 3,
+        "stat": "rateOfFire",
+        "trait": "Endurance",
+        "strength": 0.36
+      },
+      {
+        "slot": 3,
+        "stat": "range",
+        "trait": "Flexibility",
+        "strength": 0.32
       }
-    }
+    ],
+    "coolingShares": [
+      0.6,
+      0.4
+    ]
+  },
+  {
+    "id": "stoolMarauder01",
+    "name": "Marauder Stool",
+    "kind": "Seat",
+    "prefab": "StoolMarauder01",
+    "icon": "ship parts/furniture/stool_marauder_01",
+    "resilience": 5,
+    "description": "Furniture for your ship.",
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0.256, "z": 0}, "rotation": {"x": 0, "y": -0.3499, "z": 0, "w": 0.9368}, "size": {"x": 0.472, "y": 0.512, "z": 0.472}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.256, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.472, "y": 0.512, "z": 0.472}}
+    ]
+  },
+  {
+    "id": "chairMarauder01",
+    "name": "Marauder Chair",
+    "kind": "Seat",
+    "prefab": "ChairMarauder01",
+    "icon": "ship parts/furniture/chair_marauder_01",
+    "resilience": 5,
+    "description": "Furniture for your ship.",
+    "shape": [
+      {"shape": "Box", "position": {"x": 0.009, "y": 0.25, "z": 0.008}, "rotation": {"x": 0, "y": 0.994, "z": 0, "w": 0.109}, "size": {"x": 0.472, "y": 0.512, "z": 0.472}},
+      {"shape": "Box", "position": {"x": 0.009, "y": 0.25, "z": 0.008}, "rotation": {"x": 0, "y": 0.8926, "z": 0, "w": 0.4508}, "size": {"x": 0.472, "y": 0.512, "z": 0.472}},
+      {"shape": "Box", "position": {"x": 0.045, "y": 0.844, "z": -0.333}, "rotation": {"x": 0.003, "y": 0.9936, "z": -0.03, "w": 0.109}, "size": {"x": 0.759, "y": 1.401, "z": 0.189}},
+      {"shape": "Capsule", "position": {"x": 0.473, "y": 1.897, "z": -0.382}, "rotation": {"x": -0.153, "y": -0.9867, "z": 0.05, "w": 0.022}, "size": {"x": 0.205, "y": 1.572, "z": 0.205}},
+      {"shape": "Capsule", "position": {"x": 0.061, "y": 2.347, "z": -0.588}, "rotation": {"x": -0.001, "y": 0.9936, "z": -0.075, "w": 0.084}, "size": {"x": 0.118, "y": 1.821, "z": 0.118}},
+      {"shape": "Capsule", "position": {"x": -0.499, "y": 1.438, "z": -0.351}, "rotation": {"x": -0.2731, "y": 0.9582, "z": 0.069, "w": 0.05}, "size": {"x": 0.118, "y": 0.902, "z": 0.118}},
+      {"shape": "Capsule", "position": {"x": 0.438, "y": 1.253, "z": -0.118}, "rotation": {"x": 0.096, "y": 0.9869, "z": -0.015, "w": 0.129}, "size": {"x": 0.16, "y": 2.087, "z": 0.16}},
+      {"shape": "Capsule", "position": {"x": 0.355, "y": 0.805, "z": -0.028}, "rotation": {"x": 0.015, "y": 0.7069, "z": -0.7069, "w": 0.015}, "size": {"x": 0.114, "y": 0.797, "z": 0.114}},
+      {"shape": "Capsule", "position": {"x": -0.299, "y": 0.805, "z": -0.013}, "rotation": {"x": 0.015, "y": 0.7069, "z": -0.7069, "w": 0.015}, "size": {"x": 0.114, "y": 0.797, "z": 0.114}},
+      {"shape": "Capsule", "position": {"x": -0.239, "y": 2.059, "z": -0.502}, "rotation": {"x": -0.071, "y": 0.9909, "z": -0.076, "w": 0.085}, "size": {"x": 0.118, "y": 1.397, "z": 0.118}},
+      {"shape": "Ball", "position": {"x": 0.86, "y": 2.777, "z": -0.525}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.422, "y": 0.422, "z": 0.422}},
+      {"shape": "Ball", "position": {"x": -0.696, "y": 1.991, "z": -0.238}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.545, "y": 0.545, "z": 0.545}}
+    ]
+  },
+  {
+    "id": "tableMarauder",
+    "name": "Marauder Table",
+    "kind": "Decoration",
+    "prefab": "TableMarauder",
+    "icon": "ship parts/furniture/marauder_table",
+    "resilience": 5,
+    "description": "Furniture for your ship.",
+    "shape": [
+      {"shape": "Box", "position": {"x": 0, "y": 0.912, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 1.495, "y": 0.144, "z": 0.499}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.912, "z": 0}, "rotation": {"x": 0, "y": -0.3201, "z": 0, "w": 0.9474}, "size": {"x": 1.495, "y": 0.144, "z": 0.499}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.912, "z": 0}, "rotation": {"x": 0, "y": -0.6011, "z": 0, "w": 0.7992}, "size": {"x": 1.495, "y": 0.144, "z": 0.499}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.912, "z": 0}, "rotation": {"x": 0, "y": -0.8271, "z": 0, "w": 0.5621}, "size": {"x": 1.495, "y": 0.144, "z": 0.499}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.912, "z": 0}, "rotation": {"x": 0, "y": -0.9498, "z": 0, "w": 0.3129}, "size": {"x": 1.495, "y": 0.144, "z": 0.499}},
+      {"shape": "Capsule", "position": {"x": 0, "y": 0.769, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.216, "y": 0.373, "z": 0.216}},
+      {"shape": "Box", "position": {"x": 0.003, "y": 0.38, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.073, "y": 0.616, "z": 0.071}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.032, "z": 0}, "rotation": {"x": 0, "y": -0.9498, "z": 0, "w": 0.3129}, "size": {"x": 0.771, "y": 0.066, "z": 0.257}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.032, "z": 0}, "rotation": {"x": 0, "y": -0.8271, "z": 0, "w": 0.5621}, "size": {"x": 0.771, "y": 0.066, "z": 0.257}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.032, "z": 0}, "rotation": {"x": 0, "y": -0.6011, "z": 0, "w": 0.7992}, "size": {"x": 0.771, "y": 0.066, "z": 0.257}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.032, "z": 0}, "rotation": {"x": 0, "y": -0.3201, "z": 0, "w": 0.9474}, "size": {"x": 0.771, "y": 0.066, "z": 0.257}},
+      {"shape": "Box", "position": {"x": 0, "y": 0.032, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.771, "y": 0.066, "z": 0.257}}
+    ]
+  },
+  {
+    "id": "lampMarauder01",
+    "name": "Marauder Lamp",
+    "kind": "Lamp",
+    "prefab": "LampMarauder01",
+    "icon": "ship parts/furniture/lamp_marauder_01",
+    "resilience": 12,
+    "description": "A lamp for the ship.",
+    "shape": [
+      {"shape": "Box", "position": {"x": -0.004, "y": 0.068, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.818, "y": 0.136, "z": 0.818}},
+      {"shape": "Capsule", "position": {"x": -0.005, "y": 0.858, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.25, "y": 1.668, "z": 0.25}},
+      {"shape": "Capsule", "position": {"x": -0.005, "y": 1.648, "z": 0.25}, "rotation": {"x": 0.7071, "y": 0, "z": 0, "w": 0.7071}, "size": {"x": 0.167, "y": 0.583, "z": 0.167}},
+      {"shape": "Capsule", "position": {"x": -0.005, "y": 2.14, "z": 0.652}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.48, "y": 0.85, "z": 0.48}}
+    ]
+  },
+  {
+    "id": "marauderMask01",
+    "name": "Marauder Mask",
+    "kind": "Decoration",
+    "prefab": "MarauderMask01",
+    "icon": "ship parts/marauder_mask_01",
+    "resilience": 15,
+    "description": "A mask to scare the ships that you meet.",
+    "shape": [
+      {"shape": "Box", "position": {"x": 0.006, "y": -0.639, "z": 0.239}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.213, "y": 1.0, "z": 0.15}},
+      {"shape": "Box", "position": {"x": 0.139, "y": -0.453, "z": 0.244}, "rotation": {"x": -0.024, "y": 0.001, "z": 0.025, "w": 0.9994}, "size": {"x": 0.101, "y": 0.476, "z": 0.067}},
+      {"shape": "Box", "position": {"x": 0.086, "y": -0.047, "z": 0.036}, "rotation": {"x": 0, "y": 0, "z": 0.5368, "w": 0.8437}, "size": {"x": 0.235, "y": 0.866, "z": 0.123}},
+      {"shape": "Box", "position": {"x": -0.117, "y": -0.03, "z": 0.108}, "rotation": {"x": 0, "y": 0, "z": 0.8176, "w": 0.5757}, "size": {"x": 0.232, "y": 0.866, "z": 0.082}},
+      {"shape": "Box", "position": {"x": -0.003, "y": -0.039, "z": 0.272}, "rotation": {"x": 0, "y": 0, "z": 0, "w": 1.0}, "size": {"x": 0.294, "y": 0.962, "z": 0.189}},
+      {"shape": "Box", "position": {"x": -0.202, "y": -0.101, "z": 0.252}, "rotation": {"x": -0.016, "y": -0.3389, "z": 0.043, "w": 0.9397}, "size": {"x": 0.294, "y": 0.9, "z": 0.108}},
+      {"shape": "Box", "position": {"x": 0.168, "y": -0.037, "z": 0.282}, "rotation": {"x": -0.019, "y": 0.2099, "z": -0.086, "w": 0.9737}, "size": {"x": 0.286, "y": 0.665, "z": 0.111}},
+      {"shape": "Box", "position": {"x": 0.006, "y": 0.51, "z": 0.099}, "rotation": {"x": -0.1, "y": 0, "z": 0, "w": 0.995}, "size": {"x": 0.55, "y": 0.792, "z": 0.15}},
+      {"shape": "Box", "position": {"x": 0.313, "y": 0.334, "z": 0.087}, "rotation": {"x": -0.088, "y": -0.048, "z": -0.4739, "w": 0.8748}, "size": {"x": 0.55, "y": 0.528, "z": 0.098}},
+      {"shape": "Box", "position": {"x": -0.241, "y": 0.385, "z": 0.067}, "rotation": {"x": 0.064, "y": -0.1421, "z": -0.3761, "w": 0.9134}, "size": {"x": 0.679, "y": 0.528, "z": 0.098}}
+    ]
+  },
+  {
+    "id": "marauderMask02",
+    "name": "Horned Marauder Mask",
+    "kind": "Decoration",
+    "prefab": "MarauderMask02",
+    "icon": "ship parts/marauder_mask_02",
+    "resilience": 15,
+    "description": "A mask to scare the ships that you meet.",
+    "shape": [
+      {"shape": "Box", "position": {"x": -0.031, "y": -0.46, "z": 0.021}, "rotation": {"x": 0, "y": 0, "z": -0.027, "w": 0.9996}, "size": {"x": 0.33, "y": 1.538, "z": 0.071}},
+      {"shape": "Box", "position": {"x": 0.002, "y": 0.024, "z": 0.056}, "rotation": {"x": 0, "y": 0, "z": 0.693, "w": 0.721}, "size": {"x": 0.303, "y": 0.994, "z": 0.071}},
+      {"shape": "Box", "position": {"x": -0.005, "y": -0.151, "z": 0.214}, "rotation": {"x": 0, "y": 0, "z": 0.693, "w": 0.721}, "size": {"x": 0.542, "y": 0.529, "z": 0.139}},
+      {"shape": "Box", "position": {"x": 0.002, "y": 0.022, "z": 0.174}, "rotation": {"x": 0, "y": 0, "z": 0.693, "w": 0.721}, "size": {"x": 0.589, "y": 0.27, "z": 0.195}},
+      {"shape": "Box", "position": {"x": -0.139, "y": 0.02, "z": 0.161}, "rotation": {"x": -0.118, "y": -0.113, "z": 0.684, "w": 0.711}, "size": {"x": 0.542, "y": 0.27, "z": 0.195}},
+      {"shape": "Box", "position": {"x": 0.134, "y": 0.01, "z": 0.17}, "rotation": {"x": 0.075, "y": 0.072, "z": 0.6891, "w": 0.7171}, "size": {"x": 0.542, "y": 0.27, "z": 0.163}},
+      {"shape": "Box", "position": {"x": -0.224, "y": 0.464, "z": 0.17}, "rotation": {"x": -0.041, "y": 0.023, "z": 0.9025, "w": 0.4282}, "size": {"x": 0.67, "y": 0.525, "z": 0.126}},
+      {"shape": "Box", "position": {"x": 0.084, "y": 0.529, "z": 0.219}, "rotation": {"x": -0.047, "y": 0.008, "z": 0.7143, "w": 0.6983}, "size": {"x": 0.622, "y": 0.525, "z": 0.111}},
+      {"shape": "Box", "position": {"x": 0.301, "y": 0.438, "z": 0.21}, "rotation": {"x": -0.065, "y": 0.038, "z": 0.365, "w": 0.928}, "size": {"x": 0.695, "y": 0.525, "z": 0.1}},
+      {"shape": "Box", "position": {"x": -0.026, "y": -0.376, "z": 0.236}, "rotation": {"x": -0.036, "y": 0.001, "z": -0.027, "w": 0.999}, "size": {"x": 0.489, "y": 0.309, "z": 0.073}},
+      {"shape": "Box", "position": {"x": -0.07, "y": -0.593, "z": 0.251}, "rotation": {"x": -0.036, "y": 0.001, "z": -0.027, "w": 0.999}, "size": {"x": 0.247, "y": 0.309, "z": 0.073}},
+      {"shape": "Box", "position": {"x": -0.081, "y": -0.799, "z": 0.219}, "rotation": {"x": 0.024, "y": -0.001, "z": -0.027, "w": 0.9993}, "size": {"x": 0.151, "y": 0.309, "z": 0.073}}
+    ]
   }
 ]

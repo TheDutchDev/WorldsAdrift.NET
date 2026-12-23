@@ -57,6 +57,14 @@ public sealed class LoginTests : IDisposable
     }
 
     [Fact]
+    public async Task The_release_notes_have_the_marks_that_the_client_looks_for()
+    {
+        string notes = await _server.CreateClient().GetStringAsync("clientReleaseNotes/0.3.32.0.1880");
+
+        Assert.StartsWith("<size=14>", notes, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Every_client_version_is_accepted()
     {
         (_, JToken body) = await _client.Get("checkVersion/1.2.3");

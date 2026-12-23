@@ -13,11 +13,14 @@ public sealed class FuelPodEntity(EntityId id, FuelCradleEntity cradle, Material
 {
     private const float HeightInCradle = 0.71f;
 
-    private readonly Queue<int> _yields = new([8, 8, 9]);
+    /// <summary>Four times what the wiki tells, because the last large update raised it.</summary>
+    private readonly Queue<int> _yields = new([32, 32, 36]);
 
     public Spot Spot => cradle.Spot;
 
     public WorldEntity Support => cradle;
+
+    public override WorldEntity Anchor => cradle;
 
     public WorldEntity Remains => cradle;
 

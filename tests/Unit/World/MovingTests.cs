@@ -14,7 +14,7 @@ public sealed class MovingTests
     private static readonly ClientId Client = new(7);
     private static readonly WorldPosition Below = new(0, -5, 0);
 
-    private readonly WorldFixture _world = new(new WorldOptions { IslandPrefab = "island" });
+    private readonly WorldFixture _world = new(new WorldOptions());
 
     [Fact]
     public void What_falls_is_shown_where_it_is()
@@ -22,7 +22,7 @@ public sealed class MovingTests
         EntityId pod = ShootPod();
         _world.Physics.Moved[pod] = new BodyMotion(Below, Quaternion.Identity, Vector3.Zero, Vector3.Zero, IsAtRest: false);
 
-        _world.Events.Publish(new PhysicsDue(TimeSpan.FromSeconds(0.05)));
+        _world.Events.Publish(new PhysicsDue(TimeSpan.FromSeconds(0.05), DateTimeOffset.UnixEpoch));
 
         Assert.Equal([$"update {pod.Value}: {FakeMotionProtocol.Transform.Value}"], _world.Drain());
         WorldEntity entity = _world.Find(pod);

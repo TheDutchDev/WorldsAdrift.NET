@@ -1,6 +1,7 @@
 using WorldsAdrift.Application.World;
 using WorldsAdrift.Application.World.Shipbuilding;
 using WorldsAdrift.Domain.World;
+using WorldsAdrift.Domain.World.Ships;
 
 namespace WorldsAdrift.Unit.World;
 
@@ -21,7 +22,17 @@ internal sealed class FakeLiftToolProtocol : ILiftToolProtocol
 
     public IReadOnlyList<DropRequest> ReadDropped(ComponentPayload update) => Dropped is { } dropped ? [dropped] : [];
 
-    public bool ReadCancelled(ComponentPayload update) => Attached is null && Dropped is null;
+    /// <summary>Whether the next update lets go of it.</summary>
+    public bool IsCancelled { get; set; }
 
-    public ComponentPayload Describe(PlayerEntity player) => new(new ComponentId(1071), []);
+    public bool ReadCancelled(ComponentPayload update) => IsCancelled;
+
+    /// <summary>What the client was told that it carries, one entry each time.</summary>
+    public List<ShipPartEntity?> Told { get; } = [];
+
+    public ComponentPayload Describe(PlayerEntity player)
+    {
+        Told.Add(player.Lifting);
+        return new ComponentPayload(new ComponentId(1071), []);
+    }
 }

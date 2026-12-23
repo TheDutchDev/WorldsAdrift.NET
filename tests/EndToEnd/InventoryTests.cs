@@ -39,10 +39,10 @@ public sealed class InventoryTests : IAsyncLifetime
     {
         ScalaSlottedInventoryItem iron = Find("iron");
 
-        Ask(new InventoryModificationState.Update().AddMoveItem(new MoveItem(_player, iron.itemId, 2, 14, true, false)));
-        Assert.Equal((2, 14, true), (Find("iron").xPosition, Find("iron").yPosition, Find("iron").rotated));
+        Ask(new InventoryModificationState.Update().AddMoveItem(new MoveItem(_player, iron.itemId, 2, 15, true, false)));
+        Assert.Equal((2, 15, true), (Find("iron").xPosition, Find("iron").yPosition, Find("iron").rotated));
 
-        Ask(new InventoryModificationState.Update().AddSplitItemStack(new SplitItemStack(_player, _player, iron.itemId, 5, 14, false, 100)));
+        Ask(new InventoryModificationState.Update().AddSplitItemStack(new SplitItemStack(_player, _player, iron.itemId, 5, 15, false, 100)));
         Assert.Equal([100, iron.amount - 100], Items.Where(item => item.itemTypeId == "iron").Select(item => item.amount).Order());
     }
 

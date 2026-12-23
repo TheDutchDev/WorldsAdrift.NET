@@ -6,6 +6,7 @@ using Bossa.Travellers.Ship;
 using Improbable.Collections;
 using Improbable.Math;
 using WorldsAdrift.Domain.Ships;
+using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Ships;
 using WorldsAdrift.Domain.World.Ships.Flight;
 using WorldsAdrift.GameSchema.Items;
@@ -16,69 +17,54 @@ namespace WorldsAdrift.GameSchema.Templates;
 /// <summary>What is particular to each kind of ship part.</summary>
 internal sealed class ShipPartTemplates : IComponentTemplates
 {
-    private const int HealthPerResilience = 20;
-    private const float BrokenBelow = 0.2f;
-    private const float OverheatTemperature = 100;
-    private const float CoolTemperature = 50;
-
     private static readonly ShipPartKind[] Breakable =
     [
         ShipPartKind.Core, ShipPartKind.CoreUpgrade, ShipPartKind.Storage, ShipPartKind.Lamp, ShipPartKind.Cannon, ShipPartKind.SwivelGun,
+        ShipPartKind.Instrument,
     ];
 
     private static readonly ShipPartKind[] Modular = [ShipPartKind.Engine, ShipPartKind.Wing, ShipPartKind.Cannon, ShipPartKind.SwivelGun];
 
-    private static readonly ShipPartKind[] Hot = [ShipPartKind.Engine, ShipPartKind.Cannon, ShipPartKind.SwivelGun];
-
     private static readonly ShipPartKind[] Usable =
     [
         ShipPartKind.Helm, ShipPartKind.Core, ShipPartKind.Sail, ShipPartKind.Generator, ShipPartKind.Storage, ShipPartKind.Reviver,
-        ShipPartKind.Lamp, ShipPartKind.Cannon, ShipPartKind.SwivelGun, ShipPartKind.Horn, ShipPartKind.Stove, ShipPartKind.Loom,
+        ShipPartKind.Lamp, ShipPartKind.Cannon, ShipPartKind.SwivelGun, ShipPartKind.Horn, ShipPartKind.Radio,
+        ShipPartKind.Stove, ShipPartKind.Loom, ShipPartKind.Seat,
     ];
 
-    public static int HealthOf(ShipPartEntity part) =>
-        Math.Max(1, part.Part.Design?.Stats.GetValueOrDefault("hpStat") ?? part.Type.Resilience) * HealthPerResilience;
+    public static bool IsBreakable(ShipPartEntity part) => Breakable.Contains(part.Type.Kind);
 
     public void AddTo(ComponentTemplateCatalog catalog)
     {
         catalog.Add((ShipPartEntity part) => ShipProtocol.StateOf(part));
         catalog.Add((ShipPartEntity part) => new ShipRootState.Data(ShipProtocol.RootOf(part), isRoot: false));
         catalog.Add((ShipPartEntity _) => new DetachFromParentWhenUnderHealthThresholdState.Data(healthThreshold: 0));
+        // Several kinds of parts look a bit different each time. Without this number they are invisible, and break the lift tool.
+        catalog.Add((ShipPartEntity part) => new ShipPartVariationsSeedState.Data((int)part.Id.Value));
         catalog.Add((ShipStorageEntity storage) => ContainerContents.Of(storage));
         catalog.Add((SailEntity sail) => new SailState.Data(sail.IsUnfurled, SailEntity.Power));
         catalog.Add((SailEntity _) => new PhysicsHingesState.Data(hinges: []));
 
         AddFor(catalog, Usable, part => Interactions.Of(part));
-        AddFor(catalog, Breakable, _ => new IsTooDamagedToWorkState.Data(BrokenBelow, isFunctional: true));
+        AddFor(catalog, Breakable, part => new IsTooDamagedToWorkState.Data(part.Condition.LeastToWork, part.Condition.IsWorking));
         AddFor(catalog, Modular, part => new ModularShipPartState.Data(new Map<string, string>(ModulesOf(part))));
-        AddFor(catalog, Hot, _ => new OverheatingShipPartState.Data(
-            canSupercool: false, OverheatTemperature, CoolTemperature, isSupercooling: false, isOverheated: false));
-        AddFor(catalog, Hot, _ => new TemperatureState.Data(temperature: 0, coolingFactor: 1));
+        catalog.Add((EngineEntity engine) => FlightProtocol.OverheatingOf(engine));
+        catalog.Add((EngineEntity engine) => FlightProtocol.TemperatureOf(engine));
         AddFor(catalog, [ShipPartKind.Deck], part => new ShipDeckState.Data(ShipProtocol.CornersOf(part)));
-        AddFor(catalog, [ShipPartKind.Panel], _ => new ShipPanelState.Data(
-            collidersW: 0, collidersH: 0, colliders: [], requestId: 0, enableBending: true));
-        AddFor(catalog, [ShipPartKind.Panel, ShipPartKind.Storage], part => new ShipPartVariationsSeedState.Data((int)part.Id.Value));
+        AddFor(catalog, [ShipPartKind.Panel], part => ShipProtocol.PanelOf(part.Type));
         AddFor(catalog, [ShipPartKind.Instrument], FlightProtocol.GaugeOf);
+        catalog.Add((RadioEntity radio) => new AllianceRadioState.Data(ShipDeviceProtocol.UserOf(radio)));
         catalog.Add((LampEntity lamp) => new LampState.Data(lamp.IsLit));
         AddFor(catalog, [ShipPartKind.Horn], _ => new HornState.Data(charge: 0));
-        AddFor(catalog, [ShipPartKind.Reviver], _ => new RespawnPointState.Data(
-            NoEntity.Id,
-            ownerPlayerCharacterUid: string.Empty,
-            ownerPlayerNameOld: string.Empty,
-            stopWorkingAfter: 0,
-            charge: 100,
-            ownerPlayerName: string.Empty,
-            chargeCostCache: new Option<float>()));
+        catalog.Add((ReviverEntity reviver) => ReviverProtocol.StateOf(reviver));
         AddControls(catalog);
     }
 
     private static void AddControls(ComponentTemplateCatalog catalog)
     {
         catalog.Add((HelmEntity helm) => FlightProtocol.LeversOf(helm.Attachment?.Ship.Steering ?? Steering.Neutral));
-        catalog.Add((EngineEntity engine) => FlightProtocol.StateOf(engine, OverheatTemperature));
+        catalog.Add((EngineEntity engine) => FlightProtocol.StateOf(engine));
         catalog.Add((WingEntity wing) => FlightProtocol.StateOf(wing));
-        AddFor(catalog, [ShipPartKind.Cannon, ShipPartKind.SwivelGun], _ => new TurretState.Data(
-            yaw: 0, pitch: 0, hasPilot: false, yawConstraint: new Option<float>()));
     }
 
     private static void AddFor<TComponent>(

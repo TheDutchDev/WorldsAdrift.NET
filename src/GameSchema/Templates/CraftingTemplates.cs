@@ -37,6 +37,7 @@ internal sealed class CraftingTemplates(ISchematicCatalog schematics, SlottedMat
         catalog.Add((PlayerEntity player) => new ShipHullAgentState.Data(ShipyardProtocol.DesignsOf(player), editorId: NoEntity.Id));
         catalog.Add((PlayerEntity _) => new BuilderServerState.Data(carryingPart: NoEntity.Id));
         catalog.Add((PlayerEntity player) => new KnowledgeServerState.Data(
-            player.Knowledge.Points, KnowledgeProtocol.UsesOf(player.Knowledge), player.Knowledge.LifetimePoints, cipherSlotCounts: []));
+            player.Knowledge.Points, KnowledgeProtocol.UsesOf(player.Knowledge), player.Knowledge.LifetimePoints,
+            KnowledgeProtocol.CipherSlotsOf(player.Knowledge)));
     }
 }

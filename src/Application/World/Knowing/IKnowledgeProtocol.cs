@@ -13,5 +13,8 @@ public interface IKnowledgeProtocol
 
     ComponentPayload DescribeSpending(Knowledge knowledge, SpendingOutcome outcome);
 
+    /// <summary>Tells how much knowledge there is to spend.</summary>
+    ComponentPayload DescribePoints(Knowledge knowledge);
+
     ComponentPayload DescribeMemory(SchematicMemory memory);
 }

@@ -3,8 +3,8 @@ using WorldsAdrift.Application.Events;
 using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Application.World.Inventories;
 using WorldsAdrift.Application.World.Shipbuilding;
+using WorldsAdrift.Application.World.Travelling;
 using WorldsAdrift.Domain.World;
-using WorldsAdrift.Domain.World.Placed;
 using WorldsAdrift.Domain.World.Ships;
 
 namespace WorldsAdrift.Application.World.Handlers;
@@ -17,6 +17,7 @@ public sealed class LeaveWorld(
     LiftTool liftTool,
     IShipyardProtocol shipyards,
     PlayerInventories inventories,
+    Logbook logbook,
     ILogger<LeaveWorld> logger)
     : IEventHandler<ClientDisconnected>
 {
@@ -30,7 +31,7 @@ public sealed class LeaveWorld(
         PlayerEntity player = session.Player;
         occupancy.End(session);
         liftTool.Release(player);
-        foreach (StationEntity station in world.Entities.OfType<StationEntity>().Where(station => station.Crafter == player))
+        foreach (IStation station in world.Entities.OfType<IStation>().Where(station => station.Crafter == player))
         {
             station.Workbench?.Abandon();
         }
@@ -43,6 +44,7 @@ public sealed class LeaveWorld(
 
         player.Workbench.Abandon();
         inventories.Save(player);
+        logbook.Write(player);
         if (player.Held is { } held)
         {
             stage.Remove(held);

@@ -5,7 +5,7 @@ namespace WorldsAdrift.Unit.World;
 
 internal sealed class FakeSchematicCatalog(IShipPartCatalog parts) : ISchematicCatalog
 {
-    public IReadOnlyCollection<Schematic> Schematics { get; } =
+    public IReadOnlyCollection<Schematic> Schematics { get; init; } =
     [
         new Schematic(
             "helm", "Helm", "helms", TimeSpan.FromSeconds(10), new ShipPartProduct(parts.Find("helm")!), [new Requirement("Casing", "Wood/Metal", 30, "iron")])

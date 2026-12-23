@@ -1,0 +1,403 @@
+{
+  "engineMount": [
+    {
+      "name": "Rustbucket",
+      "isWooden": true,
+      "least": {
+        "power": 0
+      }
+    },
+    {
+      "name": "Crudbait",
+      "isWooden": true,
+      "least": {
+        "power": 9
+      }
+    },
+    {
+      "name": "Smokie",
+      "isWooden": true,
+      "least": {
+        "power": 15
+      }
+    },
+    {
+      "name": "Cranker",
+      "isWooden": true,
+      "least": {
+        "power": 20
+      }
+    },
+    {
+      "name": "Workhorse",
+      "isWooden": true,
+      "least": {
+        "power": 28
+      }
+    },
+    {
+      "name": "Steamer",
+      "isWooden": false,
+      "least": {
+        "power": 0
+      }
+    },
+    {
+      "name": "Populus",
+      "isWooden": false,
+      "least": {
+        "power": 10
+      }
+    },
+    {
+      "name": "Rival",
+      "isWooden": false,
+      "least": {
+        "power": 15
+      }
+    },
+    {
+      "name": "Pacesetter",
+      "isWooden": false,
+      "least": {
+        "power": 20
+      }
+    },
+    {
+      "name": "Cyclone",
+      "isWooden": false,
+      "least": {
+        "power": 25
+      }
+    },
+    {
+      "name": "Tornado",
+      "isWooden": false,
+      "least": {
+        "power": 30
+      }
+    },
+    {
+      "name": "Hurricane",
+      "isWooden": false,
+      "least": {
+        "power": 35
+      }
+    },
+    {
+      "name": "Elite",
+      "isWooden": false,
+      "least": {
+        "power": 40
+      }
+    },
+    {
+      "name": "Supreme",
+      "isWooden": false,
+      "least": {
+        "power": 45
+      }
+    },
+    {
+      "name": "Cloudchaser",
+      "isWooden": false,
+      "least": {
+        "power": 51
+      }
+    },
+    {
+      "name": "Starcaster",
+      "isWooden": false,
+      "least": {
+        "power": 60
+      }
+    }
+  ],
+  "enginePropeller": [
+    {
+      "name": "A",
+      "least": {
+        "boost": 0
+      }
+    },
+    {
+      "name": "E",
+      "least": {
+        "boost": 10
+      }
+    },
+    {
+      "name": "O",
+      "least": {
+        "boost": 15
+      }
+    },
+    {
+      "name": "U",
+      "least": {
+        "boost": 20
+      }
+    },
+    {
+      "name": "B",
+      "least": {
+        "boost": 25
+      }
+    },
+    {
+      "name": "F",
+      "least": {
+        "boost": 31
+      }
+    },
+    {
+      "name": "H",
+      "least": {
+        "boost": 40
+      }
+    },
+    {
+      "name": "M",
+      "least": {
+        "boost": 48
+      }
+    },
+    {
+      "name": "N",
+      "least": {
+        "boost": 58
+      }
+    },
+    {
+      "name": "X",
+      "least": {
+        "power": 51
+      }
+    },
+    {
+      "name": "Z",
+      "least": {
+        "power": 51,
+        "boost": 30
+      }
+    }
+  ],
+  "wingTip": [
+    {
+      "name": "Board",
+      "isWooden": true,
+      "least": {
+        "power": 0
+      },
+      "modules": {
+        "Tip": "Wing_Tip_001"
+      }
+    },
+    {
+      "name": "Fin",
+      "isWooden": true,
+      "least": {
+        "power": 15
+      },
+      "modules": {
+        "Tip": "Wing_Tip_002"
+      }
+    },
+    {
+      "name": "Blade",
+      "isWooden": true,
+      "least": {
+        "power": 20
+      },
+      "modules": {
+        "Tip": "Wing_Tip_003"
+      }
+    },
+    {
+      "name": "Drifter",
+      "isWooden": true,
+      "least": {
+        "power": 25
+      },
+      "modules": {
+        "Tip": "Wing_Tip_004"
+      }
+    },
+    {
+      "name": "Traveller",
+      "isWooden": false,
+      "least": {
+        "power": 0
+      },
+      "modules": {
+        "Tip": "Wing_Tip_005"
+      }
+    },
+    {
+      "name": "Aviator",
+      "isWooden": false,
+      "least": {
+        "power": 28
+      },
+      "modules": {
+        "Tip": "Wing_Tip_006"
+      }
+    },
+    {
+      "name": "Navigator",
+      "isWooden": false,
+      "least": {
+        "power": 40
+      },
+      "modules": {
+        "Tip": "Wing_Tip_007"
+      }
+    },
+    {
+      "name": "Aeronaut",
+      "isWooden": false,
+      "least": {
+        "power": 58
+      },
+      "modules": {
+        "Tip": "Wing_Tip_008"
+      }
+    }
+  ],
+  "wingAileron": [
+    {
+      "name": "1",
+      "least": {
+        "airBrake": 0
+      },
+      "modules": {
+        "Aileron": "Wing_Airleon_001"
+      }
+    },
+    {
+      "name": "2",
+      "least": {
+        "airBrake": 12
+      },
+      "modules": {
+        "Aileron": "Wing_Airleon_002"
+      }
+    },
+    {
+      "name": "3",
+      "least": {
+        "airBrake": 18
+      },
+      "modules": {
+        "Aileron": "Wing_Airleon_003"
+      }
+    },
+    {
+      "name": "4",
+      "least": {
+        "airBrake": 24
+      },
+      "modules": {
+        "Aileron": "Wing_Airleon_004"
+      }
+    },
+    {
+      "name": "5",
+      "least": {
+        "airBrake": 30
+      },
+      "modules": {
+        "Aileron": "Wing_Airleon_005"
+      }
+    },
+    {
+      "name": "6",
+      "least": {
+        "airBrake": 40
+      },
+      "modules": {
+        "Aileron": "Wing_Airleon_006"
+      }
+    },
+    {
+      "name": "7",
+      "least": {
+        "airBrake": 50
+      },
+      "modules": {
+        "Aileron": "Wing_Airleon_007"
+      }
+    },
+    {
+      "name": "8",
+      "least": {
+        "airBrake": 60
+      },
+      "modules": {
+        "Aileron": "Wing_Airleon_008"
+      }
+    }
+  ],
+  "wingBracket": [
+    {
+      "name": "0",
+      "isWooden": true,
+      "least": {
+        "hpStat": 0
+      },
+      "modules": {
+        "Connector": "Wing_Connector_001"
+      }
+    },
+    {
+      "name": "5",
+      "isWooden": true,
+      "least": {
+        "hpStat": 20
+      },
+      "modules": {
+        "Connector": "Wing_Connector_002"
+      }
+    },
+    {
+      "name": "00",
+      "isWooden": false,
+      "least": {
+        "hpStat": 0
+      },
+      "modules": {
+        "Connector": "Wing_Connector_003"
+      }
+    },
+    {
+      "name": "25",
+      "isWooden": false,
+      "least": {
+        "hpStat": 25
+      },
+      "modules": {
+        "Connector": "Wing_Connector_004"
+      }
+    },
+    {
+      "name": "50",
+      "isWooden": false,
+      "least": {
+        "hpStat": 40
+      },
+      "modules": {
+        "Connector": "Wing_Connector_005"
+      }
+    },
+    {
+      "name": "99",
+      "isWooden": false,
+      "least": {
+        "hpStat": 56
+      },
+      "modules": {
+        "Connector": "Wing_Connector_006"
+      }
+    }
+  ]
+}

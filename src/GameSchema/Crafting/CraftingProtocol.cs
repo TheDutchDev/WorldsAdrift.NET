@@ -1,4 +1,5 @@
 using Bossa.Travellers.Craftingstation;
+using Bossa.Travellers.Ship;
 using WorldsAdrift.Application.World;
 using WorldsAdrift.Application.World.Crafting;
 using WorldsAdrift.Domain.Crafting;
@@ -22,11 +23,16 @@ internal sealed class CraftingProtocol(ISchematicCatalog catalog, SlottedMateria
             .. update.returnItemToInventory.Where(item => item.slotType == CraftingSlotType.Main)
                 .Select(item => new WorkbenchRequest(item.craftingInventoryEntityId.ToDomain(), workbench =>
                     item.slotIndex == AllSlots ? workbench.ReturnAll() : workbench.ReturnMaterial(item.slotIndex))),
+            .. update.returnItemToInventory.Where(item => item.slotType == CraftingSlotType.Customization)
+                .Select(item => new WorkbenchRequest(item.craftingInventoryEntityId.ToDomain(), workbench => workbench.ReturnDye(item.slotIndex))),
             .. update.setSchematic.Select(choice => new WorkbenchRequest(Place: null, workbench =>
                 workbench.Select(choice.schematicId.HasValue ? Find(player, choice.schematicId.Value) : null))),
             .. update.addItemFromInventory.Where(item => item.slotType == CraftingSlotType.Main)
                 .Select(item => new WorkbenchRequest(item.craftingInventoryEntityId.ToDomain(), workbench =>
                     workbench.AddMaterial(item.itemId, item.targetSlotIndex))),
+            .. update.addItemFromInventory.Where(item => item.slotType == CraftingSlotType.Customization)
+                .Select(item => new WorkbenchRequest(item.craftingInventoryEntityId.ToDomain(), workbench =>
+                    workbench.AddDye(item.itemId, item.targetSlotIndex))),
             .. update.startPlayerCrafting.Select(_ => new WorkbenchRequest(player.Id, workbench => workbench.Start())),
             .. update.startCrafting.Select(start => new WorkbenchRequest(
                 start.craftingEntity.ToDomain(), workbench => workbench.Start())),
@@ -35,7 +41,7 @@ internal sealed class CraftingProtocol(ISchematicCatalog catalog, SlottedMateria
 
     public ComponentPayload Describe(Workbench workbench) => Payload.Of(new CraftingStationClientState.Update()
         .SetClientSchematicId(ClientSchematics.ReferenceTo(workbench.Schematic))
-        .SetPredictedStats(PredictedStats.Of(workbench.Schematic))
+        .SetPredictedStats(PredictedStats.Of(workbench))
         .SetSlottedMaterials(materials.On(workbench)));
 
     public ComponentPayload Opened(PlayerEntity player, Workbench workbench) => Payload.Of(new CraftingStationClientState.Update()
@@ -48,6 +54,8 @@ internal sealed class CraftingProtocol(ISchematicCatalog catalog, SlottedMateria
     public ComponentPayload Finished(Schematic schematic) => Payload.Of(new CraftingStationClientState.Update()
         .SetItemReadyInSeconds(0)
         .AddCraftingCompleted(new CraftingCompleted(schematic.Id)));
+
+    public ComponentPayload Emptied() => Payload.Of(new InventoryItemCraftingStationState.Update().SetItemTaken(true));
 
     /// <summary>Only finds what the player knows.</summary>
     private Schematic? Find(PlayerEntity player, string id) =>

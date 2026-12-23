@@ -6,4 +6,8 @@ public enum PlacementKind
     Storage,
     CraftingStation,
     Shipyard,
+    Tower,
+    Bomb,
+    Lifter,
+    Compass,
 }

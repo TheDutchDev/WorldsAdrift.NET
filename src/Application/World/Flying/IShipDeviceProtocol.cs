@@ -9,6 +9,11 @@ public interface IShipDeviceProtocol
 
     ComponentPayload Describe(LampEntity lamp);
 
+    ComponentPayload Describe(RadioEntity radio);
+
+    /// <summary>Whether the core of a ship shakes people off.</summary>
+    ComponentPayload DescribePulse(ShipEntity ship);
+
     /// <summary>Lets everyone near hear it.</summary>
     ComponentPayload SoundHorn();
 }

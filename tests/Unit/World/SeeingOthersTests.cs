@@ -11,7 +11,7 @@ public sealed class SeeingOthersTests
     private static readonly ClientId Second = new(8);
     private static readonly EntityId FirstPlayer = new(2);
 
-    private readonly WorldFixture _world = new(new WorldOptions { IslandPrefab = "island" });
+    private readonly WorldFixture _world = new(new WorldOptions());
 
     [Fact]
     public void Players_see_each_other_as_ordinary_travellers_without_control()

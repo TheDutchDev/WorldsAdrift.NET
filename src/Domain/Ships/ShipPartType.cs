@@ -17,8 +17,23 @@ public sealed record ShipPartType(
     /// <summary>The weight in kilograms that it can carry.</summary>
     public int Lift { get; init; }
 
-    /// <summary>The space it takes, in metres.</summary>
-    public CollisionPart Block { get; init; } = new(CollisionShape.Box, Vector3.Zero, Quaternion.Identity, Vector3.One);
+    /// <summary>How many times as heavy it is as the materials in it.</summary>
+    public int Heaviness { get; init; } = 1;
+
+    /// <summary>What the materials in its slots do, besides the casing.</summary>
+    public IReadOnlyList<SlotEffect> Effects { get; init; } = [];
+
+    /// <summary>How much each slot counts for how well it loses heat. Empty for parts that do not get hot.</summary>
+    public IReadOnlyList<float> CoolingShares { get; init; } = [];
+
+    /// <summary>What it looks like to other things. Parts with modules get their shape from those.</summary>
+    public IReadOnlyList<CollisionPart> Shape { get; init; } = [new(CollisionShape.Box, Vector3.Zero, Quaternion.Identity, Vector3.One)];
+
+    /// <summary>The modules from which it is put together, or null when it is one piece.</summary>
+    public ModuleKit? Kit { get; init; }
+
+    /// <summary>Only for a panel.</summary>
+    public PanelGrid? Panel { get; init; }
 
     /// <summary>The room for items in it, or null when it cannot hold any.</summary>
     public InventoryGrid? Storage { get; init; }

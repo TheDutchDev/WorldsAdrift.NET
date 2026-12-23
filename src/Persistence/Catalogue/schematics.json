@@ -161,6 +161,22 @@
     ]
   },
   {
+    "id": "swivelGunShell",
+    "title": "Swivel Gun Buckshot Shell",
+    "group": "weapons",
+    "secondsToCraft": 3,
+    "produces": "swivelGunShell",
+    "amountProduced": 5,
+    "requirements": [
+      {
+        "component": "Shell",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
     "id": "clothMakeshift",
     "title": "Makeshift Cloth",
     "group": "crafting",
@@ -539,8 +555,7 @@
         "amount": 100,
         "icon": "metals/Metal_Iron"
       }
-    ],
-    "isCommon": true
+    ]
   },
   {
     "id": "shipyard",
@@ -567,6 +582,34 @@
         "material": "Metal",
         "amount": 30,
         "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "territoryControlBeacon",
+    "title": "Territory Control Tower",
+    "group": "crafting",
+    "secondsToCraft": 30,
+    "produces": "territoryControlBeacon",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 200,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Radar",
+        "material": "Metal",
+        "amount": 100,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Generator",
+        "material": "Atlas",
+        "amount": 10,
+        "icon": "atlas/1x2_atlas_shard"
       }
     ]
   },
@@ -1140,6 +1183,28 @@
       },
       {
         "component": "Horn",
+        "material": "Metal",
+        "amount": 20,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "allianceradio01",
+    "title": "Alliance Radio",
+    "group": "communications",
+    "place": "AssemblyStation",
+    "secondsToCraft": 10,
+    "buildsPart": "allianceradio01",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 40,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Radio",
         "material": "Metal",
         "amount": 20,
         "icon": "metals/Metal_Iron"
@@ -2021,6 +2086,325 @@
         "material": "Atlas",
         "amount": 6,
         "icon": "atlas/1x2_atlas_shard"
+      }
+    ]
+  },
+  {
+    "id": "thuntomiteSteak",
+    "title": "Thuntomite Steak",
+    "group": "cooking",
+    "place": "Fire",
+    "secondsToCraft": 10,
+    "produces": "thuntomiteSteak",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Meat",
+        "material": "thuntomiteMeat",
+        "amount": 1,
+        "icon": "foods/2x2_beetle_steak_raw"
+      }
+    ]
+  },
+  {
+    "id": "mantaSteak",
+    "title": "Manta Steak",
+    "group": "cooking",
+    "place": "Fire",
+    "secondsToCraft": 10,
+    "produces": "mantaSteak",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Meat",
+        "material": "mantaMeat",
+        "amount": 1,
+        "icon": "foods/2x2_manta_steak_raw"
+      }
+    ]
+  },
+  {
+    "id": "plainRice",
+    "title": "Plain Rice",
+    "group": "cooking",
+    "place": "Fire",
+    "secondsToCraft": 10,
+    "produces": "plainRice",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Grain",
+        "material": "plantFiber",
+        "amount": 10,
+        "icon": "materials/1x2_plantFiber"
+      }
+    ]
+  },
+  {
+    "id": "flour",
+    "title": "Flour",
+    "group": "cooking",
+    "place": "Fire",
+    "secondsToCraft": 10,
+    "produces": "flour",
+    "amountProduced": 2,
+    "requirements": [
+      {
+        "component": "Grain",
+        "material": "plantFiber",
+        "amount": 10,
+        "icon": "materials/1x2_plantFiber"
+      }
+    ]
+  },
+  {
+    "id": "bread",
+    "title": "Bread",
+    "group": "cooking",
+    "place": "Fire",
+    "secondsToCraft": 15,
+    "produces": "bread",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Dough",
+        "material": "flour",
+        "amount": 2,
+        "icon": "foods/1x2_flour"
+      }
+    ]
+  },
+  {
+    "id": "moonshine",
+    "title": "Moonshine",
+    "group": "cooking",
+    "place": "Fire",
+    "secondsToCraft": 60,
+    "produces": "moonshine",
+    "amountProduced": 10,
+    "requirements": [
+      {
+        "component": "Mash",
+        "material": "plantFiber",
+        "amount": 20,
+        "icon": "materials/1x2_plantFiber"
+      },
+      {
+        "component": "Fruit",
+        "material": "daccatBerries",
+        "amount": 10,
+        "icon": "foods/2x2_berries"
+      }
+    ]
+  },
+  {
+    "id": "breadedMushrooms",
+    "title": "Breaded Mushrooms",
+    "group": "cooking",
+    "place": "Fire",
+    "secondsToCraft": 15,
+    "produces": "breadedMushrooms",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Filling",
+        "material": "tastyMushrooms",
+        "amount": 2,
+        "icon": "foods/1x1_Tasty_mushrooms"
+      },
+      {
+        "component": "Crust",
+        "material": "bread",
+        "amount": 1,
+        "icon": "foods/2x2_bread"
+      }
+    ]
+  },
+  {
+    "id": "mantaBurger",
+    "title": "Manta Burger",
+    "group": "cooking",
+    "place": "Fire",
+    "secondsToCraft": 15,
+    "produces": "mantaBurger",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Meat",
+        "material": "mantaSteak",
+        "amount": 1,
+        "icon": "foods/2x2_manta_steak_cooked"
+      },
+      {
+        "component": "Bun",
+        "material": "bread",
+        "amount": 1,
+        "icon": "foods/2x2_bread"
+      }
+    ]
+  },
+  {
+    "id": "head_scarfhood",
+    "title": "Penitent's Hood",
+    "group": "clothing",
+    "place": "Loom",
+    "secondsToCraft": 20,
+    "produces": "head_scarfhood",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Fabric",
+        "material": "clothMakeshift",
+        "amount": 10,
+        "icon": "materials/3x1_clothMakeshift"
+      }
+    ]
+  },
+  {
+    "id": "torso_ponchoB",
+    "title": "Herder's Poncho",
+    "group": "clothing",
+    "place": "Loom",
+    "secondsToCraft": 20,
+    "produces": "torso_ponchoB",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Fabric",
+        "material": "clothMakeshift",
+        "amount": 20,
+        "icon": "materials/3x1_clothMakeshift"
+      }
+    ]
+  },
+  {
+    "id": "legs_belts",
+    "title": "Strapped Boots",
+    "group": "clothing",
+    "place": "Loom",
+    "secondsToCraft": 20,
+    "produces": "legs_belts",
+    "amountProduced": 1,
+    "requirements": [
+      {
+        "component": "Fabric",
+        "material": "clothMakeshift",
+        "amount": 10,
+        "icon": "materials/3x1_clothMakeshift"
+      },
+      {
+        "component": "Straps",
+        "material": "leatherSalvage",
+        "amount": 5,
+        "icon": "materials/2x2_leatherSalvage"
+      }
+    ]
+  },
+  {
+    "id": "stoolMarauder01",
+    "title": "Marauder Stool",
+    "group": "furniture",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "stoolMarauder01",
+    "requirements": [
+      {
+        "component": "Body",
+        "material": "Wood",
+        "amount": 15,
+        "icon": "woods/Wood_Oak"
+      },
+      {
+        "component": "Hoops",
+        "material": "Metal",
+        "amount": 5,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "chairMarauder01",
+    "title": "Marauder Chair",
+    "group": "furniture",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "chairMarauder01",
+    "requirements": [
+      {
+        "component": "Body",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "tableMarauder",
+    "title": "Marauder Table",
+    "group": "furniture",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "tableMarauder",
+    "requirements": [
+      {
+        "component": "Body",
+        "material": "Wood",
+        "amount": 40,
+        "icon": "woods/Wood_Oak"
+      }
+    ]
+  },
+  {
+    "id": "lampMarauder01",
+    "title": "Marauder Lamp",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "lampMarauder01",
+    "requirements": [
+      {
+        "component": "Casing",
+        "material": "Metal",
+        "amount": 30,
+        "icon": "metals/Metal_Iron"
+      },
+      {
+        "component": "Incandescent",
+        "material": "Fuel",
+        "amount": 20,
+        "icon": "misc craft materials/2x2_Fuel_container"
+      }
+    ]
+  },
+  {
+    "id": "marauderMask01",
+    "title": "Marauder Mask",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "marauderMask01",
+    "requirements": [
+      {
+        "component": "Figurehead",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
+      }
+    ]
+  },
+  {
+    "id": "marauderMask02",
+    "title": "Horned Marauder Mask",
+    "group": "shipDecoration",
+    "place": "AssemblyStation",
+    "secondsToCraft": 5,
+    "buildsPart": "marauderMask02",
+    "requirements": [
+      {
+        "component": "Figurehead",
+        "material": "Metal",
+        "amount": 60,
+        "icon": "metals/Metal_Iron"
       }
     ]
   }

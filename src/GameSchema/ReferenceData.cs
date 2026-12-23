@@ -14,6 +14,11 @@ internal sealed class ReferenceData(IItemCatalog items, ISchematicCatalog schema
 {
     private static readonly Dictionary<string, string> NoDescriptions = [];
 
+    /// <summary>What the client shows for the frame on every blueprint.</summary>
+    private static SchematicDescription Frame { get; } = new(
+        FrameRecipe.IdOnBlueprints, "Ship Frame", "Shipyard", "ships", "item_shipyard", "The frame of a skyship.",
+        TimeToCraft: 0, AmountToCraft: 1, [RequirementDescription.Of(new Requirement("Beams", ItemType.Metal, 1, "metals/Metal_Iron"), slot: 0, dye: null)]);
+
     public ComponentPayload Answer { get; } = Payload.Of(new ReferenceDataState.Update()
         .AddInventoryDataSent(new SendInventoryData(
             string.Empty, Compress(Gauntlet.Modes.Concat(items.Types.Select(ItemDescription.Of)))))
@@ -22,7 +27,7 @@ internal sealed class ReferenceData(IItemCatalog items, ISchematicCatalog schema
         .AddResourceDescriptionsSent(new SendResourceDescriptions(
             [], Compress(items.Types.ToDictionary(type => type.Id, type => type.Description))))
         .AddSchematicDataSent(new SendSchematicData(
-            string.Empty, Compress(schematics.Schematics.ToDictionary(schematic => schematic.Id, SchematicDescription.Of)))));
+            string.Empty, Compress(schematics.Schematics.Select(SchematicDescription.Of).Append(Frame).ToDictionary(schematic => schematic.SchematicId)))));
 
     private static byte[] Compress<T>(T value)
     {

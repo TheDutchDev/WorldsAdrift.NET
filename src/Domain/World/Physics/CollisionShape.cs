@@ -8,4 +8,7 @@ public enum CollisionShape
     Capsule,
 
     Ball,
+
+    /// <summary>Along the y axis.</summary>
+    Cylinder,
 }

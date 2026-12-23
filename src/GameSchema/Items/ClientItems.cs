@@ -10,8 +10,9 @@ internal static class ClientItems
     private const string NotWorn = "None";
     private const int Nowhere = -1;
 
+    /// <summary>The scanner is one of the gauntlet's modes once it is worn.</summary>
     public static Improbable.Collections.List<ScalaSlottedInventoryItem> Of(Inventory inventory) =>
-        [.. Gauntlet.Modes.Select(GauntletItem), .. inventory.Items.Select(Of)];
+        [.. Gauntlet.Modes.Select(GauntletItem), .. inventory.Items.Where(item => item != inventory.Scanner).Select(Of)];
 
     /// <summary>A container has no gauntlet in it.</summary>
     public static Improbable.Collections.List<ScalaSlottedInventoryItem> In(Inventory container) => [.. container.Items.Select(Of)];
@@ -46,6 +47,6 @@ internal static class ClientItems
         timeToBuild: 0,
         item.Stack.Quality,
         lockBoxItem: false,
-        meta: new Map<string, string>(item.Stack.Properties),
-        item.Stack.Type.Rarity);
+        meta: ItemProperties.Of(item.Stack),
+        ItemProperties.RarityOf(item.Stack));
 }

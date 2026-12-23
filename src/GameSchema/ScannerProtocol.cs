@@ -9,7 +9,7 @@ using WorldsAdrift.Domain.World;
 
 namespace WorldsAdrift.GameSchema;
 
-internal sealed class ScannerProtocol(ScannedDatabanks databanks) : IScannerProtocol
+internal sealed class ScannerProtocol(PlayerProperties properties) : IScannerProtocol
 {
     public IReadOnlyList<Scan> ReadScans(ComponentPayload update)
     {
@@ -18,7 +18,7 @@ internal sealed class ScannerProtocol(ScannedDatabanks databanks) : IScannerProt
     }
 
     public IReadOnlyList<ComponentPayload> Describe(PlayerEntity player, ScanReport report) =>
-        [Payload.Of(new PlayerPropertiesState.Update().SetProperties(databanks.PropertiesOf(player))), AnswerOf(player.Knowledge, report)];
+        [Payload.Of(new PlayerPropertiesState.Update().SetProperties(properties.Of(player))), AnswerOf(player.Knowledge, report)];
 
     private static ComponentPayload AnswerOf(Knowledge knowledge, ScanReport report)
     {

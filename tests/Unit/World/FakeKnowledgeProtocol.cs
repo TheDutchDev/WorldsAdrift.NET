@@ -23,5 +23,7 @@ internal sealed class FakeKnowledgeProtocol : IKnowledgeProtocol
         return new ComponentPayload(new ComponentId(21), []);
     }
 
+    public ComponentPayload DescribePoints(Knowledge knowledge) => new(new ComponentId(21), []);
+
     public ComponentPayload DescribeMemory(SchematicMemory memory) => new(new ComponentId(22), []);
 }

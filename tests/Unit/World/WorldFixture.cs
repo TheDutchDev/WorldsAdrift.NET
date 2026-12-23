@@ -1,29 +1,45 @@
 using Microsoft.Extensions.DependencyInjection;
 using WorldsAdrift.Application;
 using WorldsAdrift.Application.Events;
+using WorldsAdrift.Application.Social;
 using WorldsAdrift.Application.World;
+using WorldsAdrift.Application.World.Chatting;
+using WorldsAdrift.Application.World.Conquering;
 using WorldsAdrift.Application.World.Crafting;
+using WorldsAdrift.Application.World.Creatures;
+using WorldsAdrift.Application.World.Damaging;
 using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Application.World.Flying;
 using WorldsAdrift.Application.World.HotBars;
 using WorldsAdrift.Application.World.Inventories;
+using WorldsAdrift.Application.World.Islands;
 using WorldsAdrift.Application.World.Knowing;
 using WorldsAdrift.Application.World.Leaving;
+using WorldsAdrift.Application.World.Moving;
 using WorldsAdrift.Application.World.Physics;
 using WorldsAdrift.Application.World.Placing;
+using WorldsAdrift.Application.World.Questing;
 using WorldsAdrift.Application.World.Resources;
 using WorldsAdrift.Application.World.Scanning;
 using WorldsAdrift.Application.World.Shipbuilding;
+using WorldsAdrift.Application.World.Shooting;
+using WorldsAdrift.Application.World.Socialising;
+using WorldsAdrift.Application.World.Surviving;
+using WorldsAdrift.Application.World.Travelling;
+using WorldsAdrift.Application.World.Weather;
 using WorldsAdrift.Domain.Characters;
 using WorldsAdrift.Domain.Crafting;
 using WorldsAdrift.Domain.Items;
 using WorldsAdrift.Domain.Ships;
 using WorldsAdrift.Domain.World;
+using WorldsAdrift.Domain.World.Creatures;
 using WorldsAdrift.Domain.World.Islands;
+using WorldsAdrift.Domain.World.Lore;
 using WorldsAdrift.Domain.World.Physics;
 using WorldsAdrift.Domain.World.Placed;
 using WorldsAdrift.Domain.World.Resources;
 using WorldsAdrift.Domain.World.Ships;
+using WorldsAdrift.Domain.World.Turrets;
 using WorldsAdrift.Unit.Items;
 
 namespace WorldsAdrift.Unit.World;
@@ -31,7 +47,7 @@ namespace WorldsAdrift.Unit.World;
 /// <summary>The world's use cases, with fakes around them.</summary>
 internal sealed class WorldFixture
 {
-    public static readonly Prefab Island = new("island");
+    public static readonly Prefab Island = new("island@Island");
     public static readonly Prefab OwnPlayer = new("Traveller", "Player");
     public static readonly Prefab OtherPlayer = new("Traveller");
 
@@ -41,13 +57,14 @@ internal sealed class WorldFixture
 
     /// <param name="options">How the world is set up.</param>
     /// <param name="knowledge">What was stored by a server that ran before this one.</param>
-    public WorldFixture(WorldOptions options, FakeKnowledgeRepository? knowledge = null)
+    /// <param name="atlas">The map, when one island is not enough.</param>
+    public WorldFixture(WorldOptions options, FakeKnowledgeRepository? knowledge = null, FakeWorldAtlas? atlas = null)
     {
         Knowledge = knowledge ?? new FakeKnowledgeRepository();
         _services = new ServiceCollection()
             .AddLogging()
             .AddSingleton<IEventBus, InProcessEventBus>()
-            .AddWorld(options, new ResourceOptions())
+            .AddWorld(options, new ResourceOptions(), new CreatureOptions())
             .AddSingleton<IClientGateway>(_gateway)
             .AddSingleton<IComponentStore>(Components)
             .AddSingleton<IWorldEventQueue>(Queue)
@@ -56,12 +73,18 @@ internal sealed class WorldFixture
             .AddSingleton<ICraftingProtocol>(CraftingProtocol)
             .AddSingleton<IHotBarProtocol>(HotBarProtocol)
             .AddSingleton<ILeaveProtocol, FakeLeaveProtocol>()
+            .AddSingleton<ILoadingProtocol>(LoadingProtocol)
             .AddSingleton<IPingProtocol, FakePingProtocol>()
             .AddSingleton<IItemCatalog, FakeItemCatalog>()
             .AddSingleton<IHeartbeat, FakeHeartbeat>()
             .AddSingleton<IReferenceData, FakeReferenceData>()
             .AddSingleton<ITreeCatalog, FakeTreeCatalog>()
+            .AddSingleton<IWorldAtlas>(atlas ?? new FakeWorldAtlas())
+            .AddSingleton<IIslandTerrain, FakeIslandTerrain>()
             .AddSingleton<IIslandLayouts>(Layouts)
+            .AddSingleton<IIslandProtocol, FakeIslandProtocol>()
+            .AddSingleton<IHavenProtocol, FakeHavenProtocol>()
+            .AddSingleton<IWhereaboutsRepository>(Whereabouts)
             .AddSingleton<ISalvagerProtocol>(SalvagerProtocol)
             .AddSingleton<IInteractionProtocol>(InteractionProtocol)
             .AddSingleton<ITreeProtocol, FakeTreeProtocol>()
@@ -70,11 +93,16 @@ internal sealed class WorldFixture
             .AddSingleton<IRockCatalog, FakeRockCatalog>()
             .AddSingleton<IBodyCatalog, FakeBodyCatalog>()
             .AddSingleton<IPhysicsEngine>(Physics)
+            .AddSingleton<IHandlingProtocol>(HandlingProtocol)
+            .AddSingleton<IGearProtocol>(GearProtocol)
             .AddSingleton<IMotionProtocol, FakeMotionProtocol>()
             .AddSingleton<IScannerProtocol>(ScannerProtocol)
             .AddSingleton<IPlacingProtocol>(PlacingProtocol)
             .AddSingleton<IPlacedItemRepository>(Placed)
+            .AddSingleton<ITowerProtocol>(TowerProtocol)
             .AddSingleton<ILootCatalog, FakeLootCatalog>()
+            .AddSingleton<ILoreLibrary, FakeLoreLibrary>()
+            .AddSingleton<ILoreProtocol>(LoreProtocol)
             .AddSingleton(new Random(1))
             .AddSingleton<IKnowledgeRepository>(Knowledge)
             .AddSingleton<IKnowledgeProtocol>(KnowledgeProtocol)
@@ -86,11 +114,35 @@ internal sealed class WorldFixture
             .AddSingleton<IHullDesignRepository>(HullDesigns)
             .AddSingleton<IShipRepository>(Ships)
             .AddSingleton<IShipyardProtocol>(ShipyardProtocol)
+            .AddSingleton<IBlueprintProtocol>(BlueprintProtocol)
+            .AddSingleton<IBlueprintRepository, FakeBlueprintRepository>()
             .AddSingleton<IShipProtocol, FakeShipProtocol>()
+            .AddSingleton<IConditionProtocol, FakeConditionProtocol>()
+            .AddSingleton<IReviverProtocol, FakeReviverProtocol>()
+            .AddSingleton<IBagRepository>(Bags)
             .AddSingleton<ILiftToolProtocol>(LiftToolProtocol)
             .AddSingleton<IFlightProtocol>(FlightProtocol)
             .AddSingleton<IShipDeviceProtocol, FakeShipDeviceProtocol>()
-            .AddSingleton(TimeProvider.System)
+            .AddSingleton<IMovementProtocol>(MovementProtocol)
+            .AddSingleton<IHealthProtocol>(HealthProtocol)
+            .AddSingleton<IChatProtocol>(ChatProtocol)
+            .AddSingleton<IQuestRepository, FakeQuestRepository>()
+            .AddSingleton<IQuestProtocol, FakeQuestProtocol>()
+            .AddSingleton<INoteRepository, FakeNoteRepository>()
+            .AddSingleton<INoteProtocol>(NoteProtocol)
+            .AddSingleton<ISocialProtocol>(SocialProtocol)
+            .AddSingleton<ISocialRepository, FakeSocialRepository>()
+            .AddSingleton<SocialService>()
+            .AddSingleton<IClockProtocol, FakeClockProtocol>()
+            .AddSingleton<IMealProtocol, FakeMealProtocol>()
+            .AddSingleton<IFirearmProtocol>(FirearmProtocol)
+            .AddSingleton<IGunProtocol>(GunProtocol)
+            .AddSingleton<ITurretCatalog, FakeTurretCatalog>()
+            .AddSingleton<ITurretProtocol, FakeTurretProtocol>()
+            .AddSingleton<ISpeciesCatalog>(SpeciesCatalog)
+            .AddSingleton<ICreatureProtocol, FakeCreatureProtocol>()
+            .AddSingleton<IWeatherProtocol, FakeWeatherProtocol>()
+            .AddSingleton<TimeProvider>(Clock)
         .BuildServiceProvider();
     }
 
@@ -119,25 +171,65 @@ internal sealed class WorldFixture
 
     public FakePhysicsEngine Physics { get; } = new();
 
+    public FakeGearProtocol GearProtocol { get; } = new();
+
+    public FakeHandlingProtocol HandlingProtocol { get; } = new();
+
     public FakePlacingProtocol PlacingProtocol { get; } = new();
 
+    public FakeTowerProtocol TowerProtocol { get; } = new();
+
     public FakePlacedItemRepository Placed { get; } = new();
+
+    public FakeBagRepository Bags { get; } = new();
 
     public FakeScannerProtocol ScannerProtocol { get; } = new();
 
     public FakeKnowledgeRepository Knowledge { get; }
 
+    public FakeLoreProtocol LoreProtocol { get; } = new();
+
     public FakeKnowledgeProtocol KnowledgeProtocol { get; } = new();
 
     public FakeHullDesignRepository HullDesigns { get; } = new();
 
+    public FakeWhereaboutsRepository Whereabouts { get; } = new();
+
     public FakeShipRepository Ships { get; } = new();
+
+    public FakeBlueprintProtocol BlueprintProtocol { get; } = new();
 
     public FakeShipyardProtocol ShipyardProtocol { get; } = new();
 
     public FakeLiftToolProtocol LiftToolProtocol { get; } = new();
 
     public FakeFlightProtocol FlightProtocol { get; } = new();
+
+    public FakeMovementProtocol MovementProtocol { get; } = new();
+
+    public FakeHealthProtocol HealthProtocol { get; } = new();
+
+    public FakeLoadingProtocol LoadingProtocol { get; } = new();
+
+    public FakeChatProtocol ChatProtocol { get; } = new();
+
+    public FakeNoteProtocol NoteProtocol { get; } = new();
+
+    public FakeSocialProtocol SocialProtocol { get; } = new();
+
+    public SocialService Social => _services.GetRequiredService<SocialService>();
+
+    public Shipwright Shipwright => _services.GetRequiredService<Shipwright>();
+
+    public DamageControl DamageControl => _services.GetRequiredService<DamageControl>();
+
+    public FakeFirearmProtocol FirearmProtocol { get; } = new();
+
+    public FakeGunProtocol GunProtocol { get; } = new();
+
+    public FakeClock Clock { get; } = new();
+
+    public FakeSpeciesCatalog SpeciesCatalog { get; } = new();
 
     private GameWorld World => _services.GetRequiredService<GameWorld>();
 
@@ -146,11 +238,16 @@ internal sealed class WorldFixture
 
     public WorldEntity Find(EntityId id) => World.Find(id)!;
 
+    public IEnumerable<TEntity> Find<TEntity>() where TEntity : WorldEntity => World.Entities.OfType<TEntity>();
+
+    public PlayerSession SessionOf(ClientId client) => _services.GetRequiredService<WorldSessions>().Find(client)!;
+
     public void Enter(ClientId client, Character character)
     {
         Events.Publish(new ClientConnected(client, character));
         Events.Publish(new PrefabLoaded(client, Island));
         Events.Publish(new PrefabLoaded(client, OwnPlayer));
+        Components.Applied.Clear();
         Drain();
     }
 

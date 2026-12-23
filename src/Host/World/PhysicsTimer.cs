@@ -4,7 +4,7 @@ using WorldsAdrift.Application.World.Events;
 
 namespace WorldsAdrift.Host.World;
 
-internal sealed class PhysicsTimer(IWorldEventQueue events, PhysicsOptions options) : BackgroundService
+internal sealed class PhysicsTimer(IWorldEventQueue events, PhysicsOptions options, TimeProvider time) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
@@ -13,7 +13,7 @@ internal sealed class PhysicsTimer(IWorldEventQueue events, PhysicsOptions optio
         while (await timer.WaitForNextTickAsync(stoppingToken))
         {
             long now = Stopwatch.GetTimestamp();
-            events.Enqueue(new PhysicsDue(Stopwatch.GetElapsedTime(last, now)));
+            events.Enqueue(new PhysicsDue(Stopwatch.GetElapsedTime(last, now), time.GetUtcNow()));
             last = now;
         }
     }

@@ -1,10 +1,11 @@
 using WorldsAdrift.Application.Events;
 using WorldsAdrift.Application.World.Events;
+using WorldsAdrift.Application.World.Shipbuilding;
 using WorldsAdrift.Domain.World;
 
 namespace WorldsAdrift.Application.World.Handlers;
 
-public sealed class ReadInteraction(WorldSessions sessions, IInteractionProtocol protocol, Occupancy occupancy, IEventBus events)
+public sealed class ReadInteraction(WorldSessions sessions, IInteractionProtocol protocol, Occupancy occupancy, ShipAccess access, IEventBus events)
     : PlayerRequestHandler(PlayerComponents.Interaction, sessions)
 {
     protected override void Handle(PlayerSession session, ComponentPayload update)
@@ -14,11 +15,11 @@ public sealed class ReadInteraction(WorldSessions sessions, IInteractionProtocol
             occupancy.End(session);
         }
 
-        foreach (EntityId id in protocol.ReadUsed(update))
+        foreach (EntityUse use in protocol.ReadUsed(update))
         {
-            if (session.FindEntity(id) is { } target)
+            if (session.FindEntity(use.Target) is { } target && access.Allows(session.Player, use, target))
             {
-                events.Publish(new EntityUsed(session, target));
+                events.Publish(new EntityUsed(session, target, use.Purpose));
             }
         }
 

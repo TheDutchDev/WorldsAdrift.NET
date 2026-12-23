@@ -12,6 +12,12 @@ internal sealed record PlacedItemRecord(ItemRecord Item, WorldPosition Position,
     /// <summary>Only a shipyard has members.</summary>
     public IReadOnlyList<string> Members { get; init; } = [];
 
+    /// <summary>Only for a shipyard.</summary>
+    public int Damage { get; init; }
+
+    /// <summary>Only for a tower.</summary>
+    public Claim? Claim { get; init; }
+
     public static PlacedItemRecord From(PlacedItem placed) => new(
         ItemRecord.From(new Item(Id: 0, placed.Item, Position: null)),
         placed.Position,
@@ -19,11 +25,15 @@ internal sealed record PlacedItemRecord(ItemRecord Item, WorldPosition Position,
         [.. placed.Contents.Select(ItemRecord.From)])
     {
         Members = [.. placed.Members.Select(member => member.Value)],
+        Damage = placed.Damage,
+        Claim = placed.Claim,
     };
 
-    public PlacedItem ToPlacedItem(IItemCatalog catalog) => new(
-        Item.ToItem(catalog).Stack, Position, Rotation.ToQuaternion(), [.. Contents.Select(item => item.ToItem(catalog))])
+    public PlacedItem ToPlacedItem(ItemReader reader) => new(
+        reader.Read(Item).Stack, Position, Rotation.ToQuaternion(), reader.Read(Contents))
     {
         Members = [.. Members.Select(member => new CharacterUid(member))],
+        Damage = Damage,
+        Claim = Claim,
     };
 }

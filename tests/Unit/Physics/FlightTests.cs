@@ -4,6 +4,7 @@ using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Physics;
 using WorldsAdrift.Domain.World.Ships;
 using WorldsAdrift.Domain.World.Ships.Flight;
+using WorldsAdrift.Domain.World.Weather;
 using WorldsAdrift.Physics;
 using WorldsAdrift.Unit.Ships;
 
@@ -14,7 +15,7 @@ public sealed class FlightTests : IDisposable
 {
     private static readonly TimeSpan Step = TimeSpan.FromMilliseconds(50);
 
-    private readonly BepuPhysicsEngine _engine = new(new FlatTerrain(), new GameWorld(new Prefab("island"), WorldPosition.Origin));
+    private readonly BepuPhysicsEngine _engine = new();
     private readonly TestShip _ship = new();
 
     public FlightTests() =>
@@ -79,7 +80,7 @@ public sealed class FlightTests : IDisposable
     {
         for (TimeSpan time = TimeSpan.Zero; time < TimeSpan.FromSeconds(seconds); time += Step)
         {
-            _engine.Push(_ship.Entity.Id, _ship.Entity.Fly(Motion, Vector3.Zero, (float)Step.TotalSeconds));
+            _engine.Push(_ship.Entity.Id, _ship.Entity.Fly(Motion, Air.Calm, (float)Step.TotalSeconds));
             _engine.Advance(Step);
         }
 

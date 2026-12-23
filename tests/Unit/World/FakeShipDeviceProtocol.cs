@@ -11,5 +11,9 @@ internal sealed class FakeShipDeviceProtocol : IShipDeviceProtocol
 
     public ComponentPayload Describe(LampEntity lamp) => new(new ComponentId(1115), []);
 
+    public ComponentPayload Describe(RadioEntity radio) => new(new ComponentId(1262), []);
+
+    public ComponentPayload DescribePulse(ShipEntity ship) => new(new ComponentId(1122), []);
+
     public ComponentPayload SoundHorn() => new(new ComponentId(1116), []);
 }

@@ -12,13 +12,13 @@ public sealed class WorldServerTests
     private static readonly EntityId Player = new(2);
     private static readonly ComponentId ToolRequest = PlayerComponents.Interaction;
 
-    private readonly WorldFixture _world = new(new WorldOptions { IslandPrefab = "island" });
+    private readonly WorldFixture _world = new(new WorldOptions());
 
     [Fact]
     public void Entities_appear_completely_once_both_prefabs_are_loaded()
     {
         _world.Events.Publish(new ClientConnected(Client, NewCharacter()));
-        Assert.Equal(["load island", "load Traveller@Player"], _world.Drain());
+        Assert.Equal(["load island@Island", "load Traveller@Player"], _world.Drain());
 
         _world.Events.Publish(new PrefabLoaded(Client, WorldFixture.OwnPlayer));
         Assert.Empty(_world.Drain());
@@ -26,7 +26,7 @@ public sealed class WorldServerTests
         _world.Events.Publish(new PrefabLoaded(Client, WorldFixture.Island));
         Assert.Equal(
             [
-                "entity 1 island, components 190602, authority ",
+                "entity 1 island@Island, components 190602, authority ",
                 $"entity 2 Traveller@Player, components 190602, authority {string.Join(',', FakeComponentStore.ClientOwned.Select(component => component.Value))}",
             ],
             _world.Drain());

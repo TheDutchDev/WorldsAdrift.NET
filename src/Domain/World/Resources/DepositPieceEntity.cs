@@ -10,6 +10,8 @@ public abstract class DepositPieceEntity(
 {
     public WorldEntity Support => deposit;
 
+    public override WorldEntity Anchor => deposit;
+
     public bool IsLodged => !deposit.IsBroken;
 
     /// <summary>Which of the hollows in the rock it fills.</summary>

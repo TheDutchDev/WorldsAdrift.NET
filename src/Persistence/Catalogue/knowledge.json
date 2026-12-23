@@ -106,7 +106,7 @@
     "usesToUnlock": 1,
     "parents": [
       "Flour"
-    ]
+    ], "teaches": ["bread"]
   },
   {
     "id": "Breaded Mushrooms",
@@ -114,7 +114,7 @@
     "usesToUnlock": 1,
     "parents": [
       "Bread"
-    ]
+    ], "teaches": ["breadedMushrooms"]
   },
   {
     "id": "Campfire",
@@ -231,7 +231,8 @@
       "Shipbuilding"
     ],
     "teaches": [
-      "powerGenerator01"
+      "powerGenerator01",
+      "moonshine"
     ],
     "designs": {
       "part": "modularEngine",
@@ -292,7 +293,7 @@
     "usesToUnlock": 1,
     "parents": [
       "Plain Rice"
-    ]
+    ], "teaches": ["flour"]
   },
   {
     "id": "Fuel Gauge",
@@ -334,7 +335,7 @@
     "usesToUnlock": 1,
     "parents": [
       "Penitent's Hood"
-    ]
+    ], "teaches": ["torso_ponchoB"]
   },
   {
     "id": "Hip Lamp",
@@ -419,7 +420,7 @@
     "usesToUnlock": 1,
     "parents": [
       "Bread"
-    ]
+    ], "teaches": ["mantaBurger"]
   },
   {
     "id": "Manta Steak",
@@ -427,6 +428,9 @@
     "usesToUnlock": 1,
     "parents": [
       "Thuntomite Steak"
+    ],
+    "teaches": [
+      "mantaSteak"
     ]
   },
   {
@@ -501,7 +505,7 @@
     "usesToUnlock": 1,
     "parents": [
       "Loom"
-    ]
+    ], "teaches": ["head_scarfhood"]
   },
   {
     "id": "PhysicalSlots1",
@@ -521,7 +525,7 @@
     "usesToUnlock": 1,
     "parents": [
       "Campfire"
-    ]
+    ], "teaches": ["plainRice"]
   },
   {
     "id": "Railing Corner",
@@ -536,7 +540,7 @@
   },
   {
     "id": "RevivalChamberInterface",
-    "cost": 100,
+    "cost": 50,
     "usesToUnlock": 1,
     "parents": []
   },
@@ -553,7 +557,7 @@
   },
   {
     "id": "Shipbuilding",
-    "cost": 20,
+    "cost": 25,
     "usesToUnlock": 1,
     "parents": [
       "RevivalChamberInterface"
@@ -633,7 +637,7 @@
     "usesToUnlock": 1,
     "parents": [
       "Herder's Poncho"
-    ]
+    ], "teaches": ["legs_belts"]
   },
   {
     "id": "SwivelGunRootSchematic",
@@ -641,6 +645,9 @@
     "usesToUnlock": 3,
     "parents": [
       "Shipbuilding"
+    ],
+    "teaches": [
+      "swivelGunShell"
     ],
     "designs": {
       "part": "modularSwivelGun",
@@ -689,6 +696,9 @@
     "usesToUnlock": 1,
     "parents": [
       "Shipbuilding"
+    ],
+    "teaches": [
+      "territoryControlBeacon"
     ]
   },
   {
@@ -697,6 +707,9 @@
     "usesToUnlock": 1,
     "parents": [
       "Campfire"
+    ],
+    "teaches": [
+      "thuntomiteSteak"
     ]
   },
   {
@@ -791,5 +804,221 @@
     "teaches": [
       "stoolWood01"
     ]
+  },
+  {
+    "id": "CannonsCipherSlot1",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "CannonsRootSchematic"
+    ],
+    "addsCipherSlotTo": "cannon"
+  },
+  {
+    "id": "CannonsCipherSlot2",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "CannonsSchematic2"
+    ],
+    "addsCipherSlotTo": "cannon"
+  },
+  {
+    "id": "CannonsCipherSlot3",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "CannonsSchematic3"
+    ],
+    "addsCipherSlotTo": "cannon"
+  },
+  {
+    "id": "CannonsCipherSlot4",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "CannonsSchematic3"
+    ],
+    "addsCipherSlotTo": "cannon"
+  },
+  {
+    "id": "CannonsCipherSlot5",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "CannonsSchematic4"
+    ],
+    "addsCipherSlotTo": "cannon"
+  },
+  {
+    "id": "CannonsCipherSlot6",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "CannonsSchematic4"
+    ],
+    "addsCipherSlotTo": "cannon"
+  },
+  {
+    "id": "EngineCipherSlot1",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "EnginesRootSchematic"
+    ],
+    "addsCipherSlotTo": "engine"
+  },
+  {
+    "id": "EngineCipherSlot2",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "EnginesSchematic2"
+    ],
+    "addsCipherSlotTo": "engine"
+  },
+  {
+    "id": "EngineCipherSlot3",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "EnginesSchematic3"
+    ],
+    "addsCipherSlotTo": "engine"
+  },
+  {
+    "id": "EngineCipherSlot4",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "EnginesSchematic3"
+    ],
+    "addsCipherSlotTo": "engine"
+  },
+  {
+    "id": "EngineCipherSlot5",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "EnginesSchematic4"
+    ],
+    "addsCipherSlotTo": "engine"
+  },
+  {
+    "id": "EngineCipherSlot6",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "EnginesSchematic4"
+    ],
+    "addsCipherSlotTo": "engine"
+  },
+  {
+    "id": "SwivelGunCipherSlot1",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "SwivelGunRootSchematic"
+    ],
+    "addsCipherSlotTo": "swivelGun"
+  },
+  {
+    "id": "SwivelGunCipherSlot2",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "SwivelGunSchematic2"
+    ],
+    "addsCipherSlotTo": "swivelGun"
+  },
+  {
+    "id": "SwivelGunCipherSlot3",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "SwivelGunSchematic3"
+    ],
+    "addsCipherSlotTo": "swivelGun"
+  },
+  {
+    "id": "SwivelGunCipherSlot4",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "SwivelGunSchematic3"
+    ],
+    "addsCipherSlotTo": "swivelGun"
+  },
+  {
+    "id": "SwivelGunCipherSlot5",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "SwivelGunSchematic4"
+    ],
+    "addsCipherSlotTo": "swivelGun"
+  },
+  {
+    "id": "SwivelGunCipherSlot6",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "SwivelGunSchematic4"
+    ],
+    "addsCipherSlotTo": "swivelGun"
+  },
+  {
+    "id": "WingCipherSlot1",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "WingsRootSchematic"
+    ],
+    "addsCipherSlotTo": "wing"
+  },
+  {
+    "id": "WingCipherSlot2",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "WingsSchematic2"
+    ],
+    "addsCipherSlotTo": "wing"
+  },
+  {
+    "id": "WingCipherSlot3",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "WingsSchematic3"
+    ],
+    "addsCipherSlotTo": "wing"
+  },
+  {
+    "id": "WingCipherSlot4",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "WingsSchematic3"
+    ],
+    "addsCipherSlotTo": "wing"
+  },
+  {
+    "id": "WingCipherSlot5",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "WingsSchematic4"
+    ],
+    "addsCipherSlotTo": "wing"
+  },
+  {
+    "id": "WingCipherSlot6",
+    "cost": 150,
+    "usesToUnlock": 1,
+    "parents": [
+      "WingsSchematic4"
+    ],
+    "addsCipherSlotTo": "wing"
   }
 ]

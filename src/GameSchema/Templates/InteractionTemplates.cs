@@ -32,7 +32,7 @@ internal sealed class InteractionTemplates : IComponentTemplates
             MultitoolMode.Default,
             selectedHotbarItem: new Option<ScalaSlottedInventoryItem>()));
         catalog.Add((PlayerEntity _) => new ShipyardVisitorState.Data(NoEntity.Id, code: string.Empty));
-        catalog.Add((PlayerEntity _) => new LorePiecesCollectorGsimState.Data(knownLore: []));
+        catalog.Add((PlayerEntity player) => new LorePiecesCollectorGsimState.Data(LoreProtocol.IdsOf(player.Knowledge)));
         catalog.AddForClient((PlayerEntity _) => new LorePiecesCollectorClientState.Data());
         catalog.Add((PlayerEntity _) => new FeedbackListener.Data());
     }

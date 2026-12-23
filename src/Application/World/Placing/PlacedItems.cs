@@ -2,12 +2,13 @@ using WorldsAdrift.Application.Events;
 using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Placed;
+using WorldsAdrift.Domain.World.Ships;
 
 namespace WorldsAdrift.Application.World.Placing;
 
-/// <summary>What players have put down on the island. It is still there after a restart.</summary>
-public sealed class PlacedItems(GameWorld world, WorldStage stage, IPlacedItemRepository repository)
-    : IEventHandler<WorldStarted>, IEventHandler<ContentsChanged>, IEventHandler<EntityRemoved>
+/// <summary>What players have put down. It is still there after a restart.</summary>
+public sealed class PlacedItems(WorldStage stage, IPlacedItemRepository repository, IEventBus events)
+    : IEventHandler<WorldStarted>, IEventHandler<ContentsChanged>, IEventHandler<EntityRemoved>, IEventHandler<ConditionChanged>
 {
     private readonly Dictionary<EntityId, PlacedEntity> _placed = [];
 
@@ -17,11 +18,11 @@ public sealed class PlacedItems(GameWorld world, WorldStage stage, IPlacedItemRe
         Save();
     }
 
-    public void Save() => repository.Save(world.Island.Prefab, _placed.Values.Select(entity => entity.ToPlacedItem()));
+    public void Save() => repository.Save(_placed.Values.Select(entity => entity.ToPlacedItem()));
 
     public void Handle(WorldStarted @event)
     {
-        foreach (PlacedItem item in repository.Load(world.Island.Prefab))
+        foreach (PlacedItem item in repository.Load())
         {
             Show(item);
         }
@@ -43,9 +44,19 @@ public sealed class PlacedItems(GameWorld world, WorldStage stage, IPlacedItemRe
         }
     }
 
+    /// <summary>A tower is damaged too often to save every time.</summary>
+    public void Handle(ConditionChanged @event)
+    {
+        if (@event.Entity is ShipyardEntity)
+        {
+            Save();
+        }
+    }
+
     private void Show(PlacedItem item)
     {
         PlacedEntity entity = stage.Add(item.ToEntity);
         _placed.Add(entity.Id, entity);
+        events.Publish(new ItemPlaced(entity));
     }
 }

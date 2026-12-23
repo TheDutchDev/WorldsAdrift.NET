@@ -20,4 +20,7 @@ public interface ICraftingProtocol
     ComponentPayload Started(Schematic schematic);
 
     ComponentPayload Finished(Schematic schematic);
+
+    /// <summary>Tells that nothing is left on a station on a ship. Otherwise a stove keeps whistling.</summary>
+    ComponentPayload Emptied();
 }

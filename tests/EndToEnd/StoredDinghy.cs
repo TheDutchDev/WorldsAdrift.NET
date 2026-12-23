@@ -14,7 +14,7 @@ internal static class StoredDinghy
 {
     private static readonly ItemCatalog Items = new();
     private static readonly ShipPartCatalog Parts = new();
-    private static readonly Prefab Island = new("949069116@Island");
+    private static readonly ItemReader Reader = new(Items, new SchematicCatalog(Items, Parts), Parts);
     private static readonly WorldPosition YardPosition = new(0, 10, 0);
 
     /// <param name="directory">Where the server keeps its files.</param>
@@ -40,9 +40,12 @@ internal static class StoredDinghy
         StoredPart[] lying =
             [.. (loose ?? []).Select(kind => new StoredPart(PartOf(kind), new WorldPosition(3, 12, 3), Quaternion.Identity))];
 
-        new JsonPlacedItemRepository(Path.Combine(directory, RunningServer.PlacedItemFile), Items).Save(Island, [yard]);
-        new JsonShipRepository(Path.Combine(directory, RunningServer.ShipFile), Items, Parts).Save(Island, new StoredShips([ship], lying));
+        new JsonPlacedItemRepository(Path.Combine(directory, RunningServer.PlacedItemFile), Reader).Save([yard]);
+        new JsonShipRepository(Path.Combine(directory, RunningServer.ShipFile), Reader, Parts).Save(new StoredShips([ship], lying));
 
-        ShipPart PartOf(ShipPartKind kind) => new(Parts.Parts.First(part => part.Kind == kind), Design: null, [iron]);
+        ShipPart PartOf(ShipPartKind kind) => new(Parts.Parts.First(part => part.Kind == kind), Design: null, [iron])
+        {
+            Contents = kind == ShipPartKind.Cannon ? [new Item(1, new ItemStack(Items.Find("cannonShell")!, 20), new GridPosition(0, 0))] : [],
+        };
     }
 }

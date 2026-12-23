@@ -50,7 +50,7 @@ public sealed class FlyShips(GameWorld world, WorldSessions sessions, IPhysicsEn
         }
         else
         {
-            physics.Push(ship.Id, ship.Fly(motion, weather.WindAt(ship.Position), seconds));
+            physics.Push(ship.Id, ship.Fly(motion, weather.AirAt(ship.Position), seconds));
         }
     }
 

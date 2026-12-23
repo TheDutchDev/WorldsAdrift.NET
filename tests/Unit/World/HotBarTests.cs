@@ -15,7 +15,7 @@ public sealed class HotBarTests
     private static readonly EntityId Player = new(2);
     private static readonly Prefab TorchInHand = new("TorchInHand");
 
-    private readonly WorldFixture _world = new(new WorldOptions { IslandPrefab = "island" });
+    private readonly WorldFixture _world = new(new WorldOptions());
 
     public HotBarTests()
     {

@@ -2,6 +2,7 @@ using Improbable.Collections;
 using Improbable.Corelibrary.Transforms;
 using Improbable.Math;
 using WorldsAdrift.Domain.World;
+using WorldsAdrift.Domain.World.Mounted;
 using WorldsAdrift.Domain.World.Ships;
 using Rotation = System.Numerics.Quaternion;
 
@@ -38,10 +39,26 @@ internal static class Transforms
         return entity is ShipPartEntity ? update.SetParent(parent) : update;
     }
 
-    private static (WorldPosition Position, Rotation Rotation, Option<Parent> Parent) PlaceOf(WorldEntity entity) =>
-        entity is ShipPartEntity { Attachment: { } attachment }
-            ? (WorldPosition.Origin + attachment.OnParent.Position,
-                attachment.OnParent.Rotation,
-                new Parent(attachment.Parent.Id.ToGame(), Origin))
-            : (entity.Position, entity.Rotation, new Option<Parent>());
+    /// <summary>The client counts the time of its own player.</summary>
+    public static TransformState.Update ChangeOf(PlayerEntity player)
+    {
+        (WorldPosition position, Rotation rotation, Option<Parent> parent) = PlaceOf(player);
+        return new TransformState.Update()
+            .SetLocalPosition(position.ToFixedPoint())
+            .SetLocalRotation(rotation.ToPacked())
+            .SetParent(parent);
+    }
+
+    /// <summary>Seen from what carries it along, or else from the middle of the world.</summary>
+    public static (WorldPosition Position, Rotation Rotation, Option<Parent> Parent) PlaceOf(WorldEntity entity) =>
+        entity switch
+        {
+            ShipPartEntity { Attachment: { } attachment } => On(attachment.Parent, attachment.OnParent),
+            PlayerEntity { Footing: { } footing } => On(footing.Ship, footing.Place),
+            MountedEntity { Anchor: { } anchor } mounted => On(anchor, mounted.Mount.OnParent),
+            _ => (entity.Position, entity.Rotation, new Option<Parent>()),
+        };
+
+    private static (WorldPosition Position, Rotation Rotation, Option<Parent> Parent) On(WorldEntity parent, LocalPlace place) =>
+        (WorldPosition.Origin + place.Position, place.Rotation, new Parent(parent.Id.ToGame(), Origin));
 }

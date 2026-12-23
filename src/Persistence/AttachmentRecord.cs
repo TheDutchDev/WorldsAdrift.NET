@@ -1,4 +1,3 @@
-using WorldsAdrift.Domain.Items;
 using WorldsAdrift.Domain.Ships;
 using WorldsAdrift.Domain.World.Ships;
 
@@ -12,6 +11,6 @@ internal sealed record AttachmentRecord(ShipPartRecord Part, int? Parent, LocalP
         LocalPlaceRecord.From(attachment.OnParent),
         LocalPlaceRecord.From(attachment.OnShip));
 
-    public StoredAttachment ToAttachment(IItemCatalog items, IShipPartCatalog parts) =>
+    public StoredAttachment ToAttachment(ItemReader items, IShipPartCatalog parts) =>
         new(Part.ToPart(items, parts), Parent, OnParent.ToPlace(), OnShip.ToPlace());
 }

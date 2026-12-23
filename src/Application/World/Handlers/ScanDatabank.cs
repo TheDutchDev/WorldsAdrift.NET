@@ -19,12 +19,13 @@ public sealed class ScanDatabank(WorldStage stage, IScannerProtocol protocol, IK
 
     private ScanReport Learn(PlayerEntity player, DatabankEntity databank)
     {
-        if (!player.Knowledge.Learn(databank.Databank, options.KnowledgePerDatabank))
+        int knowledge = databank.Island.Island.KnowledgePerDatabank * options.KnowledgeMultiplier;
+        if (!player.Knowledge.Learn(databank.Databank, knowledge))
         {
             return new ScanReport(databank.Describe(), ScanOutcome.AlreadyKnown);
         }
 
         repository.Save(player.Character.Uid, player.Knowledge);
-        return new ScanReport(databank.Describe(), ScanOutcome.Learned, options.KnowledgePerDatabank);
+        return new ScanReport(databank.Describe(), ScanOutcome.Learned, knowledge);
     }
 }

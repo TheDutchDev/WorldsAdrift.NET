@@ -15,26 +15,40 @@
       {
         "component": "Casing",
         "material": "Wood/Metal",
-        "amount": 130,
-        "icon": "item_wood_or_metal_large"
+        "icon": "item_wood_or_metal_large",
+        "stats": [
+          "hpStat",
+          "power",
+          "boost"
+        ]
       },
       {
         "component": "Mechanical Internals",
         "material": "Metal",
-        "amount": 54,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "power",
+          "fuelEfficiency"
+        ]
       },
       {
         "component": "Combustion Internals",
         "material": "Metal",
-        "amount": 64,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "power",
+          "fuelEfficiency",
+          "overheatLimit"
+        ]
       },
       {
         "component": "Propeller",
         "material": "Wood/Metal",
-        "amount": 90,
-        "icon": "item_wood_or_metal_large"
+        "icon": "item_wood_or_metal_large",
+        "stats": [
+          "boost",
+          "overheatLimit"
+        ]
       }
     ],
     "modules": {
@@ -58,18 +72,37 @@
       ]
     },
     "firstNames": [
-      "Piped",
-      "Squareframe",
-      "Scrapheap",
-      "Boxpile"
+      {
+        "name": "Piped",
+        "bestStats": [
+          "boost"
+        ],
+        "isWooden": true
+      },
+      {
+        "name": "Squareframe",
+        "bestStats": [
+          "hpStat"
+        ],
+        "isWooden": true
+      },
+      {
+        "name": "Scrapheap",
+        "bestStats": [
+          "fuelEfficiency",
+          "overheatLimit"
+        ]
+      },
+      {
+        "name": "Boxpile",
+        "bestStats": [
+          "power"
+        ],
+        "isWooden": true
+      }
     ],
-    "lastNames": [
-      "Rustbucket",
-      "Crudbait",
-      "Smokie",
-      "Steamer",
-      "Populus"
-    ]
+    "points": 75,
+    "namePattern": "{casing} {engineMount} {enginePropeller}{number}"
   },
   {
     "part": "modularWing",
@@ -85,20 +118,27 @@
       {
         "component": "Casing",
         "material": "Wood/Metal",
-        "amount": 100,
-        "icon": "item_wood_or_metal_large"
+        "icon": "item_wood_or_metal_large",
+        "stats": [
+          "hpStat",
+          "power"
+        ]
       },
       {
         "component": "Aileron",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "power"
+        ]
       },
       {
         "component": "Mechanical Internals",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "airBrake"
+        ]
       }
     ],
     "modules": {
@@ -138,14 +178,37 @@
       ]
     },
     "firstNames": [
-      "Strapped",
-      "Barndoor",
-      "Hatchflap"
+      {
+        "name": "Barndoor",
+        "bestStats": [
+          "hpStat"
+        ],
+        "isWooden": true
+      },
+      {
+        "name": "Driftwood",
+        "bestStats": [
+          "hpStat"
+        ],
+        "isWooden": true
+      },
+      {
+        "name": "Hatchflap",
+        "bestStats": [
+          "airBrake"
+        ],
+        "isWooden": true
+      },
+      {
+        "name": "Strapped",
+        "bestStats": [
+          "power"
+        ],
+        "isWooden": true
+      }
     ],
-    "lastNames": [
-      "Fin",
-      "Board"
-    ]
+    "points": 45,
+    "namePattern": "{casing} {wingTip} {wingAileron}{wingBracket}{wingAileron+}"
   },
   {
     "part": "modularCannon",
@@ -155,6 +218,7 @@
     "stats": [
       "hpStat",
       "range",
+      "frag",
       "rateOfFire",
       "overheatLimit"
     ],
@@ -162,26 +226,36 @@
       {
         "component": "Casing",
         "material": "Metal",
-        "amount": 120,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "hpStat",
+          "range"
+        ]
       },
       {
         "component": "Barrel",
         "material": "Metal",
-        "amount": 80,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "range"
+        ]
       },
       {
         "component": "Ammo Loader",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "frag",
+          "overheatLimit"
+        ]
       },
       {
         "component": "Firing Mechanism",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "rateOfFire"
+        ]
       }
     ],
     "modules": {
@@ -225,15 +299,44 @@
       ]
     },
     "firstNames": [
-      "Makeshift",
-      "Patched",
-      "Rusty"
+      {
+        "name": "Barrel"
+      },
+      {
+        "name": "Bonebare"
+      },
+      {
+        "name": "Bucket"
+      },
+      {
+        "name": "Tube"
+      }
     ],
-    "lastNames": [
-      "Mortar",
-      "Howitzer",
-      "Bombard"
-    ]
+    "points": 75,
+    "namePattern": "{casing} \"{barrel}\" {base}{ammoBox}-{number}",
+    "words": {
+      "barrel": [
+        "Desolator",
+        "Hunter",
+        "Leveller",
+        "Peacemaker",
+        "Scorpion",
+        "Shooter",
+        "Stinger"
+      ],
+      "base": [
+        "A",
+        "B",
+        "F"
+      ],
+      "ammoBox": [
+        "C",
+        "D",
+        "G",
+        "K",
+        "Q"
+      ]
+    }
   },
   {
     "part": "modularSwivelGun",
@@ -251,26 +354,36 @@
       {
         "component": "Casing",
         "material": "Metal",
-        "amount": 60,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "hpStat",
+          "range"
+        ]
       },
       {
         "component": "Barrel",
         "material": "Metal",
-        "amount": 50,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "range"
+        ]
       },
       {
         "component": "Ammo Loader",
         "material": "Metal",
-        "amount": 30,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "choke",
+          "overheatLimit"
+        ]
       },
       {
         "component": "Firing Mechanism",
         "material": "Metal",
-        "amount": 30,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "rateOfFire"
+        ]
       }
     ],
     "modules": {
@@ -309,15 +422,35 @@
       ]
     },
     "firstNames": [
-      "Makeshift",
-      "Patched",
-      "Rusty"
+      {
+        "name": "Makeshift"
+      },
+      {
+        "name": "Patched"
+      },
+      {
+        "name": "Rusty"
+      }
     ],
-    "lastNames": [
-      "Repeater",
-      "Scattergun",
-      "Rotary"
-    ]
+    "points": 75,
+    "namePattern": "{casing} {model} {letter}{number}",
+    "words": {
+      "model": [
+        "Repeater",
+        "Scattergun",
+        "Rotary"
+      ],
+      "letter": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    }
   },
   {
     "part": "modularEngine",
@@ -335,26 +468,40 @@
       {
         "component": "Casing",
         "material": "Wood/Metal",
-        "amount": 130,
-        "icon": "item_wood_or_metal_large"
+        "icon": "item_wood_or_metal_large",
+        "stats": [
+          "hpStat",
+          "power",
+          "boost"
+        ]
       },
       {
         "component": "Mechanical Internals",
         "material": "Metal",
-        "amount": 54,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "power",
+          "fuelEfficiency"
+        ]
       },
       {
         "component": "Combustion Internals",
         "material": "Metal",
-        "amount": 64,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "power",
+          "fuelEfficiency",
+          "overheatLimit"
+        ]
       },
       {
         "component": "Propeller",
         "material": "Wood/Metal",
-        "amount": 90,
-        "icon": "item_wood_or_metal_large"
+        "icon": "item_wood_or_metal_large",
+        "stats": [
+          "boost",
+          "overheatLimit"
+        ]
       }
     ],
     "modules": {
@@ -381,19 +528,65 @@
       ]
     },
     "firstNames": [
-      "Spinshaft",
-      "Trishell",
-      "Reliant",
-      "Ventilated",
-      "Spark"
+      {
+        "name": "Spinshaft",
+        "bestStats": [
+          "boost"
+        ],
+        "isWooden": true
+      },
+      {
+        "name": "Trishell",
+        "bestStats": [
+          "hpStat"
+        ],
+        "isWooden": true
+      },
+      {
+        "name": "Reliant",
+        "bestStats": [
+          "fuelEfficiency"
+        ],
+        "isWooden": true
+      },
+      {
+        "name": "Ventilated",
+        "bestStats": [
+          "overheatLimit"
+        ],
+        "isWooden": true
+      },
+      {
+        "name": "Spark",
+        "bestStats": [
+          "power"
+        ],
+        "isWooden": true
+      }
     ],
-    "lastNames": [
-      "Smokie",
-      "Cranker",
-      "Workhorse",
-      "Populus",
-      "Rival"
-    ]
+    "points": 100,
+    "namePattern": "{casing} {engineMount} {enginePropeller}{number}",
+    "jetModules": {
+      "Head": [
+        "Engine_Head_Turbine_001",
+        "Engine_Head_Turbine_002",
+        "Engine_Head_Turbine_003"
+      ],
+      "Prop": [
+        "Engine_Propeller_Turbine_001",
+        "Engine_Propeller_Turbine_002",
+        "Engine_Propeller_Turbine_003",
+        "Engine_Propeller_Turbine_004",
+        "Engine_Propeller_Turbine_005",
+        "Engine_Propeller_Turbine_006",
+        "Engine_Propeller_Turbine_007",
+        "Engine_Propeller_Turbine_008",
+        "Engine_Propeller_Turbine_009",
+        "Engine_Propeller_Turbine_010",
+        "Engine_Propeller_Turbine_011",
+        "Engine_Propeller_Turbine_012"
+      ]
+    }
   },
   {
     "part": "modularWing",
@@ -409,20 +602,27 @@
       {
         "component": "Casing",
         "material": "Wood/Metal",
-        "amount": 100,
-        "icon": "item_wood_or_metal_large"
+        "icon": "item_wood_or_metal_large",
+        "stats": [
+          "hpStat",
+          "power"
+        ]
       },
       {
         "component": "Aileron",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "power"
+        ]
       },
       {
         "component": "Mechanical Internals",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "airBrake"
+        ]
       }
     ],
     "modules": {
@@ -462,13 +662,51 @@
       ]
     },
     "firstNames": [
-      "Streamlined",
-      "Rotator"
+      {
+        "name": "Consolidated",
+        "bestStats": [
+          "hpStat"
+        ],
+        "isWooden": true
+      },
+      {
+        "name": "Feather",
+        "bestStats": [
+          "power"
+        ],
+        "isWooden": true
+      },
+      {
+        "name": "Hinged",
+        "bestStats": [
+          "airBrake"
+        ],
+        "isWooden": true
+      },
+      {
+        "name": "Reinforced",
+        "bestStats": [
+          "hpStat"
+        ],
+        "isWooden": true
+      },
+      {
+        "name": "Rotator",
+        "bestStats": [
+          "airBrake"
+        ],
+        "isWooden": true
+      },
+      {
+        "name": "Streamlined",
+        "bestStats": [
+          "power"
+        ],
+        "isWooden": true
+      }
     ],
-    "lastNames": [
-      "Drifter",
-      "Fin"
-    ]
+    "points": 60,
+    "namePattern": "{casing} {wingTip} {wingAileron}{wingBracket}{wingAileron+}"
   },
   {
     "part": "modularCannon",
@@ -478,6 +716,7 @@
     "stats": [
       "hpStat",
       "range",
+      "frag",
       "rateOfFire",
       "overheatLimit"
     ],
@@ -485,26 +724,36 @@
       {
         "component": "Casing",
         "material": "Metal",
-        "amount": 120,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "hpStat",
+          "range"
+        ]
       },
       {
         "component": "Barrel",
         "material": "Metal",
-        "amount": 80,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "range"
+        ]
       },
       {
         "component": "Ammo Loader",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "frag",
+          "overheatLimit"
+        ]
       },
       {
         "component": "Firing Mechanism",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "rateOfFire"
+        ]
       }
     ],
     "modules": {
@@ -549,14 +798,44 @@
       ]
     },
     "firstNames": [
-      "Sturdy",
-      "Tempered"
+      {
+        "name": "Bracebox"
+      },
+      {
+        "name": "Machine"
+      },
+      {
+        "name": "Needleframe"
+      },
+      {
+        "name": "Trunkmaw"
+      }
     ],
-    "lastNames": [
-      "Mortar",
-      "Howitzer",
-      "Bombard"
-    ]
+    "points": 100,
+    "namePattern": "{casing} \"{barrel}\" {base}{ammoBox}-{number}",
+    "words": {
+      "barrel": [
+        "Desolator",
+        "Hunter",
+        "Leveller",
+        "Peacemaker",
+        "Scorpion",
+        "Shooter",
+        "Stinger"
+      ],
+      "base": [
+        "A",
+        "B",
+        "F"
+      ],
+      "ammoBox": [
+        "C",
+        "D",
+        "G",
+        "K",
+        "Q"
+      ]
+    }
   },
   {
     "part": "modularSwivelGun",
@@ -574,26 +853,36 @@
       {
         "component": "Casing",
         "material": "Metal",
-        "amount": 60,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "hpStat",
+          "range"
+        ]
       },
       {
         "component": "Barrel",
         "material": "Metal",
-        "amount": 50,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "range"
+        ]
       },
       {
         "component": "Ammo Loader",
         "material": "Metal",
-        "amount": 30,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "choke",
+          "overheatLimit"
+        ]
       },
       {
         "component": "Firing Mechanism",
         "material": "Metal",
-        "amount": 30,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "rateOfFire"
+        ]
       }
     ],
     "modules": {
@@ -632,14 +921,32 @@
       ]
     },
     "firstNames": [
-      "Sturdy",
-      "Tempered"
+      {
+        "name": "Sturdy"
+      },
+      {
+        "name": "Tempered"
+      }
     ],
-    "lastNames": [
-      "Repeater",
-      "Scattergun",
-      "Rotary"
-    ]
+    "points": 100,
+    "namePattern": "{casing} {model} {letter}{number}",
+    "words": {
+      "model": [
+        "Repeater",
+        "Scattergun",
+        "Rotary"
+      ],
+      "letter": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    }
   },
   {
     "part": "modularEngine",
@@ -657,33 +964,46 @@
       {
         "component": "Casing",
         "material": "Metal",
-        "amount": 130,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "hpStat",
+          "power",
+          "boost"
+        ]
       },
       {
         "component": "Mechanical Internals",
         "material": "Metal",
-        "amount": 54,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "power",
+          "fuelEfficiency"
+        ]
       },
       {
         "component": "Combustion Internals",
         "material": "Metal",
-        "amount": 64,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "power",
+          "fuelEfficiency",
+          "overheatLimit"
+        ]
       },
       {
         "component": "Propeller",
         "material": "Metal",
-        "amount": 90,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "boost",
+          "overheatLimit"
+        ]
       }
     ],
     "modules": {
       "Body": [
         "Engine_Body_017",
         "Engine_Body_018",
-        "Engine_Body_019",
         "Engine_Body_020",
         "Engine_Body_021",
         "Engine_Body_022",
@@ -701,16 +1021,55 @@
       ]
     },
     "firstNames": [
-      "Dervish",
-      "Pinnacle",
-      "Iceberg",
-      "Stallion"
+      {
+        "name": "Dervish",
+        "bestStats": [
+          "boost"
+        ]
+      },
+      {
+        "name": "Pinnacle",
+        "bestStats": [
+          "hpStat"
+        ]
+      },
+      {
+        "name": "Iceberg",
+        "bestStats": [
+          "fuelEfficiency",
+          "overheatLimit"
+        ]
+      },
+      {
+        "name": "Stallion",
+        "bestStats": [
+          "power"
+        ]
+      }
     ],
-    "lastNames": [
-      "Pacesetter",
-      "Cyclone",
-      "Tornado"
-    ]
+    "points": 135,
+    "namePattern": "{casing} {engineMount} {enginePropeller}{number}",
+    "jetModules": {
+      "Head": [
+        "Engine_Head_Turbine_001",
+        "Engine_Head_Turbine_002",
+        "Engine_Head_Turbine_003"
+      ],
+      "Prop": [
+        "Engine_Propeller_Turbine_001",
+        "Engine_Propeller_Turbine_002",
+        "Engine_Propeller_Turbine_003",
+        "Engine_Propeller_Turbine_004",
+        "Engine_Propeller_Turbine_005",
+        "Engine_Propeller_Turbine_006",
+        "Engine_Propeller_Turbine_007",
+        "Engine_Propeller_Turbine_008",
+        "Engine_Propeller_Turbine_009",
+        "Engine_Propeller_Turbine_010",
+        "Engine_Propeller_Turbine_011",
+        "Engine_Propeller_Turbine_012"
+      ]
+    }
   },
   {
     "part": "modularWing",
@@ -726,20 +1085,27 @@
       {
         "component": "Casing",
         "material": "Metal",
-        "amount": 100,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "hpStat",
+          "power"
+        ]
       },
       {
         "component": "Aileron",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "power"
+        ]
       },
       {
         "component": "Mechanical Internals",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "airBrake"
+        ]
       }
     ],
     "modules": {
@@ -779,14 +1145,44 @@
       ]
     },
     "firstNames": [
-      "Dynamo",
-      "Condor",
-      "Comet"
+      {
+        "name": "Ceres",
+        "bestStats": [
+          "power"
+        ],
+        "isWooden": false
+      },
+      {
+        "name": "Comet",
+        "bestStats": [
+          "power"
+        ],
+        "isWooden": false
+      },
+      {
+        "name": "Condor",
+        "bestStats": [
+          "hpStat"
+        ],
+        "isWooden": false
+      },
+      {
+        "name": "Dynamo",
+        "bestStats": [
+          "airBrake"
+        ],
+        "isWooden": false
+      },
+      {
+        "name": "Falcon",
+        "bestStats": [
+          "airBrake"
+        ],
+        "isWooden": false
+      }
     ],
-    "lastNames": [
-      "Traveller",
-      "Navigator"
-    ]
+    "points": 80,
+    "namePattern": "{casing} {wingTip} {wingAileron}{wingBracket}{wingAileron+}"
   },
   {
     "part": "modularCannon",
@@ -796,6 +1192,7 @@
     "stats": [
       "hpStat",
       "range",
+      "frag",
       "rateOfFire",
       "overheatLimit"
     ],
@@ -803,26 +1200,36 @@
       {
         "component": "Casing",
         "material": "Metal",
-        "amount": 120,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "hpStat",
+          "range"
+        ]
       },
       {
         "component": "Barrel",
         "material": "Metal",
-        "amount": 80,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "range"
+        ]
       },
       {
         "component": "Ammo Loader",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "frag",
+          "overheatLimit"
+        ]
       },
       {
         "component": "Firing Mechanism",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "rateOfFire"
+        ]
       }
     ],
     "modules": {
@@ -866,14 +1273,47 @@
       ]
     },
     "firstNames": [
-      "Thunder",
-      "Iron"
+      {
+        "name": "Banshee"
+      },
+      {
+        "name": "Comet"
+      },
+      {
+        "name": "Narwhal"
+      },
+      {
+        "name": "Stonehide"
+      }
     ],
-    "lastNames": [
-      "Mortar",
-      "Howitzer",
-      "Bombard"
-    ]
+    "points": 135,
+    "namePattern": "{casing} \"{barrel}\" {base}{ammoBox}-{number}",
+    "words": {
+      "barrel": [
+        "Desolator",
+        "Hunter",
+        "Leveller",
+        "Peacemaker",
+        "Scorpion",
+        "Shooter",
+        "Stinger"
+      ],
+      "base": [
+        "H",
+        "M",
+        "N",
+        "X",
+        "Z"
+      ],
+      "ammoBox": [
+        "AB",
+        "CD",
+        "LS",
+        "PR",
+        "RC",
+        "ST"
+      ]
+    }
   },
   {
     "part": "modularSwivelGun",
@@ -891,26 +1331,36 @@
       {
         "component": "Casing",
         "material": "Metal",
-        "amount": 60,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "hpStat",
+          "range"
+        ]
       },
       {
         "component": "Barrel",
         "material": "Metal",
-        "amount": 50,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "range"
+        ]
       },
       {
         "component": "Ammo Loader",
         "material": "Metal",
-        "amount": 30,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "choke",
+          "overheatLimit"
+        ]
       },
       {
         "component": "Firing Mechanism",
         "material": "Metal",
-        "amount": 30,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "rateOfFire"
+        ]
       }
     ],
     "modules": {
@@ -949,14 +1399,32 @@
       ]
     },
     "firstNames": [
-      "Thunder",
-      "Iron"
+      {
+        "name": "Thunder"
+      },
+      {
+        "name": "Iron"
+      }
     ],
-    "lastNames": [
-      "Repeater",
-      "Scattergun",
-      "Rotary"
-    ]
+    "points": 135,
+    "namePattern": "{casing} {model} {letter}{number}",
+    "words": {
+      "model": [
+        "Repeater",
+        "Scattergun",
+        "Rotary"
+      ],
+      "letter": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    }
   },
   {
     "part": "modularEngine",
@@ -974,26 +1442,40 @@
       {
         "component": "Casing",
         "material": "Metal",
-        "amount": 130,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "hpStat",
+          "power",
+          "boost"
+        ]
       },
       {
         "component": "Mechanical Internals",
         "material": "Metal",
-        "amount": 54,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "power",
+          "fuelEfficiency"
+        ]
       },
       {
         "component": "Combustion Internals",
         "material": "Metal",
-        "amount": 64,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "power",
+          "fuelEfficiency",
+          "overheatLimit"
+        ]
       },
       {
         "component": "Propeller",
         "material": "Metal",
-        "amount": 90,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "boost",
+          "overheatLimit"
+        ]
       }
     ],
     "modules": {
@@ -1010,27 +1492,63 @@
       "Head": [
         "Engine_Head_012",
         "Engine_Head_013",
-        "Engine_Head_014",
-        "Engine_Head_015"
+        "Engine_Head_014"
       ],
       "Prop": [
         "Engine_Propeller_008",
-        "Engine_Propeller_009",
-        "Engine_Propeller_010"
+        "Engine_Propeller_009"
       ]
     },
     "firstNames": [
-      "Godfellow",
-      "Apotheus",
-      "Sunstream",
-      "Ironforge"
+      {
+        "name": "Godfellow",
+        "bestStats": [
+          "boost"
+        ]
+      },
+      {
+        "name": "Apotheus",
+        "bestStats": [
+          "hpStat"
+        ]
+      },
+      {
+        "name": "Sunstream",
+        "bestStats": [
+          "fuelEfficiency",
+          "overheatLimit"
+        ]
+      },
+      {
+        "name": "Ironforge",
+        "bestStats": [
+          "power"
+        ]
+      }
     ],
-    "lastNames": [
-      "Tornado",
-      "Hurricane",
-      "Elite",
-      "Supreme"
-    ]
+    "jetModules": {
+      "Head": [
+        "Engine_Head_Turbine_001",
+        "Engine_Head_Turbine_002",
+        "Engine_Head_Turbine_003"
+      ],
+      "Prop": [
+        "Engine_Propeller_Turbine_001",
+        "Engine_Propeller_Turbine_002",
+        "Engine_Propeller_Turbine_003",
+        "Engine_Propeller_Turbine_004",
+        "Engine_Propeller_Turbine_005",
+        "Engine_Propeller_Turbine_006",
+        "Engine_Propeller_Turbine_007",
+        "Engine_Propeller_Turbine_008",
+        "Engine_Propeller_Turbine_009",
+        "Engine_Propeller_Turbine_010",
+        "Engine_Propeller_Turbine_011",
+        "Engine_Propeller_Turbine_012"
+      ]
+    },
+    "points": 180,
+    "namePattern": "{casing} {engineMount} {enginePropeller}{number}"
   },
   {
     "part": "modularWing",
@@ -1046,20 +1564,27 @@
       {
         "component": "Casing",
         "material": "Metal",
-        "amount": 100,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "hpStat",
+          "power"
+        ]
       },
       {
         "component": "Aileron",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "power"
+        ]
       },
       {
         "component": "Mechanical Internals",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "airBrake"
+        ]
       }
     ],
     "modules": {
@@ -1099,13 +1624,44 @@
       ]
     },
     "firstNames": [
-      "Roc",
-      "Aether"
+      {
+        "name": "Aether",
+        "bestStats": [
+          "power"
+        ],
+        "isWooden": false
+      },
+      {
+        "name": "Celestius",
+        "bestStats": [
+          "hpStat"
+        ],
+        "isWooden": false
+      },
+      {
+        "name": "Cloudline",
+        "bestStats": [
+          "airBrake"
+        ],
+        "isWooden": false
+      },
+      {
+        "name": "Empyr",
+        "bestStats": [
+          "airBrake"
+        ],
+        "isWooden": false
+      },
+      {
+        "name": "Roc",
+        "bestStats": [
+          "hpStat"
+        ],
+        "isWooden": false
+      }
     ],
-    "lastNames": [
-      "Aviator",
-      "Navigator"
-    ]
+    "points": 110,
+    "namePattern": "{casing} {wingTip} {wingAileron}{wingBracket}{wingAileron+}"
   },
   {
     "part": "modularCannon",
@@ -1115,6 +1671,7 @@
     "stats": [
       "hpStat",
       "range",
+      "frag",
       "rateOfFire",
       "overheatLimit"
     ],
@@ -1122,26 +1679,36 @@
       {
         "component": "Casing",
         "material": "Metal",
-        "amount": 120,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "hpStat",
+          "range"
+        ]
       },
       {
         "component": "Barrel",
         "material": "Metal",
-        "amount": 80,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "range"
+        ]
       },
       {
         "component": "Ammo Loader",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "frag",
+          "overheatLimit"
+        ]
       },
       {
         "component": "Firing Mechanism",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "rateOfFire"
+        ]
       }
     ],
     "modules": {
@@ -1186,14 +1753,50 @@
       ]
     },
     "firstNames": [
-      "Tempest",
-      "Dread"
+      {
+        "name": "Aurora"
+      },
+      {
+        "name": "Leviathan"
+      },
+      {
+        "name": "Nemesis"
+      },
+      {
+        "name": "Supernova"
+      },
+      {
+        "name": "Titan"
+      }
     ],
-    "lastNames": [
-      "Mortar",
-      "Howitzer",
-      "Bombard"
-    ]
+    "points": 180,
+    "namePattern": "{casing} \"{barrel}\" {base}{ammoBox}-{number}",
+    "words": {
+      "barrel": [
+        "Desolator",
+        "Hunter",
+        "Leveller",
+        "Peacemaker",
+        "Scorpion",
+        "Shooter",
+        "Stinger"
+      ],
+      "base": [
+        "H",
+        "M",
+        "N",
+        "X",
+        "Z"
+      ],
+      "ammoBox": [
+        "AB",
+        "CD",
+        "LS",
+        "PR",
+        "RC",
+        "ST"
+      ]
+    }
   },
   {
     "part": "modularSwivelGun",
@@ -1211,26 +1814,36 @@
       {
         "component": "Casing",
         "material": "Metal",
-        "amount": 60,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "hpStat",
+          "range"
+        ]
       },
       {
         "component": "Barrel",
         "material": "Metal",
-        "amount": 50,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "range"
+        ]
       },
       {
         "component": "Ammo Loader",
         "material": "Metal",
-        "amount": 30,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "choke",
+          "overheatLimit"
+        ]
       },
       {
         "component": "Firing Mechanism",
         "material": "Metal",
-        "amount": 30,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "rateOfFire"
+        ]
       }
     ],
     "modules": {
@@ -1269,14 +1882,32 @@
       ]
     },
     "firstNames": [
-      "Tempest",
-      "Dread"
+      {
+        "name": "Tempest"
+      },
+      {
+        "name": "Dread"
+      }
     ],
-    "lastNames": [
-      "Repeater",
-      "Scattergun",
-      "Rotary"
-    ]
+    "points": 180,
+    "namePattern": "{casing} {model} {letter}{number}",
+    "words": {
+      "model": [
+        "Repeater",
+        "Scattergun",
+        "Rotary"
+      ],
+      "letter": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    }
   },
   {
     "part": "modularEngine",
@@ -1294,26 +1925,33 @@
       {
         "component": "Casing",
         "material": "Metal",
-        "amount": 130,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "hpStat",
+          "power",
+          "boost"
+        ]
       },
       {
-        "component": "Mechanical Internals",
-        "material": "Metal",
-        "amount": 54,
-        "icon": "metals/Metal_Iron"
+        "component": "Atlas Compressor",
+        "material": "atlasCompressor",
+        "amount": 1,
+        "icon": "atlas_compressor"
       },
       {
-        "component": "Combustion Internals",
-        "material": "Metal",
-        "amount": 64,
-        "icon": "metals/Metal_Iron"
+        "component": "Atlas Injector",
+        "material": "atlasInjector",
+        "amount": 1,
+        "icon": "atlas_injector"
       },
       {
         "component": "Propeller",
         "material": "Metal",
-        "amount": 90,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "boost",
+          "overheatLimit"
+        ]
       }
     ],
     "modules": {
@@ -1348,15 +1986,336 @@
       ]
     },
     "firstNames": [
-      "Godfellow",
-      "Apotheus",
-      "Sunstream",
-      "Ironforge"
+      {
+        "name": "Godfellow",
+        "bestStats": [
+          "boost"
+        ]
+      },
+      {
+        "name": "Apotheus",
+        "bestStats": [
+          "hpStat"
+        ]
+      },
+      {
+        "name": "Sunstream",
+        "bestStats": [
+          "fuelEfficiency",
+          "overheatLimit"
+        ]
+      },
+      {
+        "name": "Ironforge",
+        "bestStats": [
+          "power"
+        ]
+      }
     ],
-    "lastNames": [
-      "Cloudchaser",
-      "Starcaster"
-    ]
+    "models": [
+      {
+        "name": "Godfellow Cloudchaser Z1",
+        "modules": {
+          "Body": "Engine_Body_032",
+          "Head": "Engine_Head_Turbine_001",
+          "Prop": "Engine_Propeller_Turbine_001"
+        },
+        "stats": {
+          "hpStat": 41,
+          "power": 57,
+          "boost": 76,
+          "fuelEfficiency": 52,
+          "overheatLimit": 68
+        }
+      },
+      {
+        "name": "Godfellow Starcaster Z2",
+        "modules": {
+          "Body": "Engine_Body_033",
+          "Head": "Engine_Head_Turbine_002",
+          "Prop": "Engine_Propeller_Turbine_008"
+        },
+        "stats": {
+          "hpStat": 58,
+          "power": 62,
+          "boost": 91,
+          "fuelEfficiency": 38,
+          "overheatLimit": 40
+        }
+      },
+      {
+        "name": "Godfellow Starcaster Z3",
+        "modules": {
+          "Body": "Engine_Body_034",
+          "Head": "Engine_Head_Turbine_003",
+          "Prop": "Engine_Propeller_Turbine_003"
+        },
+        "stats": {
+          "hpStat": 60,
+          "power": 62,
+          "boost": 86,
+          "fuelEfficiency": 44,
+          "overheatLimit": 52
+        }
+      },
+      {
+        "name": "Godfellow Cloudchaser Z4",
+        "modules": {
+          "Body": "Engine_Body_035",
+          "Head": "Engine_Head_Turbine_001",
+          "Prop": "Engine_Propeller_Turbine_010"
+        },
+        "stats": {
+          "hpStat": 59,
+          "power": 54,
+          "boost": 82,
+          "fuelEfficiency": 63,
+          "overheatLimit": 57
+        }
+      },
+      {
+        "name": "Godfellow Cloudchaser Z5",
+        "modules": {
+          "Body": "Engine_Body_036",
+          "Head": "Engine_Head_Turbine_002",
+          "Prop": "Engine_Propeller_Turbine_005"
+        },
+        "stats": {
+          "hpStat": 68,
+          "power": 54,
+          "boost": 82,
+          "fuelEfficiency": 44,
+          "overheatLimit": 38
+        }
+      },
+      {
+        "name": "Apotheus Cloudchaser Z1",
+        "modules": {
+          "Body": "Engine_Body_037",
+          "Head": "Engine_Head_Turbine_003",
+          "Prop": "Engine_Propeller_Turbine_012"
+        },
+        "stats": {
+          "hpStat": 76,
+          "power": 55,
+          "boost": 51,
+          "fuelEfficiency": 48,
+          "overheatLimit": 42
+        }
+      },
+      {
+        "name": "Apotheus Cloudchaser Z2",
+        "modules": {
+          "Body": "Engine_Body_038",
+          "Head": "Engine_Head_Turbine_001",
+          "Prop": "Engine_Propeller_Turbine_007"
+        },
+        "stats": {
+          "hpStat": 76,
+          "power": 53,
+          "boost": 46,
+          "fuelEfficiency": 68,
+          "overheatLimit": 47
+        }
+      },
+      {
+        "name": "Apotheus Cloudchaser Z3",
+        "modules": {
+          "Body": "Engine_Body_039",
+          "Head": "Engine_Head_Turbine_002",
+          "Prop": "Engine_Propeller_Turbine_002"
+        },
+        "stats": {
+          "hpStat": 84,
+          "power": 56,
+          "boost": 40,
+          "fuelEfficiency": 53,
+          "overheatLimit": 60
+        }
+      },
+      {
+        "name": "Apotheus Cloudchaser Z4",
+        "modules": {
+          "Body": "Engine_Body_032",
+          "Head": "Engine_Head_Turbine_003",
+          "Prop": "Engine_Propeller_Turbine_009"
+        },
+        "stats": {
+          "hpStat": 80,
+          "power": 55,
+          "boost": 42,
+          "fuelEfficiency": 42,
+          "overheatLimit": 57
+        }
+      },
+      {
+        "name": "Apotheus Starcaster Z5",
+        "modules": {
+          "Body": "Engine_Body_033",
+          "Head": "Engine_Head_Turbine_001",
+          "Prop": "Engine_Propeller_Turbine_004"
+        },
+        "stats": {
+          "hpStat": 82,
+          "power": 68,
+          "boost": 46,
+          "fuelEfficiency": 39,
+          "overheatLimit": 35
+        }
+      },
+      {
+        "name": "Sunstream Starcaster Z1",
+        "modules": {
+          "Body": "Engine_Body_034",
+          "Head": "Engine_Head_Turbine_002",
+          "Prop": "Engine_Propeller_Turbine_011"
+        },
+        "stats": {
+          "hpStat": 59,
+          "power": 61,
+          "boost": 43,
+          "fuelEfficiency": 76,
+          "overheatLimit": 39
+        }
+      },
+      {
+        "name": "Sunstream Cloudchaser Z2",
+        "modules": {
+          "Body": "Engine_Body_035",
+          "Head": "Engine_Head_Turbine_003",
+          "Prop": "Engine_Propeller_Turbine_006"
+        },
+        "stats": {
+          "hpStat": 52,
+          "power": 57,
+          "boost": 61,
+          "fuelEfficiency": 65,
+          "overheatLimit": 79
+        }
+      },
+      {
+        "name": "Sunstream Starcaster Z3",
+        "modules": {
+          "Body": "Engine_Body_036",
+          "Head": "Engine_Head_Turbine_001",
+          "Prop": "Engine_Propeller_Turbine_001"
+        },
+        "stats": {
+          "hpStat": 61,
+          "power": 70,
+          "boost": 53,
+          "fuelEfficiency": 79,
+          "overheatLimit": 36
+        }
+      },
+      {
+        "name": "Sunstream Cloudchaser Z4",
+        "modules": {
+          "Body": "Engine_Body_037",
+          "Head": "Engine_Head_Turbine_002",
+          "Prop": "Engine_Propeller_Turbine_008"
+        },
+        "stats": {
+          "hpStat": 37,
+          "power": 53,
+          "boost": 48,
+          "fuelEfficiency": 37,
+          "overheatLimit": 76
+        }
+      },
+      {
+        "name": "Sunstream Cloudchaser Z5",
+        "modules": {
+          "Body": "Engine_Body_038",
+          "Head": "Engine_Head_Turbine_003",
+          "Prop": "Engine_Propeller_Turbine_003"
+        },
+        "stats": {
+          "hpStat": 44,
+          "power": 57,
+          "boost": 64,
+          "fuelEfficiency": 76,
+          "overheatLimit": 32
+        }
+      },
+      {
+        "name": "Ironforge Starcaster Z1",
+        "modules": {
+          "Body": "Engine_Body_039",
+          "Head": "Engine_Head_Turbine_001",
+          "Prop": "Engine_Propeller_Turbine_010"
+        },
+        "stats": {
+          "hpStat": 65,
+          "power": 79,
+          "boost": 51,
+          "fuelEfficiency": 40,
+          "overheatLimit": 58
+        }
+      },
+      {
+        "name": "Ironforge Starcaster Z2",
+        "modules": {
+          "Body": "Engine_Body_032",
+          "Head": "Engine_Head_Turbine_002",
+          "Prop": "Engine_Propeller_Turbine_005"
+        },
+        "stats": {
+          "hpStat": 56,
+          "power": 79,
+          "boost": 45,
+          "fuelEfficiency": 47,
+          "overheatLimit": 44
+        }
+      },
+      {
+        "name": "Ironforge Starcaster Z3",
+        "modules": {
+          "Body": "Engine_Body_033",
+          "Head": "Engine_Head_Turbine_003",
+          "Prop": "Engine_Propeller_Turbine_012"
+        },
+        "stats": {
+          "hpStat": 51,
+          "power": 90,
+          "boost": 67,
+          "fuelEfficiency": 56,
+          "overheatLimit": 40
+        }
+      },
+      {
+        "name": "Ironforge Starcaster Z4",
+        "modules": {
+          "Body": "Engine_Body_034",
+          "Head": "Engine_Head_Turbine_001",
+          "Prop": "Engine_Propeller_Turbine_007"
+        },
+        "stats": {
+          "hpStat": 63,
+          "power": 79,
+          "boost": 43,
+          "fuelEfficiency": 44,
+          "overheatLimit": 51
+        }
+      },
+      {
+        "name": "Ironforge Starcaster Z5",
+        "modules": {
+          "Body": "Engine_Body_035",
+          "Head": "Engine_Head_Turbine_002",
+          "Prop": "Engine_Propeller_Turbine_002"
+        },
+        "stats": {
+          "hpStat": 50,
+          "power": 76,
+          "boost": 55,
+          "fuelEfficiency": 51,
+          "overheatLimit": 41
+        }
+      }
+    ],
+    "points": 300,
+    "namePattern": "{casing} {engineMount} {enginePropeller}{number}"
   },
   {
     "part": "modularWing",
@@ -1372,20 +2331,27 @@
       {
         "component": "Casing",
         "material": "Metal",
-        "amount": 100,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "hpStat",
+          "power"
+        ]
       },
       {
         "component": "Aileron",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "power"
+        ]
       },
       {
         "component": "Mechanical Internals",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "airBrake"
+        ]
       }
     ],
     "modules": {
@@ -1426,13 +2392,44 @@
       ]
     },
     "firstNames": [
-      "Roc",
-      "Aether"
+      {
+        "name": "Aether",
+        "bestStats": [
+          "power"
+        ],
+        "isWooden": false
+      },
+      {
+        "name": "Celestius",
+        "bestStats": [
+          "hpStat"
+        ],
+        "isWooden": false
+      },
+      {
+        "name": "Cloudline",
+        "bestStats": [
+          "airBrake"
+        ],
+        "isWooden": false
+      },
+      {
+        "name": "Empyr",
+        "bestStats": [
+          "airBrake"
+        ],
+        "isWooden": false
+      },
+      {
+        "name": "Roc",
+        "bestStats": [
+          "hpStat"
+        ],
+        "isWooden": false
+      }
     ],
-    "lastNames": [
-      "Aviator",
-      "Navigator"
-    ]
+    "points": 155,
+    "namePattern": "{casing} {wingTip} {wingAileron}{wingBracket}{wingAileron+}"
   },
   {
     "part": "modularCannon",
@@ -1442,6 +2439,7 @@
     "stats": [
       "hpStat",
       "range",
+      "frag",
       "rateOfFire",
       "overheatLimit"
     ],
@@ -1449,26 +2447,36 @@
       {
         "component": "Casing",
         "material": "Metal",
-        "amount": 120,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "hpStat",
+          "range"
+        ]
       },
       {
         "component": "Barrel",
         "material": "Metal",
-        "amount": 80,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "range"
+        ]
       },
       {
         "component": "Ammo Loader",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "frag",
+          "overheatLimit"
+        ]
       },
       {
         "component": "Firing Mechanism",
         "material": "Metal",
-        "amount": 40,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "rateOfFire"
+        ]
       }
     ],
     "modules": {
@@ -1513,14 +2521,50 @@
       ]
     },
     "firstNames": [
-      "Tempest",
-      "Dread"
+      {
+        "name": "Aurora"
+      },
+      {
+        "name": "Leviathan"
+      },
+      {
+        "name": "Nemesis"
+      },
+      {
+        "name": "Supernova"
+      },
+      {
+        "name": "Titan"
+      }
     ],
-    "lastNames": [
-      "Mortar",
-      "Howitzer",
-      "Bombard"
-    ]
+    "points": 235,
+    "namePattern": "{casing} \"{barrel}\" {base}{ammoBox}-{number}",
+    "words": {
+      "barrel": [
+        "Desolator",
+        "Hunter",
+        "Leveller",
+        "Peacemaker",
+        "Scorpion",
+        "Shooter",
+        "Stinger"
+      ],
+      "base": [
+        "H",
+        "M",
+        "N",
+        "X",
+        "Z"
+      ],
+      "ammoBox": [
+        "AB",
+        "CD",
+        "LS",
+        "PR",
+        "RC",
+        "ST"
+      ]
+    }
   },
   {
     "part": "modularSwivelGun",
@@ -1538,26 +2582,36 @@
       {
         "component": "Casing",
         "material": "Metal",
-        "amount": 60,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "hpStat",
+          "range"
+        ]
       },
       {
         "component": "Barrel",
         "material": "Metal",
-        "amount": 50,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "range"
+        ]
       },
       {
         "component": "Ammo Loader",
         "material": "Metal",
-        "amount": 30,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "choke",
+          "overheatLimit"
+        ]
       },
       {
         "component": "Firing Mechanism",
         "material": "Metal",
-        "amount": 30,
-        "icon": "metals/Metal_Iron"
+        "icon": "metals/Metal_Iron",
+        "stats": [
+          "rateOfFire"
+        ]
       }
     ],
     "modules": {
@@ -1596,13 +2650,31 @@
       ]
     },
     "firstNames": [
-      "Tempest",
-      "Dread"
+      {
+        "name": "Tempest"
+      },
+      {
+        "name": "Dread"
+      }
     ],
-    "lastNames": [
-      "Repeater",
-      "Scattergun",
-      "Rotary"
-    ]
+    "points": 235,
+    "namePattern": "{casing} {model} {letter}{number}",
+    "words": {
+      "model": [
+        "Repeater",
+        "Scattergun",
+        "Rotary"
+      ],
+      "letter": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    }
   }
 ]

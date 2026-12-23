@@ -12,16 +12,9 @@ namespace WorldsAdrift.GameSchema;
 
 internal sealed class KnowledgeProtocol : IKnowledgeProtocol
 {
-    public static Map<string, int> UsesOf(Knowledge knowledge)
-    {
-        Map<string, int> uses = [];
-        foreach ((string node, int count) in knowledge.NodeUses)
-        {
-            uses[node] = count;
-        }
+    public static Map<string, int> UsesOf(Knowledge knowledge) => ToClient(knowledge.NodeUses);
 
-        return uses;
-    }
+    public static Map<string, int> CipherSlotsOf(Knowledge knowledge) => ToClient(knowledge.Memory.CipherSlots);
 
     public IReadOnlyList<string> ReadSpending(ComponentPayload update) =>
         [.. ((KnowledgeClientState.Update)ComponentCodec.DeserializeUpdate(update.Id.Value, update.Data)).useNode.Select(use => use.id)];
@@ -33,7 +26,12 @@ internal sealed class KnowledgeProtocol : IKnowledgeProtocol
     public ComponentPayload DescribeSpending(Knowledge knowledge, SpendingOutcome outcome) => Payload.Of(new KnowledgeServerState.Update()
         .SetKnowledge(knowledge.Points)
         .SetKnowledgeNodeUses(UsesOf(knowledge))
+        .SetCipherSlotCounts(CipherSlotsOf(knowledge))
         .AddKnowledgeUseResponse(new KnowledgeUseResponse(ToClient(outcome))));
+
+    public ComponentPayload DescribePoints(Knowledge knowledge) => Payload.Of(new KnowledgeServerState.Update()
+        .SetKnowledge(knowledge.Points)
+        .SetLifetimeKnowledge(knowledge.LifetimePoints));
 
     public ComponentPayload DescribeMemory(SchematicMemory memory) => Payload.Of(new SchematicsLearnerClientState.Update()
         .SetLearnedSchematics(ClientSchematics.ReferencesTo(memory.Schematics))
@@ -41,6 +39,17 @@ internal sealed class KnowledgeProtocol : IKnowledgeProtocol
         .SetMaxPhysicalSchematics(memory.SlotsFor(CraftingPlace.AssemblyStation))
         .SetMaxCookingSchematics(memory.SlotsFor(CraftingPlace.Fire))
         .SetMaxClothingSchematics(memory.SlotsFor(CraftingPlace.Loom)));
+
+    private static Map<string, int> ToClient(IReadOnlyDictionary<string, int> counts)
+    {
+        Map<string, int> all = [];
+        foreach ((string name, int count) in counts)
+        {
+            all[name] = count;
+        }
+
+        return all;
+    }
 
     private static KnowledgeUseResponseType ToClient(SpendingOutcome outcome) => outcome switch
     {

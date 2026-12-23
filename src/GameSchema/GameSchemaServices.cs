@@ -1,20 +1,34 @@
 using Microsoft.Extensions.DependencyInjection;
 using WorldsAdrift.Application.World;
+using WorldsAdrift.Application.World.Chatting;
+using WorldsAdrift.Application.World.Conquering;
 using WorldsAdrift.Application.World.Crafting;
+using WorldsAdrift.Application.World.Creatures;
+using WorldsAdrift.Application.World.Damaging;
 using WorldsAdrift.Application.World.Flying;
 using WorldsAdrift.Application.World.HotBars;
 using WorldsAdrift.Application.World.Inventories;
+using WorldsAdrift.Application.World.Islands;
 using WorldsAdrift.Application.World.Knowing;
 using WorldsAdrift.Application.World.Leaving;
+using WorldsAdrift.Application.World.Moving;
 using WorldsAdrift.Application.World.Physics;
 using WorldsAdrift.Application.World.Placing;
+using WorldsAdrift.Application.World.Questing;
 using WorldsAdrift.Application.World.Resources;
 using WorldsAdrift.Application.World.Scanning;
 using WorldsAdrift.Application.World.Shipbuilding;
+using WorldsAdrift.Application.World.Shooting;
+using WorldsAdrift.Application.World.Socialising;
+using WorldsAdrift.Application.World.Surviving;
+using WorldsAdrift.Application.World.Travelling;
+using WorldsAdrift.Application.World.Weather;
 using WorldsAdrift.GameSchema.Crafting;
+using WorldsAdrift.GameSchema.Creatures;
 using WorldsAdrift.GameSchema.Items;
 using WorldsAdrift.GameSchema.Resources;
 using WorldsAdrift.GameSchema.Ships;
+using WorldsAdrift.GameSchema.Social;
 using WorldsAdrift.GameSchema.Templates;
 
 namespace WorldsAdrift.GameSchema;
@@ -34,38 +48,70 @@ public static class GameSchemaServices
         .AddSingleton<IComponentTemplates, SocialTemplates>()
         .AddSingleton<IComponentTemplates, IslandTemplates>()
         .AddSingleton<IComponentTemplates, GlobalTemplates>()
+        .AddSingleton<IComponentTemplates, WeatherTemplates>()
+        .AddSingleton<IComponentTemplates, ShelterTemplates>()
         .AddSingleton<IComponentTemplates, ResourceTemplates>()
         .AddSingleton<IComponentTemplates, TreeTemplates>()
         .AddSingleton<IComponentTemplates, FuelTemplates>()
         .AddSingleton<IComponentTemplates, DatabankTemplates>()
         .AddSingleton<IComponentTemplates, EnvironmentTemplates>()
         .AddSingleton<IComponentTemplates, PlacedTemplates>()
+        .AddSingleton<IComponentTemplates, StationTemplates>()
+        .AddSingleton<IComponentTemplates, MountTemplates>()
+        .AddSingleton<IComponentTemplates, TreasureTemplates>()
+        .AddSingleton<IComponentTemplates, TowerTemplates>()
         .AddSingleton<IComponentTemplates, ShipyardTemplates>()
         .AddSingleton<IComponentTemplates, ShipTemplates>()
         .AddSingleton<IComponentTemplates, ShipPartTemplates>()
+        .AddSingleton<IComponentTemplates, GunTemplates>()
+        .AddSingleton<IComponentTemplates, TurretTemplates>()
+        .AddSingleton<IComponentTemplates, CreatureTemplates>()
         .AddSingleton<ComponentTemplateCatalog>()
-        .AddSingleton<ControlPoints>()
-        .AddSingleton<IComponentStore, GameComponentStore>()
+        .AddSingleton<GameComponentStore>()
+        .AddSingleton<IComponentStore>(provider => provider.GetRequiredService<GameComponentStore>())
         .AddSingleton<SlottedMaterials>()
         .AddSingleton<IInventoryProtocol, InventoryProtocol>()
         .AddSingleton<ICraftingProtocol, CraftingProtocol>()
         .AddSingleton<IHotBarProtocol, HotBarProtocol>()
         .AddSingleton<IPlacingProtocol, PlacingProtocol>()
+        .AddSingleton<ITowerProtocol, TowerProtocol>()
         .AddSingleton<IInteractionProtocol, InteractionProtocol>()
         .AddSingleton<ISalvagerProtocol, SalvagerProtocol>()
         .AddSingleton<ITreeProtocol, TreeProtocol>()
         .AddSingleton<IMetalDepositProtocol, MetalDepositProtocol>()
         .AddSingleton<ILodgingProtocol, LodgingProtocol>()
-        .AddSingleton<ScannedDatabanks>()
+        .AddSingleton<PlayerProperties>()
         .AddSingleton<IScannerProtocol, ScannerProtocol>()
         .AddSingleton<IKnowledgeProtocol, KnowledgeProtocol>()
+        .AddSingleton<ILoreProtocol, LoreProtocol>()
         .AddSingleton<IMotionProtocol, MotionProtocol>()
         .AddSingleton<IShipyardProtocol, ShipyardProtocol>()
+        .AddSingleton<IBlueprintProtocol, BlueprintProtocol>()
         .AddSingleton<IShipProtocol, ShipProtocol>()
         .AddSingleton<IFlightProtocol, FlightProtocol>()
         .AddSingleton<IShipDeviceProtocol, ShipDeviceProtocol>()
         .AddSingleton<ILiftToolProtocol, LiftToolProtocol>()
         .AddSingleton<ILeaveProtocol, LeaveProtocol>()
+        .AddSingleton<ILoadingProtocol, LoadingProtocol>()
+        .AddSingleton<IMovementProtocol, MovementProtocol>()
+        .AddSingleton<IHandlingProtocol, HandlingProtocol>()
+        .AddSingleton<IGearProtocol, GearProtocol>()
+        .AddSingleton<IHealthProtocol, HealthProtocol>()
+        .AddSingleton<IConditionProtocol, ConditionProtocol>()
+        .AddSingleton<IReviverProtocol, ReviverProtocol>()
+        .AddSingleton<IHavenProtocol, HavenProtocol>()
+        .AddSingleton<IIslandProtocol, IslandProtocol>()
+        .AddSingleton<IChatProtocol, ChatProtocol>()
+        .AddSingleton<IQuestProtocol, QuestProtocol>()
+        .AddSingleton<INoteProtocol, NoteProtocol>()
+        .AddSingleton<ISocialProtocol, SocialProtocol>()
+        .AddSingleton<IClockProtocol, ClockProtocol>()
+        .AddSingleton<IMealProtocol, MealProtocol>()
+        .AddSingleton<IFirearmProtocol, FirearmProtocol>()
+        .AddSingleton<IGunProtocol, GunProtocol>()
+        .AddSingleton<ITurretProtocol, TurretProtocol>()
+        .AddSingleton<ICreatureProtocol, CreatureProtocol>()
+        .AddSingleton<IWeatherProtocol, WeatherProtocol>()
         .AddSingleton<IPingProtocol, PingProtocol>()
         .AddSingleton<IHeartbeat, Heartbeat>()
         .AddSingleton<IClientSettings, ClientSettings>()

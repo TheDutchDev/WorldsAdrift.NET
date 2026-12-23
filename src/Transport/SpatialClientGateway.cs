@@ -8,6 +8,11 @@ namespace WorldsAdrift.Transport;
 /// <summary>Sends world operations as SpatialOS messages.</summary>
 internal sealed class SpatialClientGateway(ConnectedClients clients) : IClientGateway
 {
+    private const string ServerName = "server";
+    private const uint CommandDeadlineMilliseconds = 5000;
+
+    private uint _lastCommand;
+
     public void LoadPrefab(ClientId client, Prefab prefab) => Send(client, new ToWorker
     {
         AssetLoadRequest = new AssetLoadRequest { AssetType = "prefab", Name = prefab.Name, Context = prefab.Context, Url = string.Empty },
@@ -54,6 +59,34 @@ internal sealed class SpatialClientGateway(ConnectedClients clients) : IClientGa
             EntityId = entity.Value,
             ComponentId = update.Id.Value,
             EntityComponentUpdate = ByteString.CopyFrom(update.Data),
+        },
+    });
+
+    public void SendCommand(ClientId client, EntityId target, ComponentPayload command) => Send(client, new ToWorker
+    {
+        BeginCommand = new BeginCommandToCallee
+        {
+            RequestId = Interlocked.Increment(ref _lastCommand),
+            Request = new CommandRequest
+            {
+                EntityCommandRequest = new EntityCommandRequest
+                {
+                    Endpoint = new EntityComponentEndpoint { EntityId = target.Value, ComponentId = command.Id.Value },
+                    Payload = ByteString.CopyFrom(command.Data),
+                },
+            },
+            Deadline = new CommandDeadline { DeadlineMs = CommandDeadlineMilliseconds },
+            CallerMetadata = new CommandWorkerMetadata { WorkerId = ServerName },
+        },
+    });
+
+    public void AnswerCommand(ClientId client, uint request, ComponentPayload answer) => Send(client, new ToWorker
+    {
+        EndCommand = new EndCommandToCaller
+        {
+            RequestId = request,
+            Response = new CommandResponse { EntityCommandResponse = new EntityCommandResponse { Payload = ByteString.CopyFrom(answer.Data) } },
+            Status = new CommandStatus { StatusCode = CommandStatus.Types.Code.Ok },
         },
     });
 

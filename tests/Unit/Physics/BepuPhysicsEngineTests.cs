@@ -1,4 +1,5 @@
 using System.Numerics;
+using WorldsAdrift.Application.World.Physics;
 using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Physics;
 using WorldsAdrift.Physics;
@@ -11,8 +12,9 @@ public sealed class BepuPhysicsEngineTests : IDisposable
     private static readonly EntityId Support = new(6);
     private static readonly TimeSpan Step = TimeSpan.FromMilliseconds(50);
 
-    private readonly BepuPhysicsEngine _engine = new(
-        new FlatTerrain(), new GameWorld(new Prefab("island"), WorldPosition.Origin));
+    private readonly BepuPhysicsEngine _engine = new();
+
+    public BepuPhysicsEngineTests() => _engine.AddGround(Plain.Corners, WorldPosition.Origin);
 
     public void Dispose() => _engine.Dispose();
 
@@ -52,6 +54,7 @@ public sealed class BepuPhysicsEngineTests : IDisposable
     [Theory]
     [InlineData(CollisionShape.Capsule)]
     [InlineData(CollisionShape.Ball)]
+    [InlineData(CollisionShape.Cylinder)]
     public void Things_rest_on_what_stands_there_until_that_is_gone(CollisionShape shape)
     {
         _engine.Place(Support, Cube(), new WorldPosition(0, 0.5, 0), Quaternion.Identity);
@@ -63,6 +66,24 @@ public sealed class BepuPhysicsEngineTests : IDisposable
         Run(seconds: 3);
 
         Assert.Equal(0.2, _engine.MotionOf(Thing)!.Position.Y, tolerance: 0.05);
+    }
+
+    [Fact]
+    public void The_first_thing_on_a_line_is_found_unless_it_is_ignored()
+    {
+        WorldPosition above = new(0, 20, 0);
+        WorldPosition below = new(0, -5, 0);
+        _engine.Place(Support, Cube(), new WorldPosition(0, 4, 0), Quaternion.Identity);
+        _engine.Drop(Thing, Cube(), BodyMotion.Still(new WorldPosition(0, 9, 0), Quaternion.Identity));
+
+        Assert.Equal(Thing, _engine.FindObstacle(above, below, ignored: Support)!.Entity);
+        Obstacle second = _engine.FindObstacle(above, below, ignored: Thing)!;
+        Assert.Equal(Support, second.Entity);
+        Assert.Equal(4.5, second.Place.Y, tolerance: 0.01);
+
+        _engine.Remove(Support);
+        Assert.Null(_engine.FindObstacle(above, below, ignored: Thing)!.Entity);
+        Assert.Null(_engine.FindObstacle(above, new WorldPosition(0, 15, 0), ignored: Thing));
     }
 
     [Fact]

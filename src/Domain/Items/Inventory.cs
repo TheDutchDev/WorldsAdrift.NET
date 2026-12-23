@@ -21,7 +21,13 @@ public sealed class Inventory(InventoryGrid grid, IEnumerable<Item> items)
 
     public bool IsEmpty => _items.Count == 0;
 
+    /// <summary>The scanner in the gauntlet, or null when there is none yet.</summary>
+    public Item? Scanner => WornIn(WearableSlot.Tool);
+
     public Item? OnHotBar(int slot) => _items.Find(item => item.HotBarSlot == slot);
+
+    /// <summary>How many there are of an item, in all stacks together.</summary>
+    public int Count(string itemType) => _items.Where(item => item.Stack.Type.Id == itemType).Sum(item => item.Stack.Amount);
 
     public Item? Find(int itemId) => _items.Find(item => item.Id == itemId);
 
@@ -104,6 +110,17 @@ public sealed class Inventory(InventoryGrid grid, IEnumerable<Item> items)
 
     public bool Remove(int itemId) => _items.RemoveAll(item => item.Id == itemId) > 0;
 
+    /// <summary>Takes out everything in the backpack. When the belt goes as well, it closes up to the backpack.</summary>
+    public IReadOnlyList<Item> Unpack(bool withBelt)
+    {
+        int separator = Grid.SeparatorRow ?? Grid.Height;
+        List<Item> taken = _items.FindAll(item => item.Position is { } position && (withBelt || position.Y < separator));
+        _items.RemoveAll(taken.Contains);
+        return [.. taken.Select(item => item with { Position = Shift(item.Position!.Value), HotBarSlot = null })];
+
+        GridPosition Shift(GridPosition position) => position.Y > separator ? position with { Y = position.Y - 1 } : position;
+    }
+
     /// <summary>Takes up to the given amount out of a stack.</summary>
     public ItemStack? Take(int itemId, int amount)
     {
@@ -133,7 +150,40 @@ public sealed class Inventory(InventoryGrid grid, IEnumerable<Item> items)
             return WornIn(item.Stack.Type.Slot) is not { } previous || PutAway(draft, previous);
         });
 
+    /// <summary>Wears something new, for which there needs to be no space on the grid.</summary>
+    public bool PutOn(ItemStack stack) => Change(draft =>
+    {
+        draft.Add(new Item(NextId(), stack, Position: null));
+        return WornIn(stack.Type.Slot) is not { } previous || PutAway(draft, previous);
+    });
+
     public bool TakeOff(WearableSlot slot) => WornIn(slot) is { } item && Change(draft => PutAway(draft, item));
+
+    /// <summary>Turns something that is worn on or off. Returns false when it already was.</summary>
+    public bool Activate(WearableSlot slot, bool isActive) => WornIn(slot) is { } item && item.IsActive != isActive && Change(draft =>
+    {
+        Replace(draft, item, item with { IsActive = isActive });
+        return true;
+    });
+
+    /// <summary>Uses up some of the gear that is turned on. Returns whether anything broke.</summary>
+    public bool WearGear(int seconds)
+    {
+        int before = _items.Count;
+        foreach (Item item in _items.FindAll(item => item.IsActive))
+        {
+            if (Durability.Wear(item.Stack, seconds) is { } remains)
+            {
+                Replace(_items, item, item with { Stack = remains });
+            }
+            else
+            {
+                _items.Remove(item);
+            }
+        }
+
+        return _items.Count < before;
+    }
 
     /// <summary>An item on the hot bar keeps its place on the grid.</summary>
     public bool AssignToHotBar(int itemId, int slot) =>
@@ -229,7 +279,7 @@ public sealed class Inventory(InventoryGrid grid, IEnumerable<Item> items)
             return false;
         }
 
-        Replace(draft, item, item with { Position = position });
+        Replace(draft, item, item with { Position = position, IsActive = false });
         return true;
     }
 

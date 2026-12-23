@@ -2,7 +2,7 @@ namespace WorldsAdrift.Domain.World.Ships;
 
 public interface IShipRepository
 {
-    StoredShips Load(Prefab island);
+    StoredShips Load();
 
-    void Save(Prefab island, StoredShips ships);
+    void Save(StoredShips ships);
 }

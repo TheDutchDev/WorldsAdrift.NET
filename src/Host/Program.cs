@@ -11,7 +11,7 @@ if (worldEnabled)
 
 WebApplication app = builder.Build();
 app.UseExceptionHandler();
-app.MapAccounts().MapCharacters().MapStatus();
+app.MapAccounts().MapCharacters().MapCharacterSearch().MapAlliances().MapCrews().MapMemberships().MapStatus();
 if (worldEnabled)
 {
     app.MapWorld();

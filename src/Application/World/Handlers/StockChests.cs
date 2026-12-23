@@ -6,16 +6,16 @@ using WorldsAdrift.Domain.World.Islands;
 
 namespace WorldsAdrift.Application.World.Handlers;
 
-/// <summary>Puts chests with loot on the island. An emptied chest disappears, and comes back much later.</summary>
+/// <summary>Puts chests with loot on islands. An emptied chest disappears, and comes back with the next lightning from below.</summary>
 public sealed class StockChests(
-    GameWorld world, WorldStage stage, IIslandLayouts layouts, LootDealer dealer, IWorldEventQueue queue, ResourceOptions options)
-    : IEventHandler<WorldStarted>, IEventHandler<PlaceVacated>, IEventHandler<ChestDue>
+    WorldStage stage, LootDealer dealer, IslandRenewal renewal)
+    : IEventHandler<IslandExplored>, IEventHandler<PlaceVacated>, IEventHandler<ChestDue>
 {
-    public void Handle(WorldStarted @event)
+    public void Handle(IslandExplored @event)
     {
-        foreach (PrefabSpot spot in layouts.For(world.Island.Prefab).Chests)
+        foreach (PrefabSpot spot in @event.Layout.Chests)
         {
-            Place(spot);
+            Place(@event.Island.Island, spot);
         }
     }
 
@@ -24,11 +24,11 @@ public sealed class StockChests(
         if (@event.Place is ChestEntity { Contents.IsEmpty: true } chest)
         {
             stage.Remove(chest);
-            queue.EnqueueAfter(options.DepositRegrowth, new ChestDue(chest.Spot));
+            renewal.Await(chest.Position, new ChestDue(chest.Island, chest.Spot));
         }
     }
 
-    public void Handle(ChestDue @event) => Place(@event.Spot);
+    public void Handle(ChestDue @event) => Place(@event.Island, @event.Spot);
 
-    private void Place(PrefabSpot spot) => stage.Add(id => new ChestEntity(id, spot, dealer.Fill()));
+    private void Place(Island island, PrefabSpot spot) => stage.Add(id => new ChestEntity(id, island, spot, dealer.Fill(island)));
 }

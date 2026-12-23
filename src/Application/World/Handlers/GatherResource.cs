@@ -2,6 +2,7 @@ using WorldsAdrift.Application.Events;
 using WorldsAdrift.Application.World.Events;
 using WorldsAdrift.Application.World.Inventories;
 using WorldsAdrift.Application.World.Resources;
+using WorldsAdrift.Domain.Items;
 using WorldsAdrift.Domain.World;
 using WorldsAdrift.Domain.World.Physics;
 using WorldsAdrift.Domain.World.Resources;
@@ -11,11 +12,11 @@ namespace WorldsAdrift.Application.World.Handlers;
 /// <summary>Puts what a hit yields into the inventory. Nothing is lost when that is full.</summary>
 public sealed class GatherResource(
     InventoryKeeper keeper,
+    IItemCatalog items,
     WorldStage stage,
     ILodgingProtocol lodging,
     IEventBus events,
-    IWorldEventQueue queue,
-    ResourceOptions options)
+    IslandRenewal renewal)
     : IEventHandler<EntityShot>
 {
     public void Handle(EntityShot @event)
@@ -23,6 +24,14 @@ public sealed class GatherResource(
         if (@event.Target is not ISalvageable { Yield: { } yield } salvageable || !@event.Session.Player.Inventory.Add(yield))
         {
             return;
+        }
+
+        foreach (ByProduct extra in salvageable.ByProducts)
+        {
+            if (items.Find(extra.Item) is { } type)
+            {
+                @event.Session.Player.Inventory.Add(new ItemStack(type, extra.Amount));
+            }
         }
 
         keeper.Commit(@event.Session);
@@ -48,7 +57,7 @@ public sealed class GatherResource(
         stage.Remove(@event.Target);
         if (@event.Target is IRegrowing regrowing)
         {
-            queue.EnqueueAfter(options.DepositRegrowth, new RegrowthDue(regrowing));
+            renewal.Await(@event.Target.Position, new RegrowthDue(regrowing));
         }
     }
 }

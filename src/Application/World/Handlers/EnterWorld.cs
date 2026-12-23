@@ -1,10 +1,9 @@
 using Microsoft.Extensions.Logging;
 using WorldsAdrift.Application.Events;
 using WorldsAdrift.Application.World.Events;
-using WorldsAdrift.Application.World.Inventories;
-using WorldsAdrift.Application.World.Scanning;
+using WorldsAdrift.Application.World.Shipbuilding;
+using WorldsAdrift.Application.World.Travelling;
 using WorldsAdrift.Domain.Characters;
-using WorldsAdrift.Domain.Ships;
 using WorldsAdrift.Domain.World;
 
 namespace WorldsAdrift.Application.World.Handlers;
@@ -13,22 +12,21 @@ namespace WorldsAdrift.Application.World.Handlers;
 public sealed class EnterWorld(
     WorldStage stage,
     WorldSessions sessions,
-    PlayerInventories inventories,
-    IKnowledgeRepository knowledge,
-    IHullDesignRepository hullDesigns,
-    IHullCatalog hulls,
+    PlayerFactory players,
+    Fleet fleet,
+    Logbook logbook,
+    Arrivals arrivals,
     GameWorld world,
     ILogger<EnterWorld> logger)
     : IEventHandler<ClientConnected>, IEventHandler<PrefabLoaded>
 {
     public void Handle(ClientConnected @event)
     {
-        PlayerEntity player = stage.Add(id => world.CreatePlayer(
-            id,
-            @event.Character,
-            inventories.Load(@event.Character),
-            knowledge.Find(@event.Character.Uid) ?? new Knowledge(),
-            hullDesigns.Find(@event.Character.Uid) ?? new HullDesigns(hulls.StandardDesigns)));
+        fleet.Recall(@event.Character.Uid);
+        Whereabouts? last = logbook.Read(@event.Character.Uid);
+        WorldPosition arrival = arrivals.Resume(last);
+        bool hasLeftHaven = last?.HasLeftHaven ?? !world.StartingIsland.Island.IsHaven;
+        PlayerEntity player = stage.Add(id => players.Create(id, @event.Character, arrival, hasLeftHaven));
         stage.Open(new PlayerSession(@event.Client, player));
         logger.LogInformation("{Name} is entering the world as entity {Entity}.", @event.Character.Name, player.Id.Value);
     }

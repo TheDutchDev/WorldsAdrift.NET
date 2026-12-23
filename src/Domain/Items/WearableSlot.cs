@@ -10,4 +10,5 @@ public enum WearableSlot
     UtilityHead,
     Utility,
     UtilityFeet,
+    Tool,
 }

@@ -12,6 +12,9 @@ namespace WorldsAdrift.GameSchema.Ships;
 
 internal sealed class ShipProtocol : IShipProtocol
 {
+    /// <summary>Clients let a frame dissolve as soon as this is not negative. Then nobody can stand on its beams either.</summary>
+    private const int NotDissolving = -1;
+
     public static ShipPartCountData CountsOf(ShipEntity ship)
     {
         return new ShipPartCountData(Count(ShipPartKind.Sail), Count(ShipPartKind.Helm), Count(ShipPartKind.Core), Count(ShipPartKind.Reviver));
@@ -30,6 +33,7 @@ internal sealed class ShipProtocol : IShipProtocol
             .SetDockLocation(ship.Position.ToCoordinates())
             .SetApproachingDock(false)),
         Payload.Of(FlightProtocol.TankOf(ship).ToUpdate()),
+        Payload.Of(ReviverProtocol.OwnersOf(ship).ToUpdate()),
     ];
 
     public IReadOnlyList<ComponentPayload> Describe(ShipPartEntity part)
@@ -51,6 +55,11 @@ internal sealed class ShipProtocol : IShipProtocol
         ];
     }
 
+    public ComponentPayload DescribeDissolving(ShipEntity ship) => Payload.Of(DissolvingOf(ship).ToUpdate());
+
+    public static ReclaimableState.Data DissolvingOf(ShipEntity ship) =>
+        new(timeTillReclaim: ship.IsDissolving ? (int)ShipEntity.TimeToDissolve.TotalSeconds : NotDissolving);
+
     public ComponentPayload DescribeLoad(IEnumerable<ShipPartEntity> parts) => Payload.Of(new TransformHierarchyState.Update()
         .SetChildren([.. parts.Select(part => new Child(part.Id.ToGame(), key: string.Empty))]));
 
@@ -58,6 +67,17 @@ internal sealed class ShipProtocol : IShipProtocol
         part.Attachment is { } attachment ? attachment.Ship.Id.ToGame() : new Option<Improbable.EntityId>();
 
     public static Improbable.Collections.List<Vector3f> CornersOf(ShipPartEntity deck) => [.. deck.Part.Corners.Select(corner => corner.ToGame())];
+
+    public static ShipPanelState.Data PanelOf(ShipPartType panel)
+    {
+        PanelGrid grid = panel.Panel ?? throw new ArgumentException($"{panel.Id} is not a panel.", nameof(panel));
+        return new ShipPanelState.Data(
+            collidersW: grid.Columns,
+            collidersH: grid.Rows,
+            colliders: [.. grid.TilesOf(panel.Shape.Single()).Select(tile => new PanelCollider(tile.Position.ToGame(), tile.Rotation.ToGame(), tile.Size.ToGame()))],
+            requestId: 0,
+            enableBending: true);
+    }
 
     public static ShipPartState.Data StateOf(ShipPartEntity part)
     {

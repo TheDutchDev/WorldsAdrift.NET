@@ -4,16 +4,17 @@ namespace WorldsAdrift.Application.World;
 
 public sealed class WorldOptions
 {
-    public string IslandPrefab { get; init; } = "949069116@Island";
+    /// <summary>The id of the island where new characters begin, or null for the one that was made for that.</summary>
+    public string? StartingIsland { get; init; }
 
-    /// <summary>The default is two metres above the ground at the centre of the default island.</summary>
-    public WorldPosition SpawnPoint { get; init; } = new(0, -29, 0);
-
-    /// <summary>What a new character carries: item type ids with amounts.</summary>
+    /// <summary>What a new character carries: item type ids with amounts. In the original, that was nothing.</summary>
     public IReadOnlyDictionary<string, int> StartingItems { get; init; } = new Dictionary<string, int>();
 
-    /// <summary>What a databank teaches. In the first region of the original world, with its hundreds of islands, this was 25.</summary>
-    public int KnowledgePerDatabank { get; init; } = 25;
+    /// <summary>How many times as much databanks teach as in the original.</summary>
+    public int KnowledgeMultiplier { get; init; } = 1;
+
+    /// <summary>Where players can fight each other.</summary>
+    public WarRules WarRules { get; init; } = WarRules.Everywhere;
 
     public TimeSpan HeartbeatInterval { get; init; } = TimeSpan.FromSeconds(10);
 

@@ -11,6 +11,8 @@ internal static class AirResistance
     private const float Least = 0.03f;
 
     /// <summary>How the air changes the speed every second. Never so much that the ship would go back.</summary>
+    /// <param name="velocity">How fast the ship goes through the air, in metres per second.</param>
+    /// <param name="seconds">How much time has passed.</param>
     public static Vector3 SlowDown(Vector3 velocity, float seconds)
     {
         float speed = velocity.Length();

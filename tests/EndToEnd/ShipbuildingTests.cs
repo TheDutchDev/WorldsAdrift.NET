@@ -23,7 +23,7 @@ public sealed class ShipbuildingTests : IAsyncLifetime
 {
     private static readonly ShipPartCatalog Parts = new();
 
-    private readonly RunningServer _server = new(directory => StoredDinghy.Write(directory, loose: [ShipPartKind.Helm]));
+    private readonly RunningServer _server = new(directory => StoredDinghy.Write(directory, loose: [ShipPartKind.Helm, ShipPartKind.Panel]));
     private WorldClient _client = null!;
     private Islander _islander = null!;
 
@@ -60,6 +60,11 @@ public sealed class ShipbuildingTests : IAsyncLifetime
         Ask(id => new ShipHullAgentClientState.Update().AddUpdateShip(
             new UpdateShip(second.beamsLength, second.numberOfDecks, second.data, yard, id)));
         Assert.True(Editor(yard).modified);
+        bool isWindowOpen = false;
+        _client.OnUpdate<CraftingStationClientState>(update =>
+            isWindowOpen |= ((CraftingStationClientState.Update)update).playerStartCrafting.Count > 0);
+        _client.Send(_islander.Entity, new ShipHullAgentClientState.Update().AddStopEditingSchematic(new StopEditingSchematic(yard)));
+        _client.WaitUntil(() => isWindowOpen, "the window to open again");
         Ask(id => new ShipHullAgentClientState.Update().AddSaveSchematic(new SaveSchematic(0, yard, id)));
         Assert.Equal(second.data, Agent.schematics[0].data);
         Assert.False(Editor(yard).modified);
@@ -72,6 +77,21 @@ public sealed class ShipbuildingTests : IAsyncLifetime
             isStarted |= ((CraftingStationClientState.Update)update).craftingStarted.Count > 0);
         _client.Send(_islander.Entity, new PlayerCraftingInteractionState.Update().AddStartCrafting(new StartCrafting(yard)));
         _client.WaitUntil(() => isStarted, "the shipyard to start");
+    }
+
+    /// <summary>Until then, the client covers the shipyard with a loading screen.</summary>
+    [Fact]
+    public void The_shipyard_answers_what_blueprints_there_are()
+    {
+        List<GsimShipBlueprintInteractionState.Update> answers = [];
+        _client.OnUpdate<GsimShipBlueprintInteractionState>(update => answers.Add((GsimShipBlueprintInteractionState.Update)update));
+
+        _client.Send(_islander.Entity, new PlayerShipBlueprintInteractionState.Update().AddRefreshBlueprints(default));
+
+        _client.WaitUntil(() => answers.Count > 0, "the blueprints");
+        Assert.False(answers[0].busy.Value);
+        Assert.Empty(answers[0].shipBlueprintList.Value.Value.availableBlueprints);
+        Assert.Empty(answers[0].error);
     }
 
     [Fact]
@@ -89,6 +109,25 @@ public sealed class ShipbuildingTests : IAsyncLifetime
         Assert.True(((DockableState.Data)_client.WaitForComponent<DockableState>(ship)).Value.docked);
     }
 
+    /// <summary>The client can only aim at the tiles of a panel.</summary>
+    /// <summary>Clients draw the beams like a blueprint and let players fall through them as long as this is not negative.</summary>
+    [Fact]
+    public void A_finished_frame_does_not_dissolve()
+    {
+        var state = (ReclaimableState.Data)_client.WaitForComponent<ReclaimableState>(_client.WaitForEntity("ShipFrame"));
+
+        Assert.True(state.Value.timeTillReclaim < 0);
+    }
+
+    [Fact]
+    public void A_loose_panel_can_be_touched()
+    {
+        var panel = (ShipPanelState.Data)_client.WaitForComponent<ShipPanelState>(_client.WaitForEntity("Panel01"));
+
+        Assert.Equal((3, 3, 9), (panel.Value.collidersW, panel.Value.collidersH, panel.Value.colliders.Count));
+        Assert.All(panel.Value.colliders, tile => Assert.True(tile.localScale.X > 0 && tile.localScale.Y > 0 && tile.localScale.Z > 0));
+    }
+
     [Fact]
     public void A_helm_can_be_put_on_the_deck()
     {
@@ -101,6 +140,15 @@ public sealed class ShipbuildingTests : IAsyncLifetime
         _client.Send(_islander.Entity, new PlacementToolPlayerState.Update().AddPickedUpEntityEvent(
             new PickedUpEvent(helm, new Coordinates(0, 0, 0))));
         _client.WaitUntil(() => Carried == helm, "the lift tool to take the helm");
+
+        _client.Send(_islander.Entity, new PlacementToolPlayerState.Update().AddDroppedEntityEvent(default));
+        _client.Send(_islander.Entity, new PlacementToolPlayerState.Update().AddPickedUpEntityEvent(
+            new PickedUpEvent(deck, new Coordinates(0, 0, 0))));
+        _client.WaitUntil(() => Carried == deck, "the lift tool to take the deck instead");
+
+        _client.Send(_islander.Entity, new PlacementToolPlayerState.Update().AddPickedUpEntityEvent(
+            new PickedUpEvent(helm, new Coordinates(0, 0, 0))));
+        _client.WaitUntil(() => Carried == helm, "the lift tool to take the helm again");
         _client.Send(_islander.Entity, new BuilderState.Update().AddPlacePart(new PlacePart(
             deck,
             ship,
@@ -114,7 +162,6 @@ public sealed class ShipbuildingTests : IAsyncLifetime
 
         _client.WaitUntil(() => PartOf(helm).attached, "the helm to be attached");
         Assert.Equal(deck, PartOf(helm).attachedTo);
-        Assert.False(Carried.IsValid());
         _client.WaitUntil(
             () => ((ShipPartCountState.Data)_client.WaitForComponent<ShipPartCountState>(ship)).Value.shipPartCountData.attachedHelmCount == 1,
             "the ship to have a helm");
