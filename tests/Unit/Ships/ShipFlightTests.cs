@@ -100,7 +100,7 @@ public sealed class ShipFlightTests
         SailEntity sail = (SailEntity)_ship.Add(ShipPartKind.Sail, _ship.Entity.Centre);
         Assert.Equal(0, Fly(air: Air.Breezy(new Vector3(1, 0, 3))).Force.Z);
 
-        sail.IsUnfurled = true;
+        sail.Turn(DateTimeOffset.UnixEpoch);
         Push push = Fly(air: Air.Breezy(new Vector3(1, 0, 3)));
 
         Assert.True(push.Force.Z > 100);

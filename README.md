@@ -155,9 +155,15 @@ dotnet test WorldsAdrift.slnx
   - Survival: healing speed, how deep you can fall, creature health and numbers, chat distance.
   - Characters: name rules and the number of slots.
 
+## Licence
+
+The code is open source under the [MIT licence](LICENSE). What came from others is listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and below.
+
+This is a fan project. It is not made or approved by Bossa Studios. The licence does not cover Worlds Adrift itself: the game, its name, its files and the names and descriptions taken from it belong to their owners. You need your own copy of the game.
+
 ## Credits
 
 - Component starting values and most of `items.json`: [Worlds Adrift Reborn](https://github.com/WAReborn/WorldsAdriftReborn) (MIT).
 - Names, places, tiers, metals and woods of the islands and the places of the walls in `world.json`: the map of the Cardinal Guild, made with data from Bossa Studios. It has no licence; only facts are used.
-- Recipes in `schematics.json`: the [Worlds Adrift Wiki](https://worldsadrift.fandom.com) (CC BY-SA).
+- Recipes in `schematics.json`: the [Worlds Adrift Wiki](https://worldsadrift.fandom.com) (CC BY-NC-SA), of which only facts are used: names, materials and amounts.
 - What players measured, of which only facts are used: the sheets of Gouki, Ryu_Khan, Fureniku and Demodraco, the names of parts by Machine Maker, Node and jamesm2w, [engine-roller](https://github.com/jamesm2w/engine-roller), [Worlds-Adrift-Engine-Science](https://github.com/looy3/Worlds-Adrift-Engine-Science), [WAEngenius](https://github.com/Wolkenreiter/WAEngenius), [the calculators of rawkit1](https://github.com/rawkit1/rawkit1.github.io), and the [Japanese wiki](https://wikiwiki.jp/worldsadrift/Engines).

@@ -184,8 +184,19 @@ public sealed class FlyingTests
         Assert.True(((SailEntity)Only("SailPrefab")).IsUnfurled);
         Assert.NotNull(Ship.Dock);
 
+        _world.Clock.Advance(TimeSpan.FromSeconds(3));
         Use("SailPrefab");
         Assert.False(((SailEntity)Only("SailPrefab")).IsUnfurled);
+    }
+
+    [Fact]
+    public void Using_a_sail_again_while_it_unfolds_does_not_close_it()
+    {
+        Use("SailPrefab");
+        _world.Clock.Advance(TimeSpan.FromSeconds(1));
+        Use("SailPrefab");
+
+        Assert.True(((SailEntity)Only("SailPrefab")).IsUnfurled);
     }
 
     [Fact]

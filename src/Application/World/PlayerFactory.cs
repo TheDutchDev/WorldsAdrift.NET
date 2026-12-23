@@ -20,7 +20,8 @@ public sealed class PlayerFactory(
     INoteRepository notes,
     SocialService social,
     CrewBeacon beacon,
-    Tutorial tutorial)
+    Tutorial tutorial,
+    ShipLessons lessons)
 {
     public PlayerEntity Create(EntityId id, Character character, WorldPosition arrival, bool hasLeftHaven)
     {
@@ -42,6 +43,8 @@ public sealed class PlayerFactory(
         {
             tutorial.Conclude(player);
         }
+
+        player.Quests = lessons.Skip(player);
 
         return player;
     }

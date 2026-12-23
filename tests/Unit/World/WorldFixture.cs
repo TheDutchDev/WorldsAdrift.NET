@@ -126,8 +126,8 @@ internal sealed class WorldFixture
             .AddSingleton<IMovementProtocol>(MovementProtocol)
             .AddSingleton<IHealthProtocol>(HealthProtocol)
             .AddSingleton<IChatProtocol>(ChatProtocol)
-            .AddSingleton<IQuestRepository, FakeQuestRepository>()
-            .AddSingleton<IQuestProtocol, FakeQuestProtocol>()
+            .AddSingleton<IQuestRepository>(Quests)
+            .AddSingleton<IQuestProtocol>(QuestProtocol)
             .AddSingleton<INoteRepository, FakeNoteRepository>()
             .AddSingleton<INoteProtocol>(NoteProtocol)
             .AddSingleton<ISocialProtocol>(SocialProtocol)
@@ -226,6 +226,10 @@ internal sealed class WorldFixture
     public FakeFirearmProtocol FirearmProtocol { get; } = new();
 
     public FakeGunProtocol GunProtocol { get; } = new();
+
+    public FakeQuestRepository Quests { get; } = new();
+
+    public FakeQuestProtocol QuestProtocol { get; } = new();
 
     public FakeClock Clock { get; } = new();
 

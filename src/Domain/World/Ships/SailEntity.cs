@@ -15,8 +15,29 @@ public sealed class SailEntity(EntityId id, ShipPart part, WorldPosition positio
     /// <summary>Makes a sail that has the wind from behind choose a side.</summary>
     private const float SlightlyForward = 1.01f;
 
+    /// <summary>
+    /// How long the client may need to show that a sail opens or closes. Before that it seems to do nothing, and when it is
+    /// used again meanwhile, the client shows it opening and closing at once.
+    /// </summary>
+    private static readonly TimeSpan TimeToTurn = TimeSpan.FromSeconds(2.5);
+
+    private DateTimeOffset _ready;
+
     /// <summary>Whether it catches wind.</summary>
-    public bool IsUnfurled { get; set; }
+    public bool IsUnfurled { get; private set; }
+
+    /// <summary>Opens or closes it. Returns false when it is still busy with the last time.</summary>
+    public bool Turn(DateTimeOffset now)
+    {
+        if (now < _ready)
+        {
+            return false;
+        }
+
+        _ready = now + TimeToTurn;
+        IsUnfurled = !IsUnfurled;
+        return true;
+    }
 
     /// <summary>The force in newton, along the length of the ship. Wind from the side does not push the ship aside.</summary>
     public Vector3 ForceIn(Vector3 wind, Quaternion shipRotation)

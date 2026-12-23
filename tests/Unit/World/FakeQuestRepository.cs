@@ -5,13 +5,11 @@ namespace WorldsAdrift.Unit.World;
 
 internal sealed class FakeQuestRepository : IQuestRepository
 {
-    public QuestLog? Find(CharacterUid character) => null;
+    private readonly Dictionary<CharacterUid, QuestLog> _saved = [];
 
-    public void Save(CharacterUid character, QuestLog quests)
-    {
-    }
+    public QuestLog? Find(CharacterUid character) => _saved.GetValueOrDefault(character);
 
-    public void Delete(CharacterUid character)
-    {
-    }
+    public void Save(CharacterUid character, QuestLog quests) => _saved[character] = quests;
+
+    public void Delete(CharacterUid character) => _saved.Remove(character);
 }
